@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parse,stringify } from 'yaml';
+import { config,validateRecord,publicUrl,isPublished } from '../scripts/cms-contract.mjs';
+const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
+test('Nuovo articolo, modifica titolo, salvataggio: URL stabile senza codice',()=>{
+  const filename='torneo-di-prova.yaml';
+  const saved=parse(stringify(validateRecord('news',news)));
+  saved.title='Titolo aggiornato';saved.body+='\n\nNuovo paragrafo.';
+  validateRecord('news',parse(stringify(saved)));
+  assert.equal(publicUrl('news',filename),'/torneo-di-prova/');
+  assert.equal(saved.date,'2026-09-26');
+});
+test('Un campo AI senza editor viene rifiutato',()=>assert.throws(()=>validateRecord('news',{...news,hardcodedBanner:'hidden'}),/senza editor/));
+test('Bozze e archivi esclusi dalla pubblicazione',()=>{
+  for(const status of ['draft','archived',undefined]) assert.equal(isPublished({status}),false);
+  assert.equal(isPublished(news),true);
+});
+test('PGN da file e PGN incollato; rifiuta ambiguità e partite vuote pubblicate',()=>{
+  const game={title:'Partita prova',status:'published',pgn_text:'[Event "Prova"]\n\n1. e4 e5 2. Nf3 *'};
+  validateRecord('games',game);
+  validateRecord('games',{title:game.title,status:'published',pgn_file:'/wp-content/uploads/prova.pgn'});
+  assert.throws(()=>validateRecord('games',{...game,pgn_file:'/wp-content/uploads/prova.pgn'}),/non entrambi/);
+  assert.throws(()=>validateRecord('games',{title:game.title,status:'published'}),/richiede un PGN/);
+});
+test('Blocchi riordinabili con dati conservati; blocchi ignoti rifiutati',()=>{
+  const sections=[{type:'text',heading:'Una sezione',body:'Contenuto modificabile'},{type:'gallery',images:[{image:'/wp-content/uploads/foto.jpg',alt:'Scacchiera'}]}];
+  const page={title:'Pagina prova',status:'draft',sections};
+  validateRecord('pages',page);page.sections.reverse();
+  assert.deepEqual(parse(stringify(page)).sections,page.sections);
+  assert.throws(()=>validateRecord('pages',{...page,sections:[{type:'custom_html',code:'<p>X</p>'}]}),/sconosciuto/);
+});
+test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
+  const file='content/games/prova.yaml';
+  assert.throws(()=>validateRecord('news',{...news,games:[file]},{records:new Map()}),/inesistente/);
+  assert.throws(()=>validateRecord('news',{...news,games:[file]},{records:new Map([[file,{status:'draft'}]])}),/bozza/);
+});
+test('URL pericolosi, traversal media e HTML WordPress rifiutati',()=>{
+  assert.throws(()=>validateRecord('site',{url:'javascript:alert(1)'}),/URL/);
+  assert.throws(()=>validateRecord('games',{title:'Prova',status:'draft',pgn_file:'/wp-content/uploads/../../../../secret.pgn'}),/fuori/);
+  assert.throws(()=>validateRecord('news',{...news,body:'[table id=2 /]'}),/shortcode/);
+});
+test('Campi obbligatori, date, tipi e copertine verificati',()=>{
+  assert.throws(()=>validateRecord('news',{...news,title:''}),/obbligatorio/);
+  assert.throws(()=>validateRecord('news',{...news,date:'2026-02-30'}),/Data/);
+  assert.throws(()=>validateRecord('news',{...news,cover:{image:'/wp-content/uploads/foto.jpg'}}),/copertina/);
+  assert.throws(()=>validateRecord('pages',{title:'P',status:'draft',sections:[{type:'news_list',limit:0}]}),/intervallo/);
+});
+test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso spazio URL',()=>{
+  assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));
+  assert.throws(()=>publicUrl('pages','home.yaml'),/riservato/);
+  for(const c of config.content.filter(c=>c.type==='collection')) assert.equal(c.operations.rename,false);
+});
