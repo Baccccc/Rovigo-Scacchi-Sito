@@ -1,6 +1,9 @@
 # Rovigo Scacchi — preparazione Pages CMS
 
-**Stato: configurazione locale pronta e verificata. Collegamento al servizio ospitato da completare. Frontend e importazione WordPress non ancora eseguiti.**
+**Stato: Pages CMS collegato e verificato online. Frontend e importazione WordPress non ancora eseguiti.**
+
+- [Apri il pannello del sito](https://app.pagescms.org/Baccccc/Rovigo-Scacchi-Sito/main)
+- [Repository GitHub privato](https://github.com/Baccccc/Rovigo-Scacchi-Sito)
 
 Questa cartella è la radice del nuovo sito e del futuro repository GitHub. Il pannello sarà quello di [Pages CMS](https://app.pagescms.org): non servono un server CMS, un database WordPress o l'installazione locale del sorgente Pages CMS.
 
@@ -19,15 +22,22 @@ Questa cartella è la radice del nuovo sito e del futuro repository GitHub. Il p
 | Aspetto | Colori principali e icona del sito |
 | Impostazioni sito | Descrizione, lingua, indirizzo e redirect |
 
-I contenuti del vecchio sito non sono ancora importati. Gli archivi sono vuoti; la home è una bozza e gli altri file contengono impostazioni iniziali neutre. I colori sono valori provvisori, non un nuovo progetto grafico.
+I contenuti del vecchio sito non sono ancora importati. Sono presenti tre prove inventate, tutte in stato Archiviato: una notizia, una pagina a sezioni e una partita PGN. La home è una bozza e gli altri file contengono impostazioni iniziali neutre. I colori sono valori provvisori, non un nuovo progetto grafico.
 
 ## Collegamento a Pages CMS
 
-1. Creare un repository GitHub privato dedicato al sito. Caricare **il contenuto di questa cartella**, così `.pages.yml` si trova nella radice del repository. Non caricare la cartella superiore, i backup o il clone `pages-cms`.
-2. Accedere al [servizio ufficiale](https://app.pagescms.org) con GitHub. Abilitare l'accesso dell'app al solo repository del sito.
-3. Aprire repository e ramo `main` nel pannello. Verificare che appaiano tutte le 11 sezioni.
-4. Provare un articolo in bozza: creare, salvare, riaprire, modificare titolo e testo. Verificare che il nome file resti invariato. Archiviare la prova; non eliminarla senza autorizzazione.
-5. Provare una pagina con due sezioni riordinabili, poi immagini, PDF e file PGN. La prova sul servizio reale è ancora da eseguire.
+Il repository privato `Baccccc/Rovigo-Scacchi-Sito`, ramo `main`, è collegato al servizio ufficiale con l'account Baccccc. L'app aveva già accesso al nuovo repository; non sono state modificate le sue autorizzazioni.
+
+Verificato il 26 settembre 2026 nel pannello reale:
+
+- Caricamento delle 11 sezioni e delle 4 librerie media.
+- Creazione di una notizia archiviata, modifica di titolo e testo, riapertura con accenti conservati e nome file invariato.
+- Creazione di una pagina con blocchi testo e lista notizie, riordino tramite i comandi del pannello e verifica dell'ordine nel file salvato su GitHub.
+- Salvataggio e riapertura di un PGN incollato con commento e variante; successivo caricamento del file PGN e salvataggio del relativo riferimento.
+- Svuotamento del campo PGN testuale, salvataggio e controllo del risultato nel repository con `merge: false`.
+- Recupero dei file salvati dal CMS e superamento della validazione locale e dei 10 test.
+
+Il caricamento PGN dal browser è riuscito dopo l'abilitazione dell'accesso agli URL dei file nell'estensione Chrome. Il file salvato conserva il testo originale, normalizzando i fine riga Git su Windows. Immagini e PDF sono configurati ma non sono stati caricati in questa prova; verificarli con i primi allegati durante la migrazione. [Istruzioni per l'estensione](https://developers.openai.com/codex/app/chrome-extension#upload-files).
 
 I controlli locali e GitHub Actions segnalano campi mancanti, riferimenti rotti e combinazioni incoerenti. Questi controlli **non aggiungono messaggi personalizzati al form del servizio Pages CMS**: per esempio il vincolo “file PGN oppure testo” viene verificato dal controllo del repository. Il frontend dovrà eseguire lo stesso controllo prima di pubblicare.
 
@@ -53,10 +63,10 @@ Leggere [AGENTS.md](AGENTS.md). Ogni nuovo contenuto deve avere un campo nel CMS
 - `content/`: file YAML leggibili da CMS e futuro frontend; nessun database necessario.
 - `public/wp-content/uploads/`: futura destinazione degli allegati, mantiene la struttura dei vecchi URL.
 - `scripts/`: validazione dei contenuti e contratto da integrare nella futura build.
-- `tests/`: esempi inventati, eseguiti in memoria e mai inseriti tra i contenuti pubblici.
+- `tests/`: test in memoria e un file PGN inventato per verificare il caricamento. Le tre prove effettuate nel pannello sono riconoscibili nelle raccolte e archiviate.
 - `vendor/pages-cms/`: schema ufficiale con licenza, usato solo per la verifica.
 - `.github/workflows/check-cms.yml`: verifica automatica a ogni push e pull request.
 
-Il salvataggio `merge: true` preserva chiavi non gestite; la nostra verifica rifiuta comunque nuovi campi senza editor. [Documentazione ufficiale](https://pagescms.org/docs/configuration/settings/).
+Il salvataggio usa `merge: false`: riscrive i campi dal modulo senza conservare chiavi esterne allo schema. Tutti i dati devono quindi avere un campo in `.pages.yml`; la verifica rifiuta nuovi campi senza editor. Svuotamento e salvataggio sono stati verificati sul servizio reale. [Documentazione ufficiale](https://pagescms.org/docs/configuration/settings/).
 
 Le funzionalità di impaginazione usano i [blocchi standard](https://pagescms.org/docs/configuration/fields/block/) del servizio. Le etichette e la struttura editoriale sono personalizzate; il tema grafico del pannello ospitato resta quello di Pages CMS.

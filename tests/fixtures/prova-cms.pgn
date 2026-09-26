@@ -1,0 +1,9 @@
+[Event "Prova tecnica CMS - non pubblicare"]
+[Site "Test locale"]
+[Date "2026.09.26"]
+[Round "?"]
+[White "Giocatore inventato A"]
+[Black "Giocatore inventato B"]
+[Result "*"]
+
+1. e4 {Commento di prova} e5 2. Nf3 (2. Bc4 Nc6) Nc6 *
