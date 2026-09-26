@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-26T17:05:30.247Z",
+  "title": "Design System: Circolo Scacchistico Rodigino",
+  "extensions": {
+    "colorMeta": {
+      "primary-orange": {
+        "role": "primary",
+        "displayName": "Arancione del circolo",
+        "canonical": "#ff7c0a",
+        "tonalRamp": [
+          "oklch(15% 0.17 55)",
+          "oklch(27% 0.17 55)",
+          "oklch(39% 0.17 55)",
+          "oklch(51% 0.17 55)",
+          "oklch(63% 0.17 55)",
+          "oklch(75% 0.17 55)",
+          "oklch(87% 0.17 55)",
+          "oklch(95% 0.17 55)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Antracite",
+        "canonical": "#242424",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(39% 0 0)",
+          "oklch(51% 0 0)",
+          "oklch(63% 0 0)",
+          "oklch(75% 0 0)",
+          "oklch(87% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Carta",
+        "canonical": "#fafaf8",
+        "tonalRamp": [
+          "oklch(15% 0.005 95)",
+          "oklch(27% 0.005 95)",
+          "oklch(39% 0.005 95)",
+          "oklch(51% 0.005 95)",
+          "oklch(63% 0.005 95)",
+          "oklch(75% 0.005 95)",
+          "oklch(87% 0.005 95)",
+          "oklch(95% 0.005 95)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Testo secondario",
+        "canonical": "#66645f",
+        "tonalRamp": [
+          "oklch(15% 0.01 95)",
+          "oklch(27% 0.01 95)",
+          "oklch(39% 0.01 95)",
+          "oklch(51% 0.01 95)",
+          "oklch(63% 0.01 95)",
+          "oklch(75% 0.01 95)",
+          "oklch(87% 0.01 95)",
+          "oklch(95% 0.01 95)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filetto",
+        "canonical": "#deddd8",
+        "tonalRamp": [
+          "oklch(15% 0.006 95)",
+          "oklch(27% 0.006 95)",
+          "oklch(39% 0.006 95)",
+          "oklch(51% 0.006 95)",
+          "oklch(63% 0.006 95)",
+          "oklch(75% 0.006 95)",
+          "oklch(87% 0.006 95)",
+          "oklch(95% 0.006 95)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Carta secondaria",
+        "canonical": "#f1f0ec",
+        "tonalRamp": [
+          "oklch(15% 0.006 95)",
+          "oklch(27% 0.006 95)",
+          "oklch(39% 0.006 95)",
+          "oklch(51% 0.006 95)",
+          "oklch(63% 0.006 95)",
+          "oklch(75% 0.006 95)",
+          "oklch(87% 0.006 95)",
+          "oklch(95% 0.006 95)"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Arancione da lettura",
+        "canonical": "#a44600",
+        "tonalRamp": [
+          "oklch(15% 0.13 55)",
+          "oklch(27% 0.13 55)",
+          "oklch(39% 0.13 55)",
+          "oklch(51% 0.13 55)",
+          "oklch(63% 0.13 55)",
+          "oklch(75% 0.13 55)",
+          "oklch(87% 0.13 55)",
+          "oklch(95% 0.13 55)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titolo centrato della home."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titoli delle sezioni."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titoli delle voci e delle schede."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Testo generale e prosa."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Date e categorie delle schede."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "background-color .15s ease, color .15s ease",
+        "purpose": "Hover dei pulsanti e della CTA di navigazione; disattivata con movimento ridotto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "nav-mobile",
+        "value": "850px"
+      },
+      {
+        "name": "home-lead",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pulsante primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Azione rettangolare antracite, usata nell'hero e nei blocchi di pagina.",
+      "html": "<a class=\"ds-button\" href=\"#contatti\">Contattaci</a>",
+      "css": ".ds-button{display:inline-block;padding:13px 22px;border:1px solid var(--ink,#242424);background:var(--ink,#242424);color:var(--paper,#fafaf8);font:600 .92rem/1.55 \"DM Sans\",Arial,sans-serif;text-align:center;text-decoration:none;transition:background-color .15s ease,color .15s ease}.ds-button:hover{background:transparent;color:var(--ink,#242424)}.ds-button:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
+    },
+    {
+      "name": "Pulsante su fondo scuro",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Azione chiara nel blocco di avviso antracite.",
+      "html": "<div class=\"ds-dark-panel\"><a class=\"ds-button-inverse\" href=\"#dettagli\">Scopri di più</a></div>",
+      "css": ".ds-dark-panel{display:inline-block;padding:20px;background:var(--brand,#242424)}.ds-button-inverse{display:inline-block;padding:13px 22px;border:1px solid var(--paper,#fafaf8);background:var(--paper,#fafaf8);color:var(--ink,#242424);font:600 .92rem/1.55 \"DM Sans\",Arial,sans-serif;text-decoration:none;transition:background-color .15s ease,color .15s ease}.ds-button-inverse:hover{background:transparent;color:var(--paper,#fafaf8)}.ds-button-inverse:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button-inverse{transition:none}}"
+    },
+    {
+      "name": "Link editoriale",
+      "kind": "custom",
+      "description": "Link testuale usato nelle schede e nella lettura.",
+      "html": "<a class=\"ds-text-link\" href=\"#notizia\">Leggi la notizia <span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-text-link{display:inline-block;color:#a44600;font:700 .9rem/1.55 \"DM Sans\",Arial,sans-serif;text-decoration:underline;text-underline-offset:.2em}.ds-text-link:hover{text-decoration-thickness:2px}.ds-text-link:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}"
+    },
+    {
+      "name": "Navigazione",
+      "kind": "nav",
+      "description": "Voci compatte con CTA Contattaci e sottolineatura dello stato corrente.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navigazione principale\"><a class=\"ds-nav-link\" href=\"#home\" aria-current=\"page\">Home</a><a class=\"ds-nav-link\" href=\"#attivita\">Attività</a><a class=\"ds-nav-cta\" href=\"#contatti\">Contattaci</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;padding:14px 20px;background:var(--accent,#ff7c0a);font-family:\"DM Sans\",Arial,sans-serif}.ds-nav-link{padding:13px 0;color:var(--ink,#242424);font-size:.9rem;font-weight:600;text-decoration:none}.ds-nav-link:hover,.ds-nav-link[aria-current=\"page\"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}.ds-nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin-left:auto;padding:10px 18px;background:var(--ink,#242424);color:var(--paper,#fafaf8);font-size:.9rem;font-weight:600;text-decoration:none;transition:background-color .15s ease}.ds-nav-cta:hover{background:#3c3c3c}.ds-nav-link:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}.ds-nav-cta:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-nav-cta{transition:none}}"
+    },
+    {
+      "name": "Campo di ricerca",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Campo chiaro con bordo sottile, accanto al comando di ricerca.",
+      "html": "<div class=\"ds-search\"><input class=\"ds-search-input\" type=\"search\" aria-label=\"Cerca nel sito\" placeholder=\"Cerca nel sito\"><button class=\"ds-search-button\" type=\"button\">Cerca</button></div>",
+      "css": ".ds-search{display:flex;gap:10px;font-family:\"DM Sans\",Arial,sans-serif}.ds-search-input{min-width:0;padding:15px;border:1px solid #aaa8a1;border-radius:0;background:var(--paper,#fafaf8);color:var(--ink,#242424);font:inherit}.ds-search-input:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}.ds-search-button{padding:12px 24px;border:0;border-radius:0;background:var(--ink,#242424);color:var(--paper,#fafaf8);font:600 1rem \"DM Sans\",Arial,sans-serif;cursor:pointer}.ds-search-button:hover{background:#424242}.ds-search-button:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}"
+    },
+    {
+      "name": "Notizia in elenco",
+      "kind": "card",
+      "description": "Voce editoriale compatta con data e titolo, come le notizie secondarie della home.",
+      "html": "<article class=\"ds-news\"><time class=\"ds-news-date\" datetime=\"2026-07-18\">18 luglio 2026</time><h3 class=\"ds-news-title\"><a href=\"#notizia\">Orari estivi di apertura del circolo</a></h3></article>",
+      "css": ".ds-news{padding:14px 0;border-top:1px solid var(--line,#deddd8);font-family:\"DM Sans\",Arial,sans-serif}.ds-news-date{color:var(--muted,#66645f);font-size:.73rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.ds-news-title{margin:7px 0 0;color:var(--ink,#242424);font-size:1.02rem;font-weight:650;line-height:1.35;letter-spacing:-.01em}.ds-news-title a{color:inherit;text-decoration:none}.ds-news-title a:hover{text-decoration:underline}.ds-news-title a:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}"
+    },
+    {
+      "name": "Scheda torneo",
+      "kind": "card",
+      "description": "Scheda leggera dei tornei con filetto superiore, titolo e link.",
+      "html": "<article class=\"ds-info-card\"><h3>Tornei a variazione Elo</h3><a href=\"#tornei\">Tornei a variazione Elo <span aria-hidden=\"true\">↗</span></a></article>",
+      "css": ".ds-info-card{padding:22px 0;border-top:1px solid var(--line,#deddd8);background:transparent;font-family:\"DM Sans\",Arial,sans-serif}.ds-info-card h3{margin:7px 0 12px;color:var(--ink,#242424);font-size:clamp(1.2rem,1.7vw,1.55rem);font-weight:650;line-height:1.1;letter-spacing:-.035em}.ds-info-card a{display:inline-block;margin-top:7px;color:#a44600;font-size:.9rem;font-weight:700;text-underline-offset:.2em}.ds-info-card a:hover{text-decoration-thickness:2px}.ds-info-card a:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}"
+    },
+    {
+      "name": "Controllo partita",
+      "kind": "button",
+      "description": "Comando quadrato e sobrio del visualizzatore PGN.",
+      "html": "<button class=\"ds-game-control\" type=\"button\" aria-label=\"Mossa successiva\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 5 8 7-8 7\"/></svg></button>",
+      "css": ".ds-game-control{display:grid;place-items:center;min-width:42px;min-height:42px;padding:7px 10px;border:1px solid #c8c5be;border-radius:0;background:var(--paper,#fafaf8);color:var(--ink,#242424);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}.ds-game-control svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-game-control:hover,.ds-game-control:focus-visible{background:var(--ink,#242424);border-color:var(--ink,#242424);color:var(--paper,#fafaf8)}.ds-game-control:focus-visible{outline:3px solid var(--accent,#ff7c0a);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-game-control{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Il circolo in pagina",
+    "overview": "Il sito presenta un'associazione di scacchi con la chiarezza di una pagina editoriale: una dichiarazione iniziale forte, fotografie del circolo e poi sezioni leggibili. L'arancione occupa la testata e l'hero della home; il resto si posa su carta appena sporca, con testo antracite e linee sottili. Il tono è serio, diretto, senza effetti ornamentali.\n\nLe pagine interne mantengono la stessa famiglia tipografica e lo stesso ritmo, ma la testata torna scura. Notizie, tornei, partite e blocchi di pagina sono alimentati dai contenuti modificabili nel CMS; il sistema visivo deve funzionare anche quando cambiano titoli, fotografie e ordine delle sezioni.",
+    "keyCharacteristics": [
+      "Testata e hero della home formano una superficie arancione piatta, attraversata da guide verticali sottili.",
+      "Fotografie reali e titoli guidano la prima sezione e le notizie.",
+      "Carta chiara, filetti e spaziatura separano i contenuti senza sollevare le superfici.",
+      "Un solo carattere, DM Sans, costruisce tutta la gerarchia."
+    ],
+    "rules": [
+      {
+        "name": "The Single Accent Rule",
+        "body": "Dopo l'hero, l'arancione segnala interazioni o piccoli dettagli; non diventa il fondo ricorrente delle sezioni.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Typeface Rule",
+        "body": "DM Sans copre navigazione, titoli, testo e comandi; non introdurre un secondo font espressivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Immediate Club Rule",
+        "body": "Dopo il benvenuto si vede una foto del circolo con una descrizione breve e un percorso verso le informazioni utili.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Le notizie e le schede si distinguono con immagine, tipografia e bordo superiore, senza ombre o fondi rialzati.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** mantenere l'arancione come accento dominante nel benvenuto e misurato nel resto del sito.",
+      "**Do** usare fotografie e date reali come struttura delle notizie.",
+      "**Do** usare la stessa gerarchia di testo, spazio e filetti per contenuti aggiunti dal CMS.",
+      "**Do** lasciare visibile il focus da tastiera e adattare le griglie alle larghezze piccole."
+    ],
+    "donts": [
+      "**Don't** introdurre ombre, sfumature o controlli giocosi.",
+      "**Don't** aggiungere un secondo font o una palette decorativa.",
+      "**Don't** trasformare notizie e tornei in riquadri pesanti con fondi colorati."
+    ]
+  }
+}

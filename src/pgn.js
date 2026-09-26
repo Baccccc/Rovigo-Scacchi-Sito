@@ -1,41 +1,26 @@
-const symbols = { wk: '♔', wq: '♕', wr: '♖', wb: '♗', wn: '♘', wp: '♙', bk: '♚', bq: '♛', br: '♜', bb: '♝', bn: '♞', bp: '♟' };
+import { Chessboard, COLOR } from '/assets/cm-chessboard/Chessboard.js';
+
 for (const viewer of document.querySelectorAll('.game-viewer')) {
   const bytes = Uint8Array.from(atob(viewer.dataset.games), character => character.charCodeAt(0));
   const games = JSON.parse(new TextDecoder().decode(bytes));
   let game = 0;
   let ply = 0;
   let orientation = viewer.dataset.orientation || 'white';
-  const board = viewer.querySelector('.game-board');
+  const boardElement = viewer.querySelector('.game-board');
+  const chessboard = new Chessboard(boardElement, {
+    position: games[0].positions[0],
+    orientation: orientation === 'black' ? COLOR.black : COLOR.white,
+    assetsUrl: '/assets/cm-chessboard/',
+    style: { animationDuration: 0 }
+  });
   const move = viewer.querySelector('.game-move');
   const comment = viewer.querySelector('.game-comment');
   const notation = viewer.querySelector('.game-notation');
   function draw() {
     const active = games[game];
-    const rows = active.positions[ply].split(' ')[0].split('/');
-    const squares = [];
-    rows.forEach((row, rankIndex) => {
-      let file = 0;
-      for (const char of row) {
-        if (/\d/.test(char)) file += Number(char);
-        else {
-          const color = char === char.toUpperCase() ? 'w' : 'b';
-          squares.push({ file, rank: 7 - rankIndex, piece: symbols[color + char.toLowerCase()] });
-          file += 1;
-        }
-      }
-    });
-    board.replaceChildren();
-    for (let row = 0; row < 8; row++) {
-      for (let column = 0; column < 8; column++) {
-        const file = orientation === 'white' ? column : 7 - column;
-        const rank = orientation === 'white' ? 7 - row : row;
-        const square = document.createElement('span');
-        square.className = `square ${(file + rank) % 2 ? 'light' : 'dark'}`;
-        square.textContent = squares.find(item => item.file === file && item.rank === rank)?.piece || '';
-        square.setAttribute('aria-label', `${'abcdefgh'[file]}${rank + 1} ${square.textContent || 'vuota'}`);
-        board.append(square);
-      }
-    }
+    chessboard.setPosition(active.positions[ply]);
+    boardElement.querySelector('svg')?.setAttribute('aria-label',
+      ply ? `Scacchiera dopo la mossa ${Math.ceil(ply / 2)}${ply % 2 ? '.' : '...'} ${active.moves[ply - 1]}` : 'Scacchiera nella posizione iniziale');
     move.textContent = ply ? `${Math.ceil(ply / 2)}${ply % 2 ? '.' : '...'} ${active.moves[ply - 1]}` : 'Posizione iniziale';
     comment.textContent = active.comments.find(item => item.fen === active.positions[ply])?.comment || '';
     comment.hidden = !comment.textContent;
@@ -62,7 +47,10 @@ for (const viewer of document.querySelectorAll('.game-viewer')) {
     if (action === 'back') ply = Math.max(0, ply - 1);
     if (action === 'next') ply = Math.min(games[game].moves.length, ply + 1);
     if (action === 'last') ply = games[game].moves.length;
-    if (action === 'flip') orientation = orientation === 'white' ? 'black' : 'white';
+    if (action === 'flip') {
+      orientation = orientation === 'white' ? 'black' : 'white';
+      chessboard.setOrientation(orientation === 'black' ? COLOR.black : COLOR.white);
+    }
     draw();
   }));
   viewer.tabIndex = 0;

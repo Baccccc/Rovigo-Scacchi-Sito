@@ -1,66 +1,76 @@
 {
   "menu": [
     {
-      "label": "HOME",
+      "label": "Home",
       "url": "/"
     },
     {
-      "label": "STRUTTURA",
+      "label": "Chi siamo",
       "url": "/chi-siamo/",
       "children": [
         {
-          "label": "CHI SIAMO",
-          "url": "/chi-siamo/"
-        },
-        {
-          "label": "CONSIGLIO",
+          "label": "Consiglio",
           "url": "/consiglio-direttivo-2025-2027/"
         },
         {
-          "label": "STATUTO",
+          "label": "Statuto",
           "url": "/statuto-del-circolo/"
         },
         {
-          "label": "DELIBERAZIONI",
+          "label": "Deliberazioni",
           "url": "/deliberazioni-del-circolo/"
         },
         {
-          "label": "GALLERIA",
+          "label": "Galleria",
           "url": "/galleria/"
+        },
+        {
+          "label": "Safeguarding",
+          "url": "/safeguarding/"
         }
       ]
     },
     {
-      "label": "ORARI DEL CIRCOLO",
+      "label": "Orari",
       "url": "/orari-del-circolo/"
     },
     {
-      "label": "TORNEI",
-      "url": "/tutti-i-tornei/"
+      "label": "Attività",
+      "url": "/attivita/",
+      "children": [
+        {
+          "label": "Tornei",
+          "url": "/tornei/"
+        },
+        {
+          "label": "Partite",
+          "url": "/partite/"
+        },
+        {
+          "label": "Notizie",
+          "url": "/notizie/"
+        }
+      ]
     },
     {
-      "label": "PARTITE",
-      "url": "/partite/"
-    },
-    {
-      "label": "NOTIZIE",
-      "url": "/blog/"
-    },
-    {
-      "label": "PREMIO PENTO",
+      "label": "Premio Pento",
       "url": "/premio-carlo-pento/"
     },
     {
-      "label": "SAFEGUARDING",
-      "url": "/safeguarding/"
-    },
-    {
-      "label": "CONTATTACI",
+      "label": "Contattaci",
       "url": "/contattaci/"
     }
   ],
-  "footer": "## VIENI A TROVARCI...\nTI ASPETTIAMO!",
+  "footer": "Vieni a trovarci. Ti aspettiamo!",
   "footer_links": [
+    {
+      "label": "Orari",
+      "url": "/orari-del-circolo/"
+    },
+    {
+      "label": "Safeguarding",
+      "url": "/safeguarding/"
+    },
     {
       "label": "rovigoscacchi@pec.it",
       "url": "mailto:rovigoscacchi@pec.it"

@@ -1,20 +1,27 @@
 {
-  "title": "Rovigo, da generazioni un punto di riferimento per gli appassionati",
+  "title": "Un punto di riferimento per gli appassionati",
   "status": "published",
   "sections": [
     {
-      "type": "text",
+      "type": "image_text",
+      "image": "/wp-content/uploads/2024/09/DSC00627-scaled-1-scaled.jpg",
+      "alt": "Due giocatori di scacchi al tavolo durante un torneo, con altre partite sullo sfondo",
+      "link": {
+        "label": "Chi siamo",
+        "url": "/chi-siamo/"
+      },
       "heading": "Il circolo",
-      "body": "UN ANTICO CLUB DI SCACCHI\n\nFondato negli anni '80 con radici nel dopoguerra, il Circolo Scacchistico Rodigino è un pilastro per gli scacchisti di Rovigo, unendo tradizione e innovazione. Impegnato in competizioni prestigiose e nella formazione dei giovani, il circolo continua a promuovere la passione per il gioco, accogliendo giocatori di tutte le età e livelli."
+      "body": "Il Circolo Scacchistico Rodigino riunisce gli appassionati di Rovigo dagli anni '80, con radici nel dopoguerra. Tra competizioni, corsi e gioco libero, accoglie persone di ogni età e livello e coltiva la passione per gli scacchi."
+    },
+    {
+      "type": "news_list",
+      "heading": "Le ultime novità",
+      "limit": 6
     },
     {
       "type": "gallery",
       "heading": "Il circolo in immagini",
       "images": [
-        {
-          "image": "/wp-content/uploads/2024/09/DSC00627-scaled-1-scaled.jpg",
-          "alt": "Due giocatori di scacchi al tavolo durante un torneo, con altre partite sullo sfondo"
-        },
         {
           "image": "/wp-content/uploads/2024/09/Mardimago-11-luglio-2010-011-scaled-1.jpg",
           "alt": "Due giocatori di scacchi si affrontano all'aperto mentre altre partite si svolgono ai tavoli vicini"
@@ -24,11 +31,6 @@
           "alt": "Giocatori impegnati in più partite di scacchi in una sala"
         }
       ]
-    },
-    {
-      "type": "news_list",
-      "heading": "Le ultime novità",
-      "limit": 6
     },
     {
       "type": "cards",
@@ -76,7 +78,7 @@
     {
       "type": "text",
       "heading": "Cenni storici",
-      "body": "## Le Origini e la Tradizione del Circolo Scacchistico Rodigino\n\nIl Circolo Scacchistico Rodigino nasce negli anni '80 grazie alla passione di alcuni giocatori e all'iniziativa dell'allora presidente Angelo Lerario. Originariamente denominato ‘Circolo scacchistico DLF Rovigo’, il circolo ha radici profonde, risalenti al dopoguerra con giocatori già attivi al Cafè Lodi. Rovigo, con una storia di due campionati italiani vinti nel 1956 e 1966, è stata una fucina di talenti scacchistici, dimostrando precocità e intraprendenza negli anni '50 e '60 con incontri e tornei innovativi.\n\nGli anni 70\n\nNegli anni '70, il Circolo Scacchistico Rodigino si distingue per l'attività nelle manifestazioni a squadre della Lega Veneta per gli Scacchi, con notevoli successi sotto la guida del CM Roberto Schiesari. Il circolo, noto per gli eventi prestigiosi organizzati, come il Torneo Open Internazionale del 1972, raggiunge un picco di iscritti durante il match Spasski-Fischer. Tuttavia, l’eccessivo afflusso e la mancanza di risorse portano alla dispersione di molti partecipanti. Anche il Circolo di Badia Polesine emerge come importante centro per il gioco per corrispondenza.\n\nGli anni 80\n\nAlla fine degli anni '70, la scomparsa del CM Roberto Schiesari e la mancanza di una sede appropriata causano il declino del circolo. Tuttavia, negli anni '80, la parrocchia di San Pio X, sotto la guida di Don Carlo Ferrari, rivitalizza il movimento con una sala di gioco all'aperto che diventa il punto di ritrovo per una nuova generazione di scacchisti. Con la scomparsa del parroco, il circolo DLF mantiene la sua vitalità, raggiungendo la serie B del campionato italiano a squadre nel 1999.\n\nIl nuovo millennio\n\nNel nuovo millennio, il Circolo Scacchistico Rodigino si unisce con il circolo di Lendinara per contrastare un indebolimento e garantire la partecipazione ai campionati. Nonostante l’affiliazione come Circolo di Lendinara-Rovigo, il circolo mantiene una forte identità e una sede propria. Dopo il trasferimento nel 2006, il circolo si rilancia con tre squadre iscritte al campionato italiano a squadre nel 2008, mostrando una rinnovata vitalità con un mix di veterani e giovani promesse."
+      "body": "### Le Origini e la Tradizione del Circolo Scacchistico Rodigino\n\nIl Circolo Scacchistico Rodigino nasce negli anni '80 grazie alla passione di alcuni giocatori e all'iniziativa dell'allora presidente Angelo Lerario. Originariamente denominato ‘Circolo scacchistico DLF Rovigo’, il circolo ha radici profonde, risalenti al dopoguerra con giocatori già attivi al Cafè Lodi. Rovigo, con una storia di due campionati italiani vinti nel 1956 e 1966, è stata una fucina di talenti scacchistici, dimostrando precocità e intraprendenza negli anni '50 e '60 con incontri e tornei innovativi.\n\n### Gli anni 70\n\nNegli anni '70, il Circolo Scacchistico Rodigino si distingue per l'attività nelle manifestazioni a squadre della Lega Veneta per gli Scacchi, con notevoli successi sotto la guida del CM Roberto Schiesari. Il circolo, noto per gli eventi prestigiosi organizzati, come il Torneo Open Internazionale del 1972, raggiunge un picco di iscritti durante il match Spasski-Fischer. Tuttavia, l’eccessivo afflusso e la mancanza di risorse portano alla dispersione di molti partecipanti. Anche il Circolo di Badia Polesine emerge come importante centro per il gioco per corrispondenza.\n\n### Gli anni 80\n\nAlla fine degli anni '70, la scomparsa del CM Roberto Schiesari e la mancanza di una sede appropriata causano il declino del circolo. Tuttavia, negli anni '80, la parrocchia di San Pio X, sotto la guida di Don Carlo Ferrari, rivitalizza il movimento con una sala di gioco all'aperto che diventa il punto di ritrovo per una nuova generazione di scacchisti. Con la scomparsa del parroco, il circolo DLF mantiene la sua vitalità, raggiungendo la serie B del campionato italiano a squadre nel 1999.\n\n### Il nuovo millennio\n\nNel nuovo millennio, il Circolo Scacchistico Rodigino si unisce con il circolo di Lendinara per contrastare un indebolimento e garantire la partecipazione ai campionati. Nonostante l’affiliazione come Circolo di Lendinara-Rovigo, il circolo mantiene una forte identità e una sede propria. Dopo il trasferimento nel 2006, il circolo si rilancia con tre squadre iscritte al campionato italiano a squadre nel 2008, mostrando una rinnovata vitalità con un mix di veterani e giovani promesse."
     }
   ],
   "seo": {

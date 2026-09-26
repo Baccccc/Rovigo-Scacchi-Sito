@@ -4,7 +4,7 @@
   "sections": [
     {
       "type": "news_list",
-      "heading": "Notizie",
+      "heading": "",
       "limit": 100
     }
   ],

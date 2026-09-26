@@ -1,0 +1,35 @@
+{
+  "title": "Attività",
+  "status": "published",
+  "sections": [
+    {
+      "type": "cards",
+      "items": [
+        {
+          "title": "Tornei",
+          "body": "Esplora le categorie, le date e i dettagli dei tornei.",
+          "link": {
+            "label": "Scopri i tornei",
+            "url": "/tornei/"
+          }
+        },
+        {
+          "title": "Partite",
+          "body": "Rivedi le partite dell'archivio mossa dopo mossa.",
+          "link": {
+            "label": "Esplora le partite",
+            "url": "/partite/"
+          }
+        },
+        {
+          "title": "Notizie",
+          "body": "Leggi gli aggiornamenti e le comunicazioni del circolo.",
+          "link": {
+            "label": "Leggi le notizie",
+            "url": "/notizie/"
+          }
+        }
+      ]
+    }
+  ]
+}

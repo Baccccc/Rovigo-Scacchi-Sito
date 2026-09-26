@@ -6,6 +6,27 @@ if (menu && nav) {
     menu.setAttribute('aria-expanded', String(!expanded));
     nav.classList.toggle('is-open', !expanded);
   });
+  for (const button of nav.querySelectorAll('.submenu-toggle')) {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      for (const other of nav.querySelectorAll('.submenu-toggle')) {
+        other.setAttribute('aria-expanded', 'false');
+        other.closest('.has-submenu')?.classList.remove('is-open');
+      }
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.closest('.has-submenu')?.classList.toggle('is-open', !expanded);
+    });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (nav.classList.contains('is-open')) menu.focus();
+    nav.classList.remove('is-open');
+    menu.setAttribute('aria-expanded', 'false');
+    for (const button of nav.querySelectorAll('.submenu-toggle')) {
+      button.setAttribute('aria-expanded', 'false');
+      button.closest('.has-submenu')?.classList.remove('is-open');
+    }
+  });
 }
 
 const search = document.querySelector('#site-search');
