@@ -26,6 +26,11 @@ const link = (item, className = '') => {
 const image = (src, alt, className = '', extra = '') => src && safeUrl(src)
   ? `<img src="${attr(src)}" alt="${attr(alt || '')}" loading="${extra.includes('loading=') ? 'eager' : 'lazy'}" decoding="async"${className ? ` class="${className}"` : ''}>`
   : '';
+const galleryFigure = item => {
+  const src = safeUrl(item.image);
+  if (!src) return '';
+  return `<figure><a class="gallery-open" href="${attr(src)}" data-lightbox aria-label="Ingrandisci: ${attr(item.alt || 'fotografia del circolo')}">${image(src, item.alt)}</a>${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}</figure>`;
+};
 const heading = value => value ? `<h2 class="section-heading">${escapeHtml(value)}</h2>` : '';
 const limit = (items, n) => items.slice(0, Number.isFinite(n) ? Math.max(0, n) : 6);
 const dateIt = (value, timezone = 'Europe/Rome') => {
@@ -93,7 +98,31 @@ function tournamentCard(record, context) {
   return `<article class="entry-card"><div class="entry-card-body"><span class="item-kind">${escapeHtml(record.category || 'Torneo')}</span><h3><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h3>${date ? `<p>${escapeHtml(date)}</p>` : ''}${record.location ? `<p>${escapeHtml(record.location)}</p>` : ''}<a class="text-link" href="${attr(record._url)}">Dettagli torneo <span aria-hidden="true">↗</span></a></div></article>`;
 }
 function gameCard(record, context) {
-  return `<article class="entry-card"><div class="entry-card-body"><span class="item-kind">${dateIt(record.date, context.settings.site.timezone) || 'Partita'}</span><h3><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h3>${record.white || record.black ? `<p>${escapeHtml(record.white || '?')} – ${escapeHtml(record.black || '?')}${record.result ? ` · ${escapeHtml(record.result)}` : ''}</p>` : ''}<a class="text-link" href="${attr(record._url)}">Guarda la partita <span aria-hidden="true">↗</span></a></div></article>`;
+  return `<article class="entry-card game-entry-card">${gameCover(record)}<div class="entry-card-body"><span class="item-kind">${dateIt(record.date, context.settings.site.timezone) || 'Partita'}</span><h3><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h3>${record.white || record.black ? `<p>${escapeHtml(record.white || '?')} – ${escapeHtml(record.black || '?')}${record.result ? ` · ${escapeHtml(record.result)}` : ''}</p>` : ''}<a class="text-link" href="${attr(record._url)}">Guarda la partita <span aria-hidden="true">↗</span></a></div></article>`;
+}
+
+function gameCover(record) {
+  const game = gameData(record).games[0];
+  const board = new Chess(game.positions.at(-1)).board();
+  const black = record.orientation === 'black';
+  let squares = '';
+  let pieces = '';
+  for (let row = 0; row < 8; row++) {
+    for (let column = 0; column < 8; column++) {
+      const sourceRow = black ? 7 - row : row;
+      const sourceColumn = black ? 7 - column : column;
+      const square = `${String.fromCharCode(97 + sourceColumn)}${8 - sourceRow}`;
+      const x = column * 40;
+      const y = row * 40;
+      squares += `<rect x="${x}" y="${y}" width="40" height="40" class="${(row + column) % 2 ? 'game-cover-dark' : 'game-cover-light'}"/>`;
+      if (game.lastMove?.from === square || game.lastMove?.to === square) {
+        squares += `<rect x="${x}" y="${y}" width="40" height="40" class="game-cover-last-move"/>`;
+      }
+      const piece = board[sourceRow][sourceColumn];
+      if (piece) pieces += `<use href="/assets/cm-chessboard/pieces/standard.svg#${piece.color}${piece.type}" x="${x}" y="${y}"/>`;
+    }
+  }
+  return `<a class="game-cover-link" href="${attr(record._url)}" aria-label="Apri ${attr(record.title)}: posizione finale della partita"><svg class="game-cover-board" viewBox="0 0 320 320" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${squares}${pieces}</svg></a>`;
 }
 
 function homeActivityLinks(context) {
@@ -108,7 +137,12 @@ function renderBlock(block, context, options = {}) {
   switch (block.type) {
     case 'text': return `<section class="${sectionClass}">${title}<div class="prose">${markdown(block.body)}</div></section>`;
     case 'image_text': return `<section class="${sectionClass} split"><div class="split-media">${image(block.image, block.alt)}</div><div>${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button')}</div>${options.homeLead ? homeActivityLinks(context) : ''}</section>`;
-    case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(block.images || []).map(item => `<figure>${image(item.image, item.alt)}${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>`;
+    case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(block.images || []).map(galleryFigure).join('')}</div></section>`;
+    case 'map': {
+      const club = context.settings.club;
+      const embedded = safeUrl(club.map_embed_url);
+      return embedded ? `<section class="${sectionClass}">${title}<div class="map-frame"><iframe src="${attr(embedded)}" title="${attr(block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${safeUrl(club.map_url) ? `<a class="text-link map-directions" href="${attr(club.map_url)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</section>` : '';
+    }
     case 'documents': {
       const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
       return `<section class="${sectionClass}">${title}<ul class="document-list">${items.map(documentCard).join('')}</ul></section>`;
@@ -158,18 +192,29 @@ function videoEmbed(url, caption) {
     : `<a class="video-link" href="${attr(url)}" rel="noopener noreferrer">Guarda il video <span aria-hidden="true">↗</span></a>`;
 }
 
-function gameViewer(record) {
+const parsedGameCache = new WeakMap();
+function gameData(record) {
+  if (parsedGameCache.has(record)) return parsedGameCache.get(record);
   const pgn = record.pgn_text || (record.pgn_file ? fs.readFileSync(path.join(root, 'public', record.pgn_file.replace(/^\//, '')), 'utf8') : '');
-  const id = `game-${record._file?.replace(/[^a-z0-9]/gi, '-') || 'embedded'}`;
   const games = pgn.trim().split(/(?=^\[Event\s+"[^"]*"\]\s*$)/m).filter(Boolean).map(source => {
     const parsed = new Chess();
     try { parsed.loadPgn(source); } catch (error) { throw new Error(`${record._file}: PGN non navigabile: ${error.message}`); }
     const replay = new Chess();
     const positions = [replay.fen()];
-    const moves = parsed.history().map(san => { replay.move(san); positions.push(replay.fen()); return san; });
-    return { positions, moves, comments: parsed.getComments?.() || [], label: parsed.header().Event || record.title };
+    const history = parsed.history({ verbose: true });
+    const moves = history.map(move => { replay.move(move.san); positions.push(replay.fen()); return move.san; });
+    const last = history.at(-1);
+    return { positions, moves, comments: parsed.getComments?.() || [], label: parsed.header().Event || record.title, lastMove: last ? { from: last.from, to: last.to } : null };
   });
   if (!games.length) throw new Error(`${record._file}: PGN vuoto`);
+  const data = { pgn, games };
+  parsedGameCache.set(record, data);
+  return data;
+}
+
+function gameViewer(record) {
+  const { pgn, games } = gameData(record);
+  const id = `game-${record._file?.replace(/[^a-z0-9]/gi, '-') || 'embedded'}`;
   const data = Buffer.from(JSON.stringify(games)).toString('base64');
   return `<div class="game-viewer" data-games="${data}" data-orientation="${attr(record.orientation || 'white')}" id="${attr(id)}">${games.length > 1 ? `<label class="game-selector-label">Partita <select class="game-selector">${games.map((game, index) => `<option value="${index}">${escapeHtml(game.label || `Partita ${index + 1}`)}</option>`).join('')}</select></label>` : ''}<div class="game-board"></div><div class="game-controls"><button type="button" data-step="first" aria-label="Posizione iniziale">${gameIcons.first}</button><button type="button" data-step="back" aria-label="Mossa precedente">${gameIcons.back}</button><span class="game-move" aria-live="polite">Posizione iniziale</span><button type="button" data-step="next" aria-label="Mossa successiva">${gameIcons.next}</button><button type="button" data-step="last" aria-label="Ultima mossa">${gameIcons.last}</button><button type="button" data-step="flip" aria-label="Ruota scacchiera">${gameIcons.flip}<span>Ruota</span></button></div><p class="game-comment" aria-live="polite"></p><div class="game-notation" aria-label="Mosse della partita"></div><details><summary>PGN completo, commenti e varianti</summary><pre>${escapeHtml(pgn)}</pre></details><p class="game-credit">Scacchiera <a href="https://github.com/shaack/cm-chessboard">cm-chessboard</a>, pezzi Wikimedia di Cburnett e Rfc1394 adattati da shaack, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></div>`;
 }
@@ -286,8 +331,7 @@ export function buildSite() {
   };
   const home = settings.home;
   const heroContact = settings.navigation.menu?.find(item => item.url === '/contattaci/');
-  const heroAbout = settings.navigation.menu?.find(item => item.url === '/chi-siamo/');
-  const heroActions = heroContact || heroAbout ? `<div class="hero-actions">${heroContact ? link(heroContact, 'button button-dark') : ''}${heroAbout ? link(heroAbout, 'hero-text-link') : ''}</div>` : '';
+  const heroActions = heroContact ? `<div class="hero-actions">${link(heroContact, 'button button-dark')}</div>` : '';
   const clubName = settings.site.name || settings.club.name || 'Circolo Scacchistico Rodigino';
   add('/', home.title, layout({ title: home.title, url: '/', record: home, context, body: `<section class="home-intro"><div class="container hero-inner"><p class="hero-side-name">${escapeHtml(clubName)}</p><h1>${escapeHtml(home.title)}</h1>${heroActions}</div></section>${(home.sections || []).map((block, index) => renderBlock(block, context, { homeLead: index === 0 && block.type === 'image_text' })).join('')}` }), home);
   for (const page of published(collections.pages)) {
@@ -295,7 +339,7 @@ export function buildSite() {
     add(page._url, page.title, layout({ title: page.title, url: page._url, record: page, context, body }), page);
   }
   for (const item of published(collections.news)) {
-    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(img => `<figure>${image(img.image, img.alt)}${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
+    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body, type: 'article', date: item.date }), item, item.date);
   }
   for (const item of published(collections.tournaments)) {

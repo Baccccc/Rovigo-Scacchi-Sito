@@ -147,6 +147,12 @@ content:
                     label: Didascalia
                     type: string
                 list: true
+          - name: map
+            label: Mappa del circolo
+            fields:
+              - name: heading
+                label: Titolo
+                type: string
           - name: documents
             label: Documenti scaricabili
             fields:
@@ -754,6 +760,11 @@ content:
       - name: map_url
         label: Link alla mappa
         type: string
+      - name: map_embed_url
+        label: URL mappa incorporata
+        type: string
+        required: true
+        description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
       - name: hours
         label: Orari
         type: object

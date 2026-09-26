@@ -118,7 +118,7 @@ La palette usa un solo accento vivo e neutri caldi appena percepibili.
 
 ## Layout
 
-Il contenitore arriva a 1280px e lascia margini fluidi (`clamp(32px, 7vw, 96px)` complessivi); sotto 600px usa 18px per lato. Le sezioni generali hanno respiro verticale (`clamp(56px, 6.5vw, 98px)`) e sono separate da un filetto. Nella home, testata e hero occupano insieme almeno l'intera altezza visibile (`100svh`); la fotografia e la presentazione del circolo iniziano dopo il primo schermo. Questa composizione specifica resta una scelta della home, non una regola per ogni pagina.
+Il contenitore arriva a 1280px e lascia margini fluidi (`clamp(32px, 7vw, 96px)` complessivi); sotto 600px usa 18px per lato. Le sezioni generali hanno respiro verticale (`clamp(56px, 6.5vw, 98px)`) e sono separate da un filetto. Nella home, testata e hero occupano insieme circa tre quarti dell'altezza visibile (`75svh`), così la sezione chiara successiva si intravede subito. Questa composizione specifica resta una scelta della home, non una regola per ogni pagina.
 
 La prima sezione della home dispone fotografia, testo e un piccolo elenco di attività in tre colonne da 1100px; sotto, si ricompone. Le ultime notizie accostano un articolo fotografico principale a una lista di titoli e date; a 850px diventano un'unica colonna. Gallerie e griglie scendono a una colonna sotto 600px. La navigazione diventa un menu espandibile sotto 850px; i sottomenu hanno comandi dedicati.
 
@@ -145,7 +145,9 @@ La geometria è rettangolare e nitida (raggio 0px). Pulsanti, input e controlli 
 ### Cards / Containers
 
 - **Notizie:** nessuna ombra o cornice piena. Una linea superiore apre la voce; fotografia proporzionata, data in maiuscolo, titolo e testo opzionale costruiscono la gerarchia. In home la prima notizia è fotografica e le successive sono righe compatte.
-- **Tornei e partite:** stessa struttura leggera. In home i tornei possono mostrare piccole icone monocromatiche provenienti dal CMS; le partite sono voci testuali separate da filetti.
+- **Tornei e partite:** stessa struttura leggera. In home i tornei possono mostrare piccole icone monocromatiche provenienti dal CMS; ogni partita mostra una scacchiera con la posizione finale ricavata dal suo PGN.
+- **Galleria:** sei immagini CMS formano due righe da tre su desktop. Ogni foto si apre a dimensione maggiore in una finestra modale con comandi da tastiera; il link diretto all'immagine resta disponibile senza JavaScript.
+- **Mappa:** il blocco riordinabile compare in home e in Chi siamo. La posizione e il link alle indicazioni sono gestiti nelle impostazioni del circolo.
 
 ### Inputs / Fields
 
@@ -158,7 +160,7 @@ Il simbolo del circolo appare da solo, senza scritta accanto. Le voci hanno test
 
 ### Hero and editorial lead
 
-La home usa un titolo grande centrato, il pulsante Contattaci e un link testuale Chi siamo; il nome del circolo resta in piccolo a lato su desktop. Subito dopo arriva una fotografia orizzontale, la descrizione del circolo e, dove c'è spazio, l'elenco delle attività. La coppia foto/testo è il segno di apertura della pagina.
+La home usa un titolo grande centrato e il pulsante Contattaci; il nome del circolo resta in piccolo a lato su desktop. La sezione chiara successiva entra nell'ultimo quarto del primo schermo con una fotografia orizzontale, la descrizione del circolo e, dove c'è spazio, l'elenco delle attività.
 
 ## Do's and Don'ts
 

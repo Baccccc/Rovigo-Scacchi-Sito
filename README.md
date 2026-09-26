@@ -14,7 +14,7 @@ Il dettaglio dell'importazione e dei limiti del backup è in [docs/importazione.
 
 `.pages.yml` configura 11 sezioni: pagine, notizie, tornei, partite, documenti, categorie, impostazioni del circolo, home, menu, aspetto e sito. Il pannello ufficiale Pages CMS è stato verificato online con la creazione, modifica e riapertura di contenuti e PGN. Le modifiche al CMS vengono salvate nel repository e la build le rende visibili nel sito.
 
-Tutti i campi usati dal frontend sono nello schema CMS. `npm run check:cms` verifica 217 file di contenuto, riferimenti e vincoli. Il servizio Pages CMS non mostra messaggi personalizzati per ogni vincolo: la build e GitHub Actions bloccano contenuti non validi.
+Tutti i campi usati dal frontend sono nello schema CMS. `npm run check:cms` verifica 218 file di contenuto, riferimenti e vincoli. Il servizio Pages CMS non mostra messaggi personalizzati per ogni vincolo: la build e GitHub Actions bloccano contenuti non validi.
 
 ## Verifica locale
 

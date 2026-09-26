@@ -50,6 +50,14 @@ function validateValue(f,value,at,context) {
   if(f.name==='url' || f.name==='map_url') {
     if(!/^(https:\/\/[^\s]+|\/(?!\/)[^\s]*|mailto:[^\s]+|tel:[^\s]+|#[^\s]+)$/.test(value)) fail(at,'Usare un percorso locale o un URL https, mailto, tel');
   }
+  if(f.name==='map_embed_url') {
+    let url;
+    try { url=new URL(value); } catch { fail(at,'URL Google Maps per incorporamento non valido'); }
+    if(url.protocol!=='https:' || !['www.google.com','maps.google.com'].includes(url.hostname) ||
+      !(url.pathname==='/maps' && url.searchParams.get('output')==='embed' ||
+        url.pathname==='/maps/embed' && url.searchParams.has('pb')))
+      fail(at,'Usare un URL di incorporamento Google Maps');
+  }
   if(f.type==='rich-text' && /<\/?[a-z][^>]*>|\[\/?(?:table|cz_\w+|rpb\w*)\b/i.test(value)) fail(at,'HTML o shortcode WordPress da convertire in contenuto editabile');
   if(f.type==='image' || f.type==='file') {
     const media = config.media.find(m=>m.name===f.options?.media);

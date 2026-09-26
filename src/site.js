@@ -63,3 +63,55 @@ if (search) {
   if (new URLSearchParams(location.search).has('q')) field.value = new URLSearchParams(location.search).get('q');
   form?.addEventListener('submit', event => { event.preventDefault(); run(); });
 }
+
+const galleryLinks = [...document.querySelectorAll('.gallery a[data-lightbox]')];
+if (galleryLinks.length && typeof HTMLDialogElement !== 'undefined') {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.setAttribute('aria-label', 'Fotografia ingrandita');
+  dialog.innerHTML = '<div class="lightbox-bar"><span class="lightbox-count"></span><button class="lightbox-close" type="button">Chiudi <span aria-hidden="true">×</span></button></div><img class="lightbox-image" alt=""><div class="lightbox-bottom"><p class="lightbox-caption"></p><div class="lightbox-nav"><button type="button" data-direction="-1" aria-label="Fotografia precedente">←</button><button type="button" data-direction="1" aria-label="Fotografia successiva">→</button></div></div>';
+  document.body.append(dialog);
+  const fullImage = dialog.querySelector('.lightbox-image');
+  const caption = dialog.querySelector('.lightbox-caption');
+  const count = dialog.querySelector('.lightbox-count');
+  const close = dialog.querySelector('.lightbox-close');
+  const navigation = dialog.querySelector('.lightbox-nav');
+  let activeLinks = [];
+  let activeIndex = 0;
+  let opener = null;
+  function showImage() {
+    const selected = activeLinks[activeIndex];
+    fullImage.src = selected.href;
+    fullImage.alt = selected.querySelector('img')?.alt || '';
+    caption.textContent = selected.closest('figure')?.querySelector('figcaption')?.textContent || fullImage.alt;
+    count.textContent = `${activeIndex + 1} / ${activeLinks.length}`;
+    navigation.hidden = activeLinks.length < 2;
+  }
+  for (const link of galleryLinks) {
+    link.addEventListener('click', event => {
+      if (typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      opener = link;
+      activeLinks = [...link.closest('.gallery').querySelectorAll('a[data-lightbox]')];
+      activeIndex = activeLinks.indexOf(link);
+      showImage();
+      dialog.showModal();
+      close.focus();
+    });
+  }
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => opener?.focus());
+  function step(direction) {
+    activeIndex = (activeIndex + direction + activeLinks.length) % activeLinks.length;
+    showImage();
+  }
+  navigation.querySelectorAll('button').forEach(button => button.addEventListener('click', () => step(Number(button.dataset.direction))));
+  dialog.addEventListener('keydown', event => {
+    if (activeLinks.length < 2) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+}

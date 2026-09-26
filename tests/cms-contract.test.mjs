@@ -34,6 +34,12 @@ test('Blocchi riordinabili con dati conservati; blocchi ignoti rifiutati',()=>{
   assert.deepEqual(parse(stringify(page)).sections,page.sections);
   assert.throws(()=>validateRecord('pages',{...page,sections:[{type:'custom_html',code:'<p>X</p>'}]}),/sconosciuto/);
 });
+test('La mappa resta editabile nel CMS e accetta solo un URL embed Google Maps',()=>{
+  const embed='https://maps.google.com/maps?q=Piazza%20XX%20Settembre%203%2C%20Rovigo&output=embed';
+  validateRecord('club',{name:'Circolo di prova',map_embed_url:embed});
+  validateRecord('home',{title:'Home',status:'published',sections:[{type:'map',heading:'Dove giochiamo'}]});
+  assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
+});
 test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
   const file='content/games/prova.yaml';
   assert.throws(()=>validateRecord('news',{...news,games:[file]},{records:new Map()}),/inesistente/);
