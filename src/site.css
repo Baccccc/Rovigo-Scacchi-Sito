@@ -118,7 +118,7 @@ body:not(.page-home) .site-header nav .nav-cta:hover{background:#eae9e4;color:va
 .page-home{--home-header-height:86px}
 .page-home .header-row{min-height:var(--home-header-height)}
 .page-home .home-intro{padding:0}
-.page-home .hero-inner{min-height:calc(75vh - var(--home-header-height));min-height:calc(75svh - var(--home-header-height));padding-block:40px}
+.page-home .hero-inner{min-height:calc(80vh - var(--home-header-height));min-height:calc(80svh - var(--home-header-height));padding-block:40px}
 .page-home .hero-side-name{top:50%;transform:translateY(-50%)}
 @media(max-width:1299px){.page-home .hero-side-name{transform:none}}
 @media(max-width:850px){.page-home{--home-header-height:76px}}

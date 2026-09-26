@@ -118,7 +118,7 @@ La palette usa un solo accento vivo e neutri caldi appena percepibili.
 
 ## Layout
 
-Il contenitore arriva a 1280px e lascia margini fluidi (`clamp(32px, 7vw, 96px)` complessivi); sotto 600px usa 18px per lato. Le sezioni generali hanno respiro verticale (`clamp(56px, 6.5vw, 98px)`) e sono separate da un filetto. Nella home, testata e hero occupano insieme circa tre quarti dell'altezza visibile (`75svh`), così la sezione chiara successiva si intravede subito. Questa composizione specifica resta una scelta della home, non una regola per ogni pagina.
+Il contenitore arriva a 1280px e lascia margini fluidi (`clamp(32px, 7vw, 96px)` complessivi); sotto 600px usa 18px per lato. Le sezioni generali hanno respiro verticale (`clamp(56px, 6.5vw, 98px)`) e sono separate da un filetto. Nella home, testata e hero occupano insieme circa quattro quinti dell'altezza visibile (`80svh`), così la sezione chiara successiva si intravede subito. Questa composizione specifica resta una scelta della home, non una regola per ogni pagina.
 
 La prima sezione della home dispone fotografia, testo e un piccolo elenco di attività in tre colonne da 1100px; sotto, si ricompone. Le ultime notizie accostano un articolo fotografico principale a una lista di titoli e date; a 850px diventano un'unica colonna. Gallerie e griglie scendono a una colonna sotto 600px. La navigazione diventa un menu espandibile sotto 850px; i sottomenu hanno comandi dedicati.
 
@@ -160,7 +160,7 @@ Il simbolo del circolo appare da solo, senza scritta accanto. Le voci hanno test
 
 ### Hero and editorial lead
 
-La home usa un titolo grande centrato e il pulsante Contattaci; il nome del circolo resta in piccolo a lato su desktop. La sezione chiara successiva entra nell'ultimo quarto del primo schermo con una fotografia orizzontale, la descrizione del circolo e, dove c'è spazio, l'elenco delle attività.
+La home usa un titolo grande centrato e il pulsante Contattaci; il nome del circolo resta in piccolo a lato su desktop. La sezione chiara successiva entra nell'ultimo quinto del primo schermo con una fotografia orizzontale, la descrizione del circolo e, dove c'è spazio, l'elenco delle attività.
 
 ## Do's and Don'ts
 
