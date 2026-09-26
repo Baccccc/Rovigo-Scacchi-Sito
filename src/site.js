@@ -1,5 +1,24 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#site-nav');
+const header = document.querySelector('.site-header');
+const hero = document.querySelector('.page-home .home-intro');
+if (header && hero) {
+  let scheduled = false;
+  const updateHeader = () => {
+    header.classList.toggle('is-past-hero', hero.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom);
+  };
+  const scheduleHeaderUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      updateHeader();
+    });
+  };
+  updateHeader();
+  addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
+  addEventListener('resize', scheduleHeaderUpdate);
+}
 if (menu && nav) {
   menu.addEventListener('click', () => {
     const expanded = menu.getAttribute('aria-expanded') === 'true';

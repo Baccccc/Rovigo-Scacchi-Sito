@@ -8,7 +8,7 @@ colors:
   muted: "#66645f"
   line: "#deddd8"
   soft: "#f1f0ec"
-  link: "#a44600"
+  link: "#ff7c0a"
 typography:
   display:
     fontFamily: "DM Sans, Arial, sans-serif"
@@ -87,7 +87,7 @@ La palette usa un solo accento vivo e neutri caldi appena percepibili.
 ### Primary
 
 - **Arancione del circolo** (primary-orange): testata e hero della home, selezione e contorno di focus; fuori dalla testata resta un accento misurato.
-- **Arancione da lettura** (link): link nel testo e richiami editoriali su fondo chiaro, dove serve una tinta più scura dell'accento pieno.
+- **Link di accento** (link): usano lo stesso arancione pieno della hero; la sottolineatura li rende riconoscibili anche nel testo.
 
 ### Neutral
 
@@ -156,7 +156,7 @@ La geometria è rettangolare e nitida (raggio 0px). Pulsanti, input e controlli 
 
 ### Navigation
 
-Il simbolo del circolo appare da solo, senza scritta accanto. Le voci hanno testo compatto e peso 600; hover e pagina corrente sono sottolineati. “Contattaci” è la CTA rettangolare all'estremità del menu. Sulla home la navigazione si integra nell'arancione, mentre nelle pagine interne è su antracite; in mobile si apre come elenco verticale e i sottomenu si espandono con un comando distinto.
+Il simbolo del circolo appare da solo, senza scritta accanto. Le voci hanno testo compatto e peso 600; hover e pagina corrente sono sottolineati. “Contattaci” è la CTA rettangolare all'estremità del menu. La testata resta sticky: sulla home parte arancione e diventa antracite quando si supera la hero, con la CTA arancione. Nelle pagine interne è antracite con la stessa CTA arancione; in mobile si apre come elenco verticale e i sottomenu si espandono con un comando distinto.
 
 ### Hero and editorial lead
 

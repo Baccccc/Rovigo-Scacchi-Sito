@@ -147,3 +147,18 @@ body:not(.page-home) .site-header nav .nav-cta:hover{background:#eae9e4;color:va
 .map-frame iframe{display:block;width:100%;height:clamp(340px,41vw,480px);border:0}
 .map-directions{display:inline-block;margin-top:18px}
 @media(max-width:600px){.lightbox{width:calc(100vw - 20px);padding:10px}.lightbox-image{max-height:calc(100dvh - 145px)}.map-frame iframe{height:350px}}
+
+/* Keep navigation available while reading; switch its home treatment after the hero. */
+html{scroll-padding-top:86px}
+.site-header{position:sticky;top:0;z-index:30;transition:background-color .15s ease,color .15s ease}
+.skip-link{position:fixed;z-index:40}
+.page-home .site-header.is-past-hero{background-color:var(--ink);background-image:none;color:var(--paper)}
+.page-home .site-header.is-past-hero .brand-logo{filter:grayscale(1) brightness(0) invert(1)}
+.page-home .site-header.is-past-hero nav .nav-cta,
+body:not(.page-home) .site-header nav .nav-cta{background:var(--accent);color:var(--ink)}
+.page-home .site-header.is-past-hero nav .nav-cta:hover,
+body:not(.page-home) .site-header nav .nav-cta:hover{background:transparent;color:var(--accent);outline:1px solid var(--accent);outline-offset:-1px}
+.prose a,.text-link,.site-footer .prose a{color:var(--accent)}
+.prose a,.text-link{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:850px){html{scroll-padding-top:76px}.page-home .site-header.is-past-hero nav{background:var(--ink)}.page-home .site-header.is-past-hero .menu-toggle{color:var(--paper)}}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
