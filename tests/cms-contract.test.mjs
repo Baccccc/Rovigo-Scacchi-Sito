@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { parse,stringify } from 'yaml';
 import { config,validateRecord,publicUrl,isPublished } from '../scripts/cms-contract.mjs';
 const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
+test('Salvataggio completo: i campi svuotati non devono riapparire con il merge',()=>{
+  // Regression observed on the hosted CMS: empty pgn_text was omitted and merge restored it.
+  assert.equal(config.settings.content.merge,false);
+});
 test('Nuovo articolo, modifica titolo, salvataggio: URL stabile senza codice',()=>{
   const filename='torneo-di-prova.yaml';
   const saved=parse(stringify(validateRecord('news',news)));
