@@ -1,0 +1,15 @@
+{
+  "title": "San Martino di Venezze (RO)",
+  "status": "published",
+  "category": "grand-prix",
+  "date_label": "10/2023",
+  "legacy": {
+    "wordpress_id": 2711,
+    "url": "https://rovigoscacchi.it/grand-prix/"
+  },
+  "documents": [
+    "content/documents/class-torneo-a-san-martino-2023-2946.yaml",
+    "content/documents/class-torneo-b-san-martino-2023-2947.yaml",
+    "content/documents/class-torneo-open-san-martino-2023-2948.yaml"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "PITACCO - CELADON",
+  "status": "published",
+  "date": "2026-02-04",
+  "white": "PITACCO, MITJA.",
+  "black": "CELADON, ALBERTO.",
+  "event": "Campionato Interprovinciale PD-RO-VI",
+  "orientation": "black",
+  "legacy": {
+    "wordpress_id": 4348,
+    "url": "https://rovigoscacchi.it/partite/pitacco-celadon/"
+  },
+  "result": "1-0",
+  "pgn_text": "[Event \"Campionato Interprovinciale PD-RO-VI\"]\n[Site \"SELVAZZANO DENTRO - PD\"]\n[Date \"2026.01.31\"]\n[Round \"3 turno\"]\n[White \"PITACCO, MITJA.\"]\n[Black \"CELADON, ALBERTO.\"]\n[Result \"1-0\"]\n[ECO \"E66\"]\n[PlyCount \"71\"]\n[EventDate \"2026.01.31\"]\n[EventRounds \"3\"]\n[SourceDate \"2026.01.31\"]\n[Link \"https://www.chess.com/analysis/collection/partite-dei-ragazzi-kZb7atez/2qAxnzKhUJ/games\"]\n\n1. Nf3 Nf6 2. c4 g6 3. g3 Bg7 4. Bg2 O-O 5. O-O c5 6. Nc3 Nc6 7. d4 d6 8. d5 Na5\n9. Nd2 a6 10. Qc2 b5 11. cxb5 axb5 12. Nxb5 Ba6 13. Nc3 Qc7 14. Nde4 Nxe4 15.\nBxe4 Rfb8 16. Rb1 Nc4 17. b3 Nb6 18. Bd2 c4 19. b4 Bb7 20. Rfd1 Qd7 21. Be3 Na4\n22. Nxa4 Qxa4 23. Qxc4 Rc8 24. Qb3 Qxa2 25. Qxa2 Rxa2 26. Rdc1 Rxc1+ 27. Rxc1\nRb2 28. Rc4 f5 29. Bf3 Kf7 30. Bg5 Ba6 31. Rc7 Bf6 32. Bf4 g5 33. Bh5+ Kf8 34.\nBxd6 g4 35. Bf4 Bxe2 36. Bh6+ 1-0"
+}

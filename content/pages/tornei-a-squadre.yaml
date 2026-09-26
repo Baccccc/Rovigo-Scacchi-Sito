@@ -1,0 +1,16 @@
+{
+  "title": "Tornei a Squadre",
+  "status": "published",
+  "sections": [
+    {
+      "type": "tournament_list",
+      "heading": "Tornei a Squadre",
+      "category": "squadre",
+      "limit": 100
+    }
+  ],
+  "legacy": {
+    "wordpress_id": 2643,
+    "url": "https://rovigoscacchi.it/tornei-a-squadre/"
+  }
+}

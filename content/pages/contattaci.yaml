@@ -1,0 +1,15 @@
+{
+  "title": "Contattaci",
+  "status": "published",
+  "sections": [
+    {
+      "type": "contact",
+      "heading": "Contatti",
+      "show_map_link": true
+    }
+  ],
+  "legacy": {
+    "wordpress_id": 17,
+    "url": "https://rovigoscacchi.it/contattaci/"
+  }
+}

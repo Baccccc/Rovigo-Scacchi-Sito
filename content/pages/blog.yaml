@@ -1,0 +1,18 @@
+{
+  "title": "Notizie",
+  "status": "published",
+  "sections": [
+    {
+      "type": "news_list",
+      "heading": "Notizie",
+      "limit": 100
+    }
+  ],
+  "legacy": {
+    "wordpress_id": 4184,
+    "url": "https://rovigoscacchi.it/blog/"
+  },
+  "seo": {
+    "title": "Notizie – Circolo Scacchistico Rodigino"
+  }
+}

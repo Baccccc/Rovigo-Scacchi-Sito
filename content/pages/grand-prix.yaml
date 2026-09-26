@@ -1,0 +1,16 @@
+{
+  "title": "Grand Prix",
+  "status": "published",
+  "sections": [
+    {
+      "type": "tournament_list",
+      "heading": "Grand Prix",
+      "category": "grand-prix",
+      "limit": 100
+    }
+  ],
+  "legacy": {
+    "wordpress_id": 2641,
+    "url": "https://rovigoscacchi.it/grand-prix/"
+  }
+}

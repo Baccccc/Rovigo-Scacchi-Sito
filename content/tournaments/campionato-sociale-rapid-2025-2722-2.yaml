@@ -1,0 +1,20 @@
+{
+  "title": "Campionato Sociale Rapid 2025",
+  "status": "published",
+  "category": "promozionali",
+  "date_label": "22/6/2025",
+  "legacy": {
+    "wordpress_id": 2722,
+    "url": "https://rovigoscacchi.it/tornei-promozionali/"
+  },
+  "start": "2025-06-22",
+  "documents": [
+    "content/documents/campionato-sociale-rapid-2025-1-3988.yaml"
+  ],
+  "links": [
+    {
+      "label": "Classifica: CLASSIFICA",
+      "url": "/wp-content/uploads/2025/06/classifica-finale.jpg"
+    }
+  ]
+}

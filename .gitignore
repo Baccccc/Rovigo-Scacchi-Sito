@@ -1,9 +1,11 @@
 node_modules/
 dist/
+.dist-archive/
 .astro/
 .env
 .env.*
 .local/
+.wrangler/
 *.sql
 *.sql.gz
 *.tar.gz

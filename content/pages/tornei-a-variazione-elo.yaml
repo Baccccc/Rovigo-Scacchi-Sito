@@ -1,0 +1,16 @@
+{
+  "title": "Tornei a variazione Elo",
+  "status": "published",
+  "sections": [
+    {
+      "type": "tournament_list",
+      "heading": "Tornei a variazione Elo",
+      "category": "elo",
+      "limit": 100
+    }
+  ],
+  "legacy": {
+    "wordpress_id": 2640,
+    "url": "https://rovigoscacchi.it/tornei-a-variazione-elo/"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Tornei Promozionali",
+  "status": "published",
+  "sections": [
+    {
+      "type": "tournament_list",
+      "heading": "Tornei Promozionali",
+      "category": "promozionali",
+      "limit": 100
+    }
+  ],
+  "legacy": {
+    "wordpress_id": 2642,
+    "url": "https://rovigoscacchi.it/tornei-promozionali/"
+  }
+}

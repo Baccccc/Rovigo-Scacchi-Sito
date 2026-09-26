@@ -1,2 +1,5 @@
-primary_color: "#1f4037"
-accent_color: "#b8860b"
+{
+  "primary_color": "#111111",
+  "accent_color": "#FF7C0A",
+  "favicon": "/wp-content/uploads/2024/09/favicon.png"
+}

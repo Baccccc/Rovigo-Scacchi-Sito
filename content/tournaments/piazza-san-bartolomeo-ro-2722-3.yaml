@@ -1,0 +1,14 @@
+{
+  "title": "Piazza San Bartolomeo (RO)",
+  "status": "published",
+  "category": "promozionali",
+  "date_label": "25 Agosto 2024",
+  "legacy": {
+    "wordpress_id": 2722,
+    "url": "https://rovigoscacchi.it/tornei-promozionali/"
+  },
+  "documents": [
+    "content/documents/180-sagra-di-san-bortolo-2950.yaml",
+    "content/documents/classifica-san-bortolo-2024-3183.yaml"
+  ]
+}

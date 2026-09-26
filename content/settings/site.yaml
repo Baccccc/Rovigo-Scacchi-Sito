@@ -1,6 +1,33 @@
-name: ""
-description: ""
-url: ""
-language: it
-timezone: Europe/Rome
-redirects: []
+{
+  "name": "Circolo Scacchistico Rodigino",
+  "description": "Benvenuti nel sito del Circolo scacchistico rodigino, questo è il sito ufficiale del club di scacchi di Rovigo (RO)",
+  "url": "https://rovigoscacchi.it",
+  "language": "it",
+  "timezone": "Europe/Rome",
+  "redirects": [
+    {
+      "from": "/partite/slug/partite-dei-nostri-giovani/",
+      "to": "/partite/"
+    },
+    {
+      "from": "/partite/slug/archivio-partite/",
+      "to": "/partite/"
+    },
+    {
+      "from": "/category/il-club/",
+      "to": "/categoria/il-club/"
+    },
+    {
+      "from": "/category/notizie-dal-mondo/",
+      "to": "/categoria/notizie-dal-mondo/"
+    },
+    {
+      "from": "/category/tornei/",
+      "to": "/categoria/tornei/"
+    },
+    {
+      "from": "/category/uncategorized/",
+      "to": "/blog/"
+    }
+  ]
+}

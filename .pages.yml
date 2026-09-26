@@ -176,6 +176,9 @@ content:
                     type: string
                     required: true
                   - *a2
+                  - name: alt
+                    label: Descrizione immagine
+                    type: string
                   - name: body
                     label: Testo
                     type: rich-text
@@ -205,6 +208,9 @@ content:
                     label: Ruolo
                     type: string
                   - *a2
+                  - name: alt
+                    label: Descrizione ritratto
+                    type: string
                   - name: bio
                     label: Presentazione
                     type: rich-text
@@ -692,6 +698,7 @@ content:
         options:
           format: markdown
           media: images
+      - *a7
       - *a9
   - name: categories
     label: Categorie notizie
@@ -724,6 +731,7 @@ content:
       - name: description
         label: Descrizione
         type: text
+      - *a7
   - name: club
     label: Circolo e contatti
     type: file

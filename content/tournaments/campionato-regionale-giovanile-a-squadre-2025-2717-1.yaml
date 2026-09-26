@@ -1,0 +1,21 @@
+{
+  "title": "Campionato Regionale Giovanile a squadre 2025",
+  "status": "published",
+  "category": "squadre",
+  "date_label": "2/06/2025",
+  "legacy": {
+    "wordpress_id": 2717,
+    "url": "https://rovigoscacchi.it/tornei-a-squadre/"
+  },
+  "start": "2025-06-02",
+  "links": [
+    {
+      "label": "Bando: CAMP. REGIONALE UNDER 18 A SQUADRE 2025",
+      "url": "/campionato-regionale-under-18-a-squadre-2025/"
+    },
+    {
+      "label": "Classifica: CAMP. REGIONALE UNDER 18 A SQUADRE 2025",
+      "url": "/campionato-regionale-under-18-a-squadre-2025/"
+    }
+  ]
+}

@@ -1,3 +1,73 @@
-menu: []
-footer: ""
-footer_links: []
+{
+  "menu": [
+    {
+      "label": "HOME",
+      "url": "/"
+    },
+    {
+      "label": "STRUTTURA",
+      "url": "/chi-siamo/",
+      "children": [
+        {
+          "label": "CHI SIAMO",
+          "url": "/chi-siamo/"
+        },
+        {
+          "label": "CONSIGLIO",
+          "url": "/consiglio-direttivo-2025-2027/"
+        },
+        {
+          "label": "STATUTO",
+          "url": "/statuto-del-circolo/"
+        },
+        {
+          "label": "DELIBERAZIONI",
+          "url": "/deliberazioni-del-circolo/"
+        },
+        {
+          "label": "GALLERIA",
+          "url": "/galleria/"
+        }
+      ]
+    },
+    {
+      "label": "ORARI DEL CIRCOLO",
+      "url": "/orari-del-circolo/"
+    },
+    {
+      "label": "TORNEI",
+      "url": "/tutti-i-tornei/"
+    },
+    {
+      "label": "PARTITE",
+      "url": "/partite/"
+    },
+    {
+      "label": "NOTIZIE",
+      "url": "/blog/"
+    },
+    {
+      "label": "PREMIO PENTO",
+      "url": "/premio-carlo-pento/"
+    },
+    {
+      "label": "SAFEGUARDING",
+      "url": "/safeguarding/"
+    },
+    {
+      "label": "CONTATTACI",
+      "url": "/contattaci/"
+    }
+  ],
+  "footer": "## VIENI A TROVARCI...\nTI ASPETTIAMO!",
+  "footer_links": [
+    {
+      "label": "rovigoscacchi@pec.it",
+      "url": "mailto:rovigoscacchi@pec.it"
+    },
+    {
+      "label": "rovigoscacchi@libero.it",
+      "url": "mailto:rovigoscacchi@libero.it"
+    }
+  ]
+}
