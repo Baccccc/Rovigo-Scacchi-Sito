@@ -1,0 +1,11 @@
+title: Prova sezioni CMS — archiviata
+status: archived
+sections:
+  - type: news_list
+    heading: Notizie di prova
+    limit: 6
+  - type: text
+    heading: Sezione di prova
+    body: Testo inventato per verificare i blocchi editabili.
+seo:
+  noindex: false
