@@ -160,7 +160,7 @@ Il simbolo del circolo appare da solo, senza scritta accanto. Le voci hanno test
 
 ### Hero and editorial lead
 
-La home usa un titolo grande centrato e il pulsante Contattaci; il nome del circolo resta in piccolo a lato su desktop. La sezione chiara successiva entra nell'ultimo quinto del primo schermo con una fotografia orizzontale, la descrizione del circolo e, dove c'è spazio, l'elenco delle attività.
+La home usa un titolo grande centrato e il pulsante principale “Vedi i tornei”, diretto alla pagina Tornei; il nome del circolo resta in piccolo a lato su desktop. “Contattaci” resta nella navigazione. La sezione chiara successiva entra nell'ultimo quinto del primo schermo con una fotografia orizzontale, la descrizione del circolo e, dove c'è spazio, l'elenco delle attività.
 
 ## Do's and Don'ts
 

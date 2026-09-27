@@ -8,7 +8,11 @@
     },
     {
       "type": "map",
-      "heading": "Dove giochiamo"
+      "heading": "Dove giochiamo",
+      "link": {
+        "label": "Vedi gli orari",
+        "url": "/orari-del-circolo/"
+      }
     }
   ],
   "legacy": {

@@ -31,6 +31,13 @@ const galleryFigure = item => {
   if (!src) return '';
   return `<figure><a class="gallery-open" href="${attr(src)}" data-lightbox aria-label="Ingrandisci: ${attr(item.alt || 'fotografia del circolo')}">${image(src, item.alt)}</a>${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}</figure>`;
 };
+const imageCarousel = images => {
+  const validImages = (images || []).filter(item => safeUrl(item.image));
+  if (validImages.length !== 3) return '';
+  const slides = validImages.map((item, index) => `<div class="image-carousel-slide${index === 0 ? ' is-active' : ''}" aria-hidden="${index !== 0}">${image(item.image, item.alt, 'carousel-image', index === 0 ? 'loading=eager' : '')}</div>`).join('');
+  const dots = validImages.map((_, index) => `<button type="button" data-carousel-go="${index}" aria-label="Mostra foto ${index + 1}"${index === 0 ? ' aria-current="true"' : ''}></button>`).join('');
+  return `<div class="image-carousel" data-image-carousel role="group" aria-label="Foto del circolo" aria-roledescription="carosello"><div class="image-carousel-slides">${slides}</div><button class="image-carousel-toggle" type="button" data-carousel-action="toggle" aria-label="Metti in pausa la rotazione delle immagini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><div class="image-carousel-dots">${dots}</div></div>`;
+};
 const heading = value => value ? `<h2 class="section-heading">${escapeHtml(value)}</h2>` : '';
 const limit = (items, n) => items.slice(0, Number.isFinite(n) ? Math.max(0, n) : 6);
 const dateIt = (value, timezone = 'Europe/Rome') => {
@@ -131,28 +138,58 @@ function homeActivityLinks(context) {
   return `<aside class="home-intro-aside"><p class="home-intro-aside-title">${escapeHtml(activity.label)}</p><ul>${activity.children.map(item => `<li>${link(item)}</li>`).join('')}</ul></aside>`;
 }
 
+function infoCard(item) {
+  return `<article class="info-card">${image(item.image, item.alt || '', 'info-card-image')}<h3>${escapeHtml(item.title)}</h3><div class="prose">${markdown(item.body)}</div>${link(item.link, 'text-link')}</article>`;
+}
+
+function tournamentCategoryCard(item) {
+  const url = safeUrl(item.link?.url);
+  if (!url) return '';
+  return `<a class="tournament-category-card" href="${attr(url)}">${image(item.image, '', 'tournament-category-image')}<span class="tournament-category-title">${escapeHtml(item.title)}</span></a>`;
+}
+
+function homeNews(block, context, sectionClass, title) {
+  const featured = limit(newest(context.collections.news), Math.min(block.limit || 2, 2));
+  return `<section class="${sectionClass}">${title}<div class="home-news-featured">${featured.map(item => newsCard(item, context)).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
+}
+
+function historySection(block) {
+  const chapters = block.chapters || [];
+  const slides = chapters.map((chapter, index) => `<article class="history-slide" data-history-slide="${index}"${index ? ' hidden' : ''}><div class="history-media">${image(chapter.image, chapter.alt || '')}</div><div class="history-copy"><p class="history-count">${String(index + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}</p><h3>${escapeHtml(chapter.title)}</h3><div class="prose">${markdown(chapter.body)}</div></div></article>`).join('');
+  const dots = chapters.map((chapter, index) => `<button type="button" data-history-go="${index}" aria-label="Mostra capitolo ${index + 1}: ${attr(chapter.title)}"${index === 0 ? ' aria-current="true"' : ''}></button>`).join('');
+  return `<section class="content-section block-history" data-history><div class="container">${heading(block.heading)}<div class="history-stage">${slides}</div><div class="history-navigation"><button type="button" data-history-step="-1" aria-label="Capitolo precedente">←</button><div class="history-dots" role="group" aria-label="Capitoli della storia">${dots}</div><button type="button" data-history-step="1" aria-label="Capitolo successivo">→</button></div></div></section>`;
+}
+
+function cardsSection(sectionClass, cards, extraClass = '') {
+  if (!cards) throw new Error('Schede condivise non disponibili');
+  const shared = extraClass.includes('shared-tournament-cards');
+  return `<section class="${sectionClass}${extraClass}">${heading(cards.heading)}<div class="card-grid">${(cards.items || []).map(shared ? tournamentCategoryCard : infoCard).join('')}</div></section>`;
+}
+
 function renderBlock(block, context, options = {}) {
   const title = heading(block.heading);
   const sectionClass = `content-section container block-${block.type.replace(/_/g, '-')}`;
   switch (block.type) {
     case 'text': return `<section class="${sectionClass}">${title}<div class="prose">${markdown(block.body)}</div></section>`;
-    case 'image_text': return `<section class="${sectionClass} split"><div class="split-media">${image(block.image, block.alt)}</div><div>${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button')}</div>${options.homeLead ? homeActivityLinks(context) : ''}</section>`;
-    case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(block.images || []).map(galleryFigure).join('')}</div></section>`;
+    case 'history': return historySection(block);
+    case 'image_text': return `<section class="${sectionClass} split"><div class="split-media">${imageCarousel(block.rotating_images) || image(block.image, block.alt)}</div><div>${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button')}</div>${options.homeLead ? homeActivityLinks(context) : ''}</section>`;
+    case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(block.images || []).map(galleryFigure).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
     case 'map': {
       const club = context.settings.club;
       const embedded = safeUrl(club.map_embed_url);
-      return embedded ? `<section class="${sectionClass}">${title}<div class="map-frame"><iframe src="${attr(embedded)}" title="${attr(block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${safeUrl(club.map_url) ? `<a class="text-link map-directions" href="${attr(club.map_url)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</section>` : '';
+      return embedded ? `<section class="${sectionClass}">${title}<div class="map-frame"><iframe src="${attr(embedded)}" title="${attr(block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="map-actions">${link(block.link, 'button')}${safeUrl(club.map_url) ? `<a class="text-link map-directions" href="${attr(club.map_url)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
     }
     case 'documents': {
       const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
       return `<section class="${sectionClass}">${title}<ul class="document-list">${items.map(documentCard).join('')}</ul></section>`;
     }
-    case 'cards': return `<section class="${sectionClass}${block.items?.length === 4 ? ' cards-four' : ''}">${title}<div class="card-grid">${(block.items || []).map(item => `<article class="info-card">${image(item.image, item.alt || '', 'info-card-image')}<h3>${escapeHtml(item.title)}</h3><div class="prose">${markdown(item.body)}</div>${link(item.link, 'text-link')}</article>`).join('')}</div></section>`;
+    case 'cards': return cardsSection(sectionClass, block);
+    case 'tournament_categories': return cardsSection(sectionClass, context.settings.tournament_categories, ' shared-tournament-cards');
     case 'people': return `<section class="${sectionClass}">${title}<div class="people-grid">${(block.people || []).map(person => `<article class="person">${image(person.image, person.alt || '', 'person-image')}<div><h3>${escapeHtml(person.name)}</h3>${person.role ? `<p class="person-role">${escapeHtml(person.role)}</p>` : ''}<div class="prose">${markdown(person.bio)}</div></div></article>`).join('')}</div></section>`;
     case 'notice': return `<section class="${sectionClass}"><div class="notice">${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button')}</div></section>`;
-    case 'news_list': return `<section class="${sectionClass}">${title}<div class="card-grid">${limit(newest(context.collections.news), block.limit || 6).map(item => newsCard(item, context)).join('')}</div></section>`;
+    case 'news_list': return options.home ? homeNews(block, context, sectionClass, title) : `<section class="${sectionClass}">${title}<div class="card-grid">${limit(newest(context.collections.news), block.limit || 6).map(item => newsCard(item, context)).join('')}</div></section>`;
     case 'tournament_list': return `<section class="${sectionClass}">${title}<div class="card-grid">${limit(newest(context.collections.tournaments).filter(item => !block.category || block.category === 'all' || item.category === block.category), block.limit || 6).map(item => tournamentCard(item, context)).join('')}</div></section>`;
-    case 'games_list': return `<section class="${sectionClass}">${title}<div class="card-grid">${limit(newest(context.collections.games), block.limit || 6).map(item => gameCard(item, context)).join('')}</div></section>`;
+    case 'games_list': return `<section class="${sectionClass}">${title}<div class="card-grid">${limit(newest(context.collections.games), block.limit || 6).map(item => gameCard(item, context)).join('')}</div>${options.home ? '<a class="button section-cta" href="/partite/">Vedi tutte le partite</a>' : ''}</section>`;
     case 'game': {
       const record = recordLink(block.game, context);
       return record ? `<section class="${sectionClass}">${title}${gameViewer(record)}</section>` : '';
@@ -169,7 +206,12 @@ function renderBlock(block, context, options = {}) {
 }
 
 function contactDetails(club, showMap) {
-  return `<div class="contact-grid">${club.address ? `<div><h3>Sede</h3><p>${escapeHtml(club.address).replace(/\n/g, '<br>')}</p>${showMap && safeUrl(club.map_url) ? `<a class="text-link" href="${attr(club.map_url)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : ''}</div>` : ''}${club.hours?.length ? `<div><h3>Orari</h3><dl>${club.hours.map(item => `<div><dt>${escapeHtml(item.day)}</dt><dd>${escapeHtml(item.hours)}</dd></div>`).join('')}</dl>${club.hours_notice ? `<div class="prose">${markdown(club.hours_notice)}</div>` : ''}</div>` : ''}<div><h3>Contatti</h3>${club.email ? `<p><a href="mailto:${attr(club.email)}">${escapeHtml(club.email)}</a></p>` : ''}${club.phone ? `<p><a href="tel:${attr(club.phone.replace(/[^+\d]/g, ''))}">${escapeHtml(club.phone)}</a></p>` : ''}${club.social?.length ? `<ul>${club.social.map(item => `<li>${link(item)}</li>`).join('')}</ul>` : ''}</div></div>`;
+  const embedded = showMap && safeUrl(club.map_embed_url);
+  const directions = showMap && safeUrl(club.map_url);
+  const location = `<section class="contact-location"><h3>Sede</h3>${club.administrative_address ? `<h4>Sede amministrativa</h4><p>${escapeHtml(club.administrative_address)}</p>` : ''}${embedded ? `<div class="map-frame"><iframe src="${attr(embedded)}" title="Mappa della sede amministrativa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ''}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : ''}${club.operational_address ? `<h4>Sede operativa</h4><p>${escapeHtml(club.operational_address)}</p>` : ''}</section>`;
+  const contacts = `<section class="contact-person"><h3>Contatti</h3>${club.email ? `<p><a href="mailto:${attr(club.email)}">${escapeHtml(club.email)}</a></p>` : ''}${club.phone ? `<p><a href="tel:${attr(club.phone.replace(/[^+\d]/g, ''))}">${escapeHtml(club.phone)}</a></p>` : ''}${club.social?.length ? `<ul>${club.social.map(item => `<li>${link(item)}</li>`).join('')}</ul>` : ''}</section>`;
+  const hours = club.hours?.length ? `<section class="contact-hours"><h3>Orari</h3><dl>${club.hours.map(item => `<div><dt>${escapeHtml(item.day)}</dt><dd>${escapeHtml(item.hours)}</dd></div>`).join('')}</dl>${club.hours_notice ? `<div class="prose">${markdown(club.hours_notice)}</div>` : ''}</section>` : '';
+  return `<div class="contact-grid"><div class="contact-stack">${location}${contacts}</div>${hours}</div>`;
 }
 function videoEmbed(url, caption) {
   if (!url) return '';
@@ -216,7 +258,7 @@ function gameViewer(record) {
   const { pgn, games } = gameData(record);
   const id = `game-${record._file?.replace(/[^a-z0-9]/gi, '-') || 'embedded'}`;
   const data = Buffer.from(JSON.stringify(games)).toString('base64');
-  return `<div class="game-viewer" data-games="${data}" data-orientation="${attr(record.orientation || 'white')}" id="${attr(id)}"><div class="game-toolbar">${games.length > 1 ? `<label class="game-selector-label">Partita <select class="game-selector">${games.map((game, index) => `<option value="${index}">${escapeHtml(game.label || `Partita ${index + 1}`)}</option>`).join('')}</select></label>` : '<span></span>'}<button class="game-fullscreen" type="button" aria-label="Apri la partita a schermo intero" aria-pressed="false">Schermo intero</button></div><div class="game-layout"><div class="game-board"></div><div class="game-sidebar"><div class="game-controls"><button type="button" data-step="first" aria-label="Posizione iniziale">${gameIcons.first}</button><button type="button" data-step="back" aria-label="Mossa precedente">${gameIcons.back}</button><span class="game-move" aria-live="polite">Posizione iniziale</span><button type="button" data-step="next" aria-label="Mossa successiva">${gameIcons.next}</button><button type="button" data-step="last" aria-label="Ultima mossa">${gameIcons.last}</button><button type="button" data-step="flip" aria-label="Ruota scacchiera">${gameIcons.flip}<span>Ruota</span></button></div><p class="game-comment" aria-live="polite"></p><div class="game-notation" aria-label="Mosse della partita"></div><details><summary>PGN completo, commenti e varianti</summary><pre>${escapeHtml(pgn)}</pre></details></div></div><p class="game-credit">Scacchiera <a href="https://github.com/shaack/cm-chessboard">cm-chessboard</a>, pezzi Wikimedia di Cburnett e Rfc1394 adattati da shaack, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></div>`;
+  return `<div class="game-viewer" data-games="${data}" data-orientation="${attr(record.orientation || 'white')}" id="${attr(id)}"><div class="game-toolbar">${games.length > 1 ? `<label class="game-selector-label">Partita <select class="game-selector">${games.map((game, index) => `<option value="${index}">${escapeHtml(game.label || `Partita ${index + 1}`)}</option>`).join('')}</select></label>` : '<span></span>'}<button class="game-fullscreen" type="button" aria-label="Apri la partita a schermo intero" aria-pressed="false">Schermo intero</button></div><div class="game-layout"><div class="game-board"></div><div class="game-sidebar"><div class="game-controls"><button type="button" data-step="first" aria-label="Posizione iniziale">${gameIcons.first}</button><button type="button" data-step="back" aria-label="Mossa precedente">${gameIcons.back}</button><span class="game-move" aria-live="polite">Posizione iniziale</span><button type="button" data-step="next" aria-label="Mossa successiva">${gameIcons.next}</button><button type="button" data-step="last" aria-label="Ultima mossa">${gameIcons.last}</button><button type="button" data-step="flip" aria-label="Ruota scacchiera">${gameIcons.flip}<span>Ruota</span></button></div><p class="game-comment" aria-live="polite"></p><div class="game-notation" aria-label="Mosse della partita"></div><details><summary>PGN completo</summary><pre>${escapeHtml(pgn)}</pre></details></div></div></div>`;
 }
 
 function navItems(items, depth = 0) {
@@ -279,7 +321,7 @@ ${appearance.favicon ? `<link rel="icon" href="${attr(appearance.favicon)}">` : 
 <footer class="site-footer"><div class="container footer-grid">
 <div><p class="footer-name">${escapeHtml(site.name || club.name || 'Circolo Scacchistico Rodigino')}</p>${navigation.footer ? `<div class="prose">${markdown(navigation.footer)}</div>` : ''}</div>
 <nav aria-label="Collegamenti nel piè di pagina"><ul>${navItems(navigation.footer_links)}</ul></nav>
-<div>${club.address ? `<p>${escapeHtml(club.address).replace(/\n/g, '<br>')}</p>` : ''}${club.email ? `<p><a href="mailto:${attr(club.email)}">${escapeHtml(club.email)}</a></p>` : ''}</div>
+<div>${club.administrative_address ? `<p>Sede amministrativa: ${escapeHtml(club.administrative_address)}</p>` : ''}${club.operational_address ? `<p>Sede operativa: ${escapeHtml(club.operational_address)}</p>` : ''}${club.email ? `<p><a href="mailto:${attr(club.email)}">${escapeHtml(club.email)}</a></p>` : ''}</div>
 </div></footer></body></html>`;
 }
 function settingsName(context) { return context.settings.site.name || context.settings.club.name || 'Home'; }
@@ -330,10 +372,10 @@ export function buildSite() {
     pages.push({ url, title, date, noindex: Boolean(record.seo?.noindex) });
   };
   const home = settings.home;
-  const heroContact = settings.navigation.menu?.find(item => item.url === '/contattaci/');
-  const heroActions = heroContact ? `<div class="hero-actions">${link(heroContact, 'button button-dark')}</div>` : '';
+  const heroButtons = `${link(home.hero_primary_link, 'button button-dark')}${link(home.hero_visit_link, 'button button-outline')}`;
+  const heroActions = heroButtons ? `<div class="hero-actions">${heroButtons}</div>` : '';
   const clubName = settings.site.name || settings.club.name || 'Circolo Scacchistico Rodigino';
-  add('/', home.title, layout({ title: home.title, url: '/', record: home, context, body: `<section class="home-intro"><div class="container hero-inner"><p class="hero-side-name">${escapeHtml(clubName)}</p><h1>${escapeHtml(home.title)}</h1>${heroActions}</div></section>${(home.sections || []).map((block, index) => renderBlock(block, context, { homeLead: index === 0 && block.type === 'image_text' })).join('')}` }), home);
+  add('/', home.title, layout({ title: home.title, url: '/', record: home, context, body: `<section class="home-intro"><div class="container hero-inner"><p class="hero-side-name">${escapeHtml(clubName)}</p><h1>${escapeHtml(home.title)}</h1>${heroActions}</div></section>${(home.sections || []).map((block, index) => renderBlock(block, context, { home: true, homeLead: index === 0 && block.type === 'image_text' })).join('')}` }), home);
   for (const page of published(collections.pages)) {
     const body = `${pageHeader(page.title)}${(page.sections || []).map(block => renderBlock(block, context)).join('')}`;
     add(page._url, page.title, layout({ title: page.title, url: page._url, record: page, context, body }), page);
@@ -370,7 +412,8 @@ export function buildSite() {
   for (const [url, title, records, card] of listings) {
     if (pages.some(page => page.url === url)) continue;
     const list = url === '/documenti/' ? `<ul class="document-list">${records.map(card).join('')}</ul>` : `<div class="card-grid">${records.map(item => card(item, context)).join('')}</div>`;
-    add(url, title, layout({ title, url, context, body: `${pageHeader(title)}<section class="content-section container${url === '/notizie/' || url === '/partite/' ? ' news-index' : ''}">${list}</section>` }));
+    const categories = url === '/tornei/' ? renderBlock({ type: 'tournament_categories' }, context) : '';
+    add(url, title, layout({ title, url, context, body: `${pageHeader(title)}${categories}<section class="content-section container${url === '/notizie/' || url === '/partite/' ? ' news-index' : ''}">${list}</section>` }));
   }
   const searchBody = `${pageHeader('Cerca nel sito')}<section class="content-section container" id="site-search"><form class="search-box" role="search"><label class="visually-hidden" for="search-query">Termine da cercare</label><input id="search-query" name="q" type="search" placeholder="Cerca notizie, tornei, partite e pagine" required><button type="submit">Cerca</button></form><div class="search-results" aria-live="polite"></div></section>`;
   add('/cerca/', 'Cerca nel sito', layout({ title: 'Cerca nel sito', url: '/cerca/', record: { seo: { noindex: true } }, context, body: searchBody }), { seo: { noindex: true } });

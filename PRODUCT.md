@@ -25,7 +25,7 @@ Sito statico generato dai file in `content/`, con editing in Pages CMS, reposito
 - Gli URL derivano dai nomi dei file. Le raccolte devono includere automaticamente le nuove voci pubblicate.
 - La build valida i contenuti; bozze e archivi non devono apparire nel sito.
 - Il visualizzatore delle partite legge PGN con mosse, commenti e varianti.
-- L'azione principale chiesta nel redesign è raggiungere la pagina Contattaci. Una diversa priorità editoriale resta da confermare.
+- L'azione principale della hero è raggiungere la pagina Tornei con “Vedi i tornei”. “Contattaci” resta nella navigazione.
 
 ## Brand Commitments
 

@@ -5,7 +5,7 @@ const hero = document.querySelector('.page-home .home-intro');
 if (header && hero) {
   let scheduled = false;
   const updateHeader = () => {
-    header.classList.toggle('is-past-hero', hero.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom);
+    header.classList.toggle('is-scrolled', window.scrollY > 0);
   };
   const scheduleHeaderUpdate = () => {
     if (scheduled) return;
@@ -18,6 +18,29 @@ if (header && hero) {
   updateHeader();
   addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
   addEventListener('resize', scheduleHeaderUpdate);
+}
+
+const homeSections = document.querySelectorAll('.page-home main > .content-section');
+if (homeSections.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const section of homeSections) {
+    if (section.getBoundingClientRect().top < innerHeight * .95) continue;
+    section.classList.add('home-reveal');
+    observer.observe(section);
+  }
+  document.addEventListener('focusin', event => {
+    const section = event.target.closest?.('.home-reveal');
+    if (section) {
+      section.classList.add('is-visible');
+      observer.unobserve(section);
+    }
+  });
 }
 if (menu && nav) {
   menu.addEventListener('click', () => {
@@ -36,6 +59,13 @@ if (menu && nav) {
       button.closest('.has-submenu')?.classList.toggle('is-open', !expanded);
     });
   }
+  document.addEventListener('pointerdown', event => {
+    for (const item of nav.querySelectorAll('.has-submenu.is-open')) {
+      if (item.contains(event.target)) continue;
+      item.classList.remove('is-open');
+      item.querySelector('.submenu-toggle')?.setAttribute('aria-expanded', 'false');
+    }
+  });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     if (nav.classList.contains('is-open')) menu.focus();
@@ -44,6 +74,83 @@ if (menu && nav) {
     for (const button of nav.querySelectorAll('.submenu-toggle')) {
       button.setAttribute('aria-expanded', 'false');
       button.closest('.has-submenu')?.classList.remove('is-open');
+    }
+  });
+}
+
+for (const carousel of document.querySelectorAll('[data-image-carousel]')) {
+  const slides = [...carousel.querySelectorAll('.image-carousel-slide')];
+  const dots = [...carousel.querySelectorAll('[data-carousel-go]')];
+  const toggle = carousel.querySelector('[data-carousel-action="toggle"]');
+  if (slides.length < 2) continue;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeIndex = 0;
+  let userPaused = reducedMotion;
+  let pointerInside = false;
+  let focusInside = false;
+  let timer;
+  const show = index => {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === activeIndex;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    dots.forEach((dot, i) => {
+      if (i === activeIndex) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+  const updateToggle = () => {
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', String(userPaused));
+    toggle.setAttribute('aria-label', userPaused ? 'Riprendi la rotazione delle immagini' : 'Metti in pausa la rotazione delle immagini');
+    toggle.innerHTML = userPaused
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+  };
+  const stop = () => clearInterval(timer);
+  const start = () => {
+    stop();
+    if (!userPaused && !pointerInside && !focusInside) timer = setInterval(() => show(activeIndex + 1), 8000);
+  };
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+  toggle?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    updateToggle();
+    start();
+  });
+  carousel.addEventListener('mouseenter', () => { pointerInside = true; stop(); });
+  carousel.addEventListener('mouseleave', () => { pointerInside = false; start(); });
+  carousel.addEventListener('focusin', () => { focusInside = true; stop(); });
+  carousel.addEventListener('focusout', event => { if (!carousel.contains(event.relatedTarget)) { focusInside = false; start(); } });
+  updateToggle();
+  show(0);
+  start();
+}
+
+for (const historySection of document.querySelectorAll('[data-history]')) {
+  const slides = [...historySection.querySelectorAll('[data-history-slide]')];
+  const dots = [...historySection.querySelectorAll('[data-history-go]')];
+  let activeIndex = 0;
+  const show = index => {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== activeIndex; });
+    dots.forEach((dot, i) => {
+      if (i === activeIndex) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+  if (slides.length < 2) continue;
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+  historySection.querySelectorAll('[data-history-step]').forEach(button => {
+    button.addEventListener('click', () => show(activeIndex + Number(button.dataset.historyStep)));
+  });
+  historySection.addEventListener('keydown', event => {
+    if (!event.target.closest('.history-navigation')) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
 }

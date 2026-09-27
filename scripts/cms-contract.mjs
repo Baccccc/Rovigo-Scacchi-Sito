@@ -99,6 +99,11 @@ export function validateRecord(name,data,context={}) {
   if(data.cover?.image && !data.cover.alt) fail(name,'Inserire la descrizione della copertina');
   for(const block of data.sections || []) {
     if(block.type==='image_text' && block.image && !block.alt) fail(name,'Inserire la descrizione immagine');
+    if(block.type==='image_text' && block.rotating_images) {
+      if(block.rotating_images.length!==3) fail(name,'La presentazione fotografica richiede esattamente tre immagini');
+      if(block.rotating_images.some(item=>!item.image || !item.alt)) fail(name,'Ogni foto alternata richiede immagine e descrizione accessibile');
+    }
+    if(block.type==='history' && (!block.chapters?.length || block.chapters.some(chapter=>!chapter.title || !chapter.body || (!!chapter.image !== !!chapter.alt)))) fail(name,'La storia richiede capitoli completi e una descrizione per ogni immagine');
     if(block.type==='table' && block.rows?.some(r=>r.cells?.length!==block.columns?.length)) fail(name,'Tabella con righe di lunghezza diversa dalle intestazioni');
     if(block.type==='video' && (!!block.file===!!block.url)) fail(name,'Indicare una sola sorgente video');
   }

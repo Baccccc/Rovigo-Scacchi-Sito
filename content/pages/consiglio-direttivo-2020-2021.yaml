@@ -4,7 +4,59 @@
   "sections": [
     {
       "type": "text",
-      "body": "Consiglio 2020-2021\n_\n\n### Il nostro consiglio direttivo\n![](/wp-content/uploads/2024/08/Zani-per-sito.jpg)\n\n#### **Stefano Zanirato**\n\nPresidente\n![](/wp-content/uploads/2024/08/Ermanno.jpg)\n\n#### **Ermanno Benà**\n\nVice Presidente\n![](/wp-content/uploads/2024/10/zerga.jpg)\n\n#### **Fabio Zerba**\n\nConsigliere\n![](/wp-content/uploads/2024/08/Nicola.jpg)\n\n#### Nicola Aliberti\n\nConsigliere\n![](/wp-content/uploads/2024/08/Andrea.jpg)\n\n#### Andrea Martarello\n\nConsigliere\n![](/wp-content/uploads/2024/08/Michele.jpg)\n\n#### Michele Rizzo\n\nConsigliere\n![](/wp-content/uploads/2024/08/Graziano.jpg)\n\n#### Graziano Rosina\n\nTesoriere\n[**1° Consiglio 2022-2024**](/consiglio-direttivo-1-consiglio/)**[**2° Consiglio 2022-2024**](/consiglio/)"
+      "body": "Consiglio 2020-2021"
+    },
+    {
+      "type": "people",
+      "heading": "Il nostro consiglio direttivo",
+      "people": [
+        {
+          "name": "Stefano Zanirato",
+          "role": "Presidente",
+          "image": "/wp-content/uploads/2024/08/Zani-per-sito.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Ermanno Benà",
+          "role": "Vice Presidente",
+          "image": "/wp-content/uploads/2024/08/Ermanno.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Fabio Zerba",
+          "role": "Consigliere",
+          "image": "/wp-content/uploads/2024/10/zerga.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Nicola Aliberti",
+          "role": "Consigliere",
+          "image": "/wp-content/uploads/2024/08/Nicola.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Andrea Martarello",
+          "role": "Consigliere",
+          "image": "/wp-content/uploads/2024/08/Andrea.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Michele Rizzo",
+          "role": "Consigliere",
+          "image": "/wp-content/uploads/2024/08/Michele.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Graziano Rosina",
+          "role": "Tesoriere",
+          "image": "/wp-content/uploads/2024/08/Graziano.jpg",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "[**1° Consiglio 2022-2024**](/consiglio-direttivo-1-consiglio/) · [**2° Consiglio 2022-2024**](/consiglio/)"
     }
   ],
   "legacy": {

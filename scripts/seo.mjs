@@ -37,7 +37,8 @@ export function structuredData({ site = {}, club = {}, url, title, description, 
     url: `${canonicalOrigin}/`,
     sport: 'Chess'
   };
-  if (club.address) organization.address = club.address;
+  const addresses = [club.administrative_address, club.operational_address].filter(Boolean);
+  if (addresses.length) organization.address = addresses;
   if (club.email) organization.email = club.email;
   if (club.phone) organization.telephone = club.phone;
   const sameAs = (club.social || []).map(item => item?.url).filter(value => /^https:\/\/[^\s]+$/.test(value || ''));

@@ -4,7 +4,71 @@
   "sections": [
     {
       "type": "text",
-      "body": "Consiglio 2025-2027\n_\n\n### Il nostro consiglio direttivo\n![](/wp-content/uploads/2024/08/Ermanno.jpg)\n\n#### **Ermanno Benà**\n\nPresidente\n![](/wp-content/uploads/2024/10/zerga.jpg)\n\n#### **Fabio Zerba**\n\nVice Presidente\n![](/wp-content/uploads/2024/08/Zani-per-sito.jpg)\n\n#### **Stefano Zanirato**\n\nConsigliere Segretario\n![](/wp-content/uploads/2024/08/Graziano.jpg)\n\n#### Graziano Rosina\n\nConsigliere Tesoriere\n![](/wp-content/uploads/2025/01/photo_2025-01-17_15-00-39.jpg)\n\n#### Dario Zuolo\n\nConsigliere con delega: Responsabile attività giovanile\n![](/wp-content/uploads/2024/08/Michele.jpg)\n\n#### Michele Rizzo\n\nConsigliere con delega: rapporti con istituzioni scolastiche e addetto stampa\n![](/wp-content/uploads/2024/08/Nicola.jpg)\n\n#### Nicola Aliberti\n\nConsigliere responsabile attività istruttori\n![](/wp-content/uploads/2024/08/Riccardo-Pigato.jpg)\n\n#### Riccardo Pigato\n\nConsigliere responsabile magazzino e tenuta cespiti\n![](/wp-content/uploads/2025/01/Foto-Dario-150x150.jpg)\n\n#### Dario Pitacco\n\nConsigliere con delega:\nRapporti con la pubblica amministrazione\n[**2° Consiglio 2022-2024**](/consiglio/)**[**1° Consiglio 2022-2024**](/consiglio-direttivo-1-consiglio/)"
+      "body": "Consiglio 2025-2027"
+    },
+    {
+      "type": "people",
+      "heading": "Il nostro consiglio direttivo",
+      "people": [
+        {
+          "name": "Ermanno Benà",
+          "role": "Presidente",
+          "image": "/wp-content/uploads/2024/08/Ermanno.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Fabio Zerba",
+          "role": "Vice Presidente",
+          "image": "/wp-content/uploads/2024/10/zerga.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Stefano Zanirato",
+          "role": "Consigliere Segretario",
+          "image": "/wp-content/uploads/2024/08/Zani-per-sito.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Graziano Rosina",
+          "role": "Consigliere Tesoriere",
+          "image": "/wp-content/uploads/2024/08/Graziano.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Dario Zuolo",
+          "role": "Consigliere con delega: Responsabile attività giovanile",
+          "image": "/wp-content/uploads/2025/01/photo_2025-01-17_15-00-39.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Michele Rizzo",
+          "role": "Consigliere con delega: rapporti con istituzioni scolastiche e addetto stampa",
+          "image": "/wp-content/uploads/2024/08/Michele.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Nicola Aliberti",
+          "role": "Consigliere responsabile attività istruttori",
+          "image": "/wp-content/uploads/2024/08/Nicola.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Riccardo Pigato",
+          "role": "Consigliere responsabile magazzino e tenuta cespiti",
+          "image": "/wp-content/uploads/2024/08/Riccardo-Pigato.jpg",
+          "alt": ""
+        },
+        {
+          "name": "Dario Pitacco",
+          "role": "Consigliere con delega: Rapporti con la pubblica amministrazione",
+          "image": "/wp-content/uploads/2025/01/Foto-Dario-150x150.jpg",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "[**2° Consiglio 2022-2024**](/consiglio/) · [**1° Consiglio 2022-2024**](/consiglio-direttivo-1-consiglio/)"
     }
   ],
   "legacy": {

@@ -68,6 +68,30 @@ content:
               label: Archiviato
         default: draft
         required: true
+      - name: hero_primary_link
+        label: Pulsante principale della hero
+        type: object
+        fields:
+          - name: label
+            label: Testo del pulsante
+            type: string
+            required: true
+          - name: url
+            label: Destinazione
+            type: string
+            required: true
+      - name: hero_visit_link
+        label: Secondo pulsante della hero
+        type: object
+        fields:
+          - name: label
+            label: Testo del pulsante
+            type: string
+            required: true
+          - name: url
+            label: Destinazione
+            type: string
+            required: true
       - &a6
         name: sections
         label: Sezioni della pagina
@@ -87,6 +111,37 @@ content:
                 options:
                   format: markdown
                   media: images
+          - name: history
+            label: Storia del circolo
+            fields:
+              - name: heading
+                label: Titolo sezione
+                type: string
+                required: true
+              - name: chapters
+                label: Capitoli
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Titolo capitolo
+                    type: string
+                    required: true
+                  - name: body
+                    label: Testo capitolo
+                    type: rich-text
+                    required: true
+                    options:
+                      format: markdown
+                      media: images
+                  - name: image
+                    label: Immagine illustrativa
+                    type: image
+                    options:
+                      media: images
+                  - name: alt
+                    label: Descrizione immagine
+                    type: string
           - name: image_text
             label: Immagine e testo
             fields:
@@ -102,6 +157,20 @@ content:
               - name: alt
                 label: Descrizione immagine
                 type: string
+              - name: rotating_images
+                label: Foto alternate (3)
+                type: object
+                list: true
+                fields:
+                  - name: image
+                    label: Immagine
+                    type: image
+                    options: *a1
+                    required: true
+                  - name: alt
+                    label: Descrizione per accessibilità
+                    type: string
+                    required: true
               - name: body
                 label: Testo
                 type: rich-text
@@ -147,12 +216,20 @@ content:
                     label: Didascalia
                     type: string
                 list: true
+              - name: link
+                label: Pulsante sotto la galleria
+                type: object
+                fields: *a3
           - name: map
             label: Mappa del circolo
             fields:
               - name: heading
                 label: Titolo
                 type: string
+              - name: link
+                label: Pulsante
+                type: object
+                fields: *a3
           - name: documents
             label: Documenti scaricabili
             fields:
@@ -196,6 +273,9 @@ content:
                     type: object
                     fields: *a3
                 list: true
+          - name: tournament_categories
+            label: Categorie tornei condivise
+            fields: []
           - name: people
             label: Consiglio e persone
             fields:
@@ -253,6 +333,10 @@ content:
                 options:
                   min: 1
                   max: 100
+              - name: link
+                label: Pulsante sotto le notizie
+                type: object
+                fields: *a3
           - name: tournament_list
             label: Elenco automatico tornei
             fields:
@@ -308,7 +392,7 @@ content:
                 label: Titolo
                 type: string
               - name: show_map_link
-                label: Mostra link alla mappa
+                label: Mostra mappa e indicazioni
                 type: boolean
                 default: true
           - name: table
@@ -367,6 +451,39 @@ content:
             label: Escludi dai motori di ricerca
             type: boolean
             default: false
+  - name: tournament_categories
+    label: Categorie tornei condivise
+    type: file
+    path: content/settings/tournament-categories.yaml
+    format: yaml
+    fields:
+      - name: heading
+        label: Titolo della sezione
+        type: string
+        required: true
+      - name: items
+        label: Schede dei tornei
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titolo
+            type: string
+            required: true
+          - *a2
+          - name: alt
+            label: Descrizione immagine
+            type: string
+          - name: body
+            label: Testo
+            type: rich-text
+            options:
+              format: markdown
+              media: images
+          - name: link
+            label: Link
+            type: object
+            fields: *a3
   - name: pages
     label: Pagine
     description: Pagine composte da sezioni riordinabili. Il nome file determina il percorso; conservarlo per non
@@ -754,9 +871,12 @@ content:
       - name: phone
         label: Telefono pubblico
         type: string
-      - name: address
-        label: Indirizzo
-        type: text
+      - name: administrative_address
+        label: Indirizzo sede amministrativa
+        type: string
+      - name: operational_address
+        label: Indirizzo sede operativa
+        type: string
       - name: map_url
         label: Link alla mappa
         type: string

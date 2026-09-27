@@ -1,0 +1,37 @@
+{
+  "heading": "Tornei e competizioni",
+  "items": [
+    {
+      "title": "Tornei a variazione Elo",
+      "link": {
+        "label": "Tornei a variazione Elo",
+        "url": "/tornei-a-variazione-elo/"
+      },
+      "image": "/wp-content/uploads/2024/08/bishop.png"
+    },
+    {
+      "title": "Grand Prix",
+      "link": {
+        "label": "Grand Prix",
+        "url": "/grand-prix/"
+      },
+      "image": "/wp-content/uploads/2024/08/knight.png"
+    },
+    {
+      "title": "Tornei Promozionali",
+      "link": {
+        "label": "Tornei Promozionali",
+        "url": "/tornei-promozionali/"
+      },
+      "image": "/wp-content/uploads/2024/08/king.png"
+    },
+    {
+      "title": "Tornei a squadre",
+      "link": {
+        "label": "Tornei a squadre",
+        "url": "/tornei-a-squadre/"
+      },
+      "image": "/wp-content/uploads/2024/08/rook.png"
+    }
+  ]
+}
