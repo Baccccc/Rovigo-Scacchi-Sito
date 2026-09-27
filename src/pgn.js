@@ -16,6 +16,21 @@ for (const viewer of document.querySelectorAll('.game-viewer')) {
   const move = viewer.querySelector('.game-move');
   const comment = viewer.querySelector('.game-comment');
   const notation = viewer.querySelector('.game-notation');
+  const fullscreen = viewer.querySelector('.game-fullscreen');
+  fullscreen.hidden = !viewer.requestFullscreen || !document.fullscreenEnabled;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === viewer) await document.exitFullscreen();
+      else await viewer.requestFullscreen();
+    } catch { /* Keep the inline viewer available if the browser rejects fullscreen. */ }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const expanded = document.fullscreenElement === viewer;
+    fullscreen.textContent = expanded ? 'Esci da schermo intero' : 'Schermo intero';
+    fullscreen.setAttribute('aria-label', expanded ? 'Esci dalla partita a schermo intero' : 'Apri la partita a schermo intero');
+    fullscreen.setAttribute('aria-pressed', String(expanded));
+    if (!document.fullscreenElement) fullscreen.focus();
+  });
   function draw() {
     const active = games[game];
     chessboard.setPosition(active.positions[ply]);
