@@ -1,0 +1,65 @@
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/01-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/01-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/02-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/02-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/03-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/03-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/04-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/04-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/05-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/05-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/06-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/06-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/07-01.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/07-02.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/07-03.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/08-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/08-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/09-01.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/09-02.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/09-03.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/10-01.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/10-02.jpg'
+duration 2.500000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/11-01.jpg'
+duration 1.250000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/11-02.jpg'
+duration 1.250000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/11-03.jpg'
+duration 1.250000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/11-04.jpg'
+duration 1.250000
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/12-01.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/12-02.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/12-03.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/13-01.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/13-02.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/13-03.jpg'
+duration 1.666667
+file 'C:/+--(._.)--+/08_Selling Websites/04_Circolo Scacchi Rovigo/Codebase Sito/sito/docs/tutorial-cms/articoli/video-frames/13-03.jpg'

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Articoli · Guida Pages CMS</title>
+  <style>
+    :root { font-family: Arial, sans-serif; color: #242424; background: #fafaf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #ff7c0a; outline-offset: 3px; }
+    .wrap { max-width: 1420px; margin: auto; padding: 28px clamp(18px, 4vw, 56px) 48px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #deddd8; padding-bottom: 21px; }
+    .eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    h1 { font-size: clamp(32px, 4vw, 56px); line-height: 1.05; letter-spacing: -.045em; margin: 0; }
+    .series { color: #66645f; font-size: 14px; }
+    .chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 20px; }
+    .chapter { background: transparent; border: 1px solid #c8c6c0; padding: 11px 15px; font-weight: 700; }
+    .chapter[aria-current="true"] { background: #242424; color: white; border-color: #242424; }
+    .layout { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(255px, .7fr); gap: 24px; align-items: start; }
+    .stage { position: relative; background: #111; aspect-ratio: 8 / 5; border: 1px solid #deddd8; overflow: hidden; }
+    .stage video { width: 100%; height: 100%; display: block; }
+    .zoom { margin: 8px 0 0; color: #66645f; font-size: 13px; }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
+    .controls button { background: #242424; border: 1px solid #242424; color: white; padding: 10px 16px; min-width: 108px; font-weight: 700; }
+    .controls button:disabled { opacity: .35; cursor: default; }
+    .counter { color: #66645f; font-size: 14px; }
+    .dots { display: flex; gap: 5px; flex: 1; justify-content: center; }
+    .dots button { width: 8px; min-width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c9c6bf; }
+    .dots button[aria-current="step"] { background: #ff7c0a; width: 21px; border-radius: 8px; }
+    .card { border-top: 4px solid #ff7c0a; padding-top: 22px; }
+    .card .kicker { margin: 0 0 16px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+    .card h2 { margin: 0 0 16px; font-size: clamp(26px, 2.5vw, 37px); line-height: 1.1; letter-spacing: -.035em; }
+    .card p { font-size: 19px; line-height: 1.5; margin: 0; }
+    .card .note { margin-top: 24px; padding: 15px 17px; border-left: 3px solid #242424; background: #f1f0ec; color: #47453f; font-size: 15px; line-height: 1.45; }
+    .footer { border-top: 1px solid #deddd8; margin-top: 34px; padding-top: 15px; color: #66645f; font-size: 13px; }
+    @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } .series { display: none; } .card { margin-top: 4px; } .controls button { min-width: 85px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div><p class="eyebrow">Guida rapida · Pages CMS</p><h1>Gestire un articolo</h1></div>
+      <span class="series">Circolo Scacchistico Rodigino</span>
+    </header>
+    <nav class="chapters" aria-label="Argomenti">
+      <button class="chapter" data-chapter="creare">1. Creare</button>
+      <button class="chapter" data-chapter="modificare">2. Modificare</button>
+      <button class="chapter" data-chapter="pubblicare">3. Pubblicare</button>
+      <button class="chapter" data-chapter="archiviare">4. Togliere dal sito</button>
+    </nav>
+    <div class="layout">
+      <div>
+        <div class="stage">
+          <video id="player" src="tutorial-articoli.mp4" poster="video-frames/01-01.jpg" controls preload="metadata" playsinline aria-label="Video tutorial per gestire un articolo in Pages CMS"></video>
+        </div>
+        <p class="zoom">Per leggere meglio i campi, apri il video a schermo intero.</p>
+        <div class="controls">
+          <button id="prev" type="button">Indietro</button>
+          <div class="dots" id="dots" aria-label="Passaggi"></div>
+          <span class="counter" id="counter"></span>
+          <button id="next" type="button">Avanti</button>
+        </div>
+      </div>
+      <article class="card" aria-live="polite">
+        <p class="kicker" id="kicker"></p>
+        <h2 id="title"></h2>
+        <p id="description"></p>
+        <p class="note" id="note" hidden></p>
+      </article>
+    </div>
+    <p class="footer">Video dimostrativo di circa un minuto, realizzato nel CMS su una copia del sito. “Archiviato” toglie l’articolo dal sito e permette di recuperarlo.</p>
+  </main>
+  <script>
+    const steps = [
+      { chapter: 'creare', title: 'Apri Notizie', text: 'Nel menu a sinistra clicca “Notizie”. Qui trovi tutti gli articoli.' },
+      { chapter: 'creare', title: 'Aggiungi un articolo', text: 'Clicca “Add an entry” in alto a destra.' },
+      { chapter: 'creare', title: 'Scrivi il titolo', text: 'Nel campo “Titolo” scrivi la frase principale che i lettori vedranno sul sito.' },
+      { chapter: 'creare', title: 'Dai un nome al file', text: 'Nel campo “Filename” scrivi un nome breve, con trattini tra le parole. Serve al CMS per salvare l’articolo.', note: 'Titolo e nome del file sono due campi diversi.' },
+      { chapter: 'creare', title: 'Lascia lo stato su Bozza', text: '“Bozza” significa che puoi continuare a lavorarci senza mostrare l’articolo sul sito.' },
+      { chapter: 'creare', title: 'Aggiungi data e sommario', text: 'Inserisci la data. Nel “Sommario” scrivi una o due frasi che anticipano la notizia.' },
+      { chapter: 'creare', title: 'Scegli la foto', text: 'In “Immagine di copertina” clicca “Select”, scegli una foto e scrivi una breve descrizione dell’immagine.' },
+      { chapter: 'creare', title: 'Scrivi il testo', text: 'Scendi fino a “Testo” e scrivi i paragrafi dell’articolo. Qui va il contenuto completo, distinto dal titolo e dal sommario.' },
+      { chapter: 'creare', title: 'Salva la bozza', text: 'Clicca “Save” in alto a destra. Ora l’articolo è salvato nel CMS e puoi riprenderlo quando vuoi.' },
+      { chapter: 'modificare', title: 'Riapri l’articolo', text: 'Torna su “Notizie”, cerca il titolo e clicca sull’articolo che vuoi modificare.' },
+      { chapter: 'modificare', title: 'Correggi e salva', text: 'Cambia il titolo, il testo o un altro campo, poi clicca “Save”.', note: 'Cambiare il titolo non cambia automaticamente il nome del file.' },
+      { chapter: 'pubblicare', title: 'Pubblica l’articolo', text: 'Quando è pronto, cambia “Stato” da “Bozza” a “Pubblicato” e clicca “Save”.', note: 'Per pubblicare, inserisci almeno titolo, data e testo.' },
+      { chapter: 'archiviare', title: 'Toglilo dal sito', text: 'Apri l’articolo, cambia “Stato” in “Archiviato” e clicca “Save”.', note: 'Nel CMS la cancellazione degli articoli è disattivata. Per recuperarlo, riaprilo e scegli “Pubblicato”.' }
+    ];
+    let current = 0;
+    let seekTarget = null;
+    const el = id => document.getElementById(id);
+    const player = el('player');
+    function render(seek = false) {
+      const step = steps[current];
+      if (seek) {
+        seekTarget = current * 5 + 0.05;
+        player.pause();
+        const target = seekTarget;
+        const jump = () => { if (seekTarget === target) player.currentTime = target; };
+        if (player.readyState >= 1) jump();
+        else player.addEventListener('loadedmetadata', jump, { once: true });
+      }
+      el('kicker').textContent = `${step.chapter} · passaggio ${current + 1} di ${steps.length}`;
+      el('title').textContent = step.title;
+      el('description').textContent = step.text;
+      el('note').hidden = !step.note;
+      el('note').textContent = step.note || '';
+      el('counter').textContent = `${current + 1} / ${steps.length}`;
+      el('prev').disabled = current === 0;
+      el('next').disabled = current === steps.length - 1;
+      for (const b of document.querySelectorAll('.chapter')) b.setAttribute('aria-current', String(b.dataset.chapter === step.chapter));
+      el('dots').replaceChildren(...steps.map((item, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Vai al passaggio ${i + 1}: ${item.title}`);
+        if (i === current) b.setAttribute('aria-current', 'step');
+        b.onclick = () => { current = i; render(true); }; return b;
+      }));
+    }
+    el('prev').onclick = () => { if (current > 0) { current--; render(true); } };
+    el('next').onclick = () => { if (current < steps.length - 1) { current++; render(true); } };
+    document.querySelectorAll('.chapter').forEach(button => button.onclick = () => { current = steps.findIndex(s => s.chapter === button.dataset.chapter); render(true); });
+    player.addEventListener('seeked', () => {
+      if (seekTarget === null || Math.abs(player.currentTime - seekTarget) > 0.3) return;
+      seekTarget = null;
+      player.play().catch(() => {});
+    });
+    player.addEventListener('timeupdate', () => { if (seekTarget !== null) return; const step = Math.min(steps.length - 1, Math.floor(player.currentTime / 5)); if (step !== current) { current = step; render(); } });
+    document.addEventListener('keydown', event => {
+      if (event.target === player) return;
+      if (event.key === 'ArrowRight' && current < steps.length - 1) { current++; render(true); }
+      if (event.key === 'ArrowLeft' && current > 0) { current--; render(true); }
+    });
+    render();
+  </script>
+</body>
+</html>

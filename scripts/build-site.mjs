@@ -304,8 +304,7 @@ ${absoluteImage ? `<meta property="og:image" content="${attr(absoluteImage)}">` 
 <meta name="twitter:card" content="${absoluteImage ? 'summary_large_image' : 'summary'}">
 ${date ? `<meta property="article:published_time" content="${attr(date)}">` : ''}
 ${appearance.favicon ? `<link rel="icon" href="${attr(appearance.favicon)}">` : ''}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/dm-sans-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/cm-chessboard/chessboard.css">
 <script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script>
 <script type="application/ld+json">${schemaJson}</script><style>:root{${colors}}</style>
