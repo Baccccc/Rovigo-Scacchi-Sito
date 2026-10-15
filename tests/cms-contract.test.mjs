@@ -2,11 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse,stringify } from 'yaml';
 import { config,validateRecord,publicUrl,isPublished } from '../scripts/cms-contract.mjs';
-import { contentPdfs } from '../scripts/build-site.mjs';
+import { contentPdfs, galleryPhotos } from '../scripts/build-site.mjs';
 const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
 test('Salvataggio completo: i campi svuotati non devono riapparire con il merge',()=>{
   // Regression observed on the hosted CMS: empty pgn_text was omitted and merge restored it.
   assert.equal(config.settings.content.merge,false);
+});
+test('Le etichette delle sezioni e dei capitoli non mostrano oggetti grezzi nel CMS',()=>{
+  const sections=config.content.find(item=>item.name==='home').fields.find(field=>field.name==='sections');
+  const history=sections.blocks.find(block=>block.name==='history');
+  assert.equal(sections.list.collapsible.summary,'Sezione {index}');
+  assert.equal(history.fields.find(field=>field.name==='chapters').list.collapsible.summary,'Capitolo {index}');
 });
 test('Nuovo articolo, modifica titolo, salvataggio: URL stabile senza codice',()=>{
   const filename='torneo-di-prova.yaml';
@@ -29,7 +35,7 @@ test('PGN da file e PGN incollato; rifiuta ambiguità e partite vuote pubblicate
   assert.throws(()=>validateRecord('games',{title:game.title,status:'published'}),/richiede un PGN/);
 });
 test('Blocchi riordinabili con dati conservati; blocchi ignoti rifiutati',()=>{
-  const sections=[{type:'text',heading:'Una sezione',body:'Contenuto modificabile'},{type:'gallery',images:[{image:'/media/images/2026/foto.jpg',alt:'Scacchiera'}]}];
+  const sections=[{type:'text',heading:'Una sezione',body:'Contenuto modificabile'},{type:'gallery',images:[{image:'/media/images/2026/foto.jpg',alt:'Scacchiera',added_on:'2026-10-15'}]}];
   const page={title:'Pagina prova',status:'draft',sections};
   validateRecord('pages',page);page.sections.reverse();
   assert.deepEqual(parse(stringify(page)).sections,page.sections);
@@ -39,9 +45,20 @@ test('La mappa resta editabile nel CMS e accetta solo un URL embed Google Maps',
   const embed='https://maps.google.com/maps?q=Piazza%20XX%20Settembre%203%2C%20Rovigo&output=embed';
   validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:embed});
   validateRecord('pages',{title:'Orari',status:'published',sections:[{type:'contact',show_map_link:true,map_location:'administrative',hours_intro:'Il gioco libero si svolge in sede.'}]});
-  validateRecord('home',{title:'Home',status:'published',sections:[{type:'map',heading:'Dove giochiamo'}]});
+  validateRecord('home',{title:'Home',status:'published',sections:[{type:'map',heading:'Dove giochiamo',map_location:'administrative'}]});
   assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
   assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
+});
+test('La home usa soltanto le foto della pagina Galleria, dalla più recente',()=>{
+  const context={
+    collections:{pages:[{_url:'/galleria/',status:'published',sections:[{type:'gallery',images:[
+      {image:'/media/images/2024/galleria/vecchia.jpg',alt:'Foto vecchia',added_on:'2024-09-01'},
+      {image:'/media/images/2026/galleria/nuova.jpg',alt:'Foto nuova',added_on:'2026-07-01'}
+    ]}]}]},
+    settings:{site:{redirects:[]}}
+  };
+  assert.deepEqual(galleryPhotos(context).map(photo=>photo.alt),['Foto nuova','Foto vecchia']);
+  assert.throws(()=>validateRecord('pages',{title:'Galleria',status:'published',sections:[{type:'gallery',images:[{image:'/media/images/2026/nuova.jpg',alt:'Foto'}]}]}),/added_on/);
 });
 test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
   const file='content/games/prova.yaml';
