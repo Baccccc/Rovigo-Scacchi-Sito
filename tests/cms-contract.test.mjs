@@ -123,6 +123,7 @@ test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso s
   assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));
   warns(()=>assert.equal(publicUrl('pages','home.yaml'),'/home-pagina/'),/riservato/);
   for(const name of ['pages','pages_club','pages_activities','pages_legal']) { const c=config.content.find(entry=>entry.name===name); assert.equal(c.operations.rename,true); assert.equal(c.operations.delete,true); }
+  assert.equal(config.content.find(entry=>entry.name==='courses').operations.delete,true);
 });
 test('I link controllati dal CMS al salvataggio accettano anche un campo vuoto',()=>{
   const patterns=[];

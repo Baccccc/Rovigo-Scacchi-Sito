@@ -724,7 +724,7 @@ content:
         operations:
           create: true
           rename: false
-          delete: false
+          delete: true
         view:
           primary: title
           fields:
