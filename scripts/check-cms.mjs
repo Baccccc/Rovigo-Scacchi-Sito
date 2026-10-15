@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { z } from 'zod';
-import { config, rawConfig, root, checkContent } from './cms-contract.mjs';
+import { config, rawConfig, root, checkContent, warnings } from './cms-contract.mjs';
 // Execute the actual upstream schema, with only its UI registry import replaced.
 const source = fs.readFileSync(path.join(root,'vendor/pages-cms/config-schema.ts'),'utf8');
 const registry = fs.readFileSync(path.join(root,'vendor/pages-cms/registry.ts'),'utf8');
@@ -25,3 +25,4 @@ function fields(list) {
 }
 for(const c of config.content) fields(c.fields);
 console.log(`Pages CMS: configurazione valida sullo schema ufficiale; ${config.content.length} sezioni, ${checkContent()} file contenuto verificati.`);
+for(const message of warnings) console.warn(`Avviso (non blocca la pubblicazione): ${message}`);

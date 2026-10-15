@@ -126,7 +126,7 @@ function courseFacts(record) {
   return `<dl class="course-facts">${record.when ? `<div><dt>Quando</dt><dd>${escapeHtml(record.when)}</dd></div>` : ''}${record.where ? `<div><dt>Dove</dt><dd>${escapeHtml(record.where)}</dd></div>` : ''}</dl>`;
 }
 export function courseCard(record) {
-  return `<article class="course-card">${record.image ? `<a class="course-card-image-link" href="${attr(record._url)}">${image(record.image, record.image_alt, 'course-card-image')}</a>` : '<div class="course-card-image course-card-image-fallback" aria-hidden="true">♞</div>'}<div class="course-card-body"><h2><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h2>${record.excerpt ? `<p class="course-excerpt">${escapeHtml(record.excerpt)}</p>` : ''}${courseFacts(record)}<a class="text-link" href="${attr(record._url)}">Scopri il corso <span aria-hidden="true">↗</span></a></div></article>`;
+  return `<article class="course-card">${record.image ? `<a class="course-card-image-link" href="${attr(record._url)}">${image(record.image, record.image_alt || record.title, 'course-card-image')}</a>` : '<div class="course-card-image course-card-image-fallback" aria-hidden="true">♞</div>'}<div class="course-card-body"><h2><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h2>${record.excerpt ? `<p class="course-excerpt">${escapeHtml(record.excerpt)}</p>` : ''}${courseFacts(record)}<a class="text-link" href="${attr(record._url)}">Scopri il corso <span aria-hidden="true">↗</span></a></div></article>`;
 }
 export function courseAttachments(record) {
   if (!record.attachments?.length) return '';

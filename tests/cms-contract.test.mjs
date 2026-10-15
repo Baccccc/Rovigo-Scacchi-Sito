@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse,stringify } from 'yaml';
-import { config,validateRecord,publicUrl,isPublished } from '../scripts/cms-contract.mjs';
+import { config,validateRecord,publicUrl,isPublished,warnings } from '../scripts/cms-contract.mjs';
+// Editorial problems that Pages CMS cannot catch at save time only warn: they never block the deploy.
+const warns=(fn,pattern)=>{ warnings.length=0; assert.doesNotThrow(fn); assert.ok(warnings.some(w=>pattern.test(w)),`Avviso atteso: ${pattern}`); };
 import { contentPdfs, galleryPhotos, courseCard, courseAttachments } from '../scripts/build-site.mjs';
 const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
 test('Salvataggio completo: i campi svuotati non devono riapparire con il merge',()=>{
@@ -39,14 +41,14 @@ test('Un corso ha URL stabile, card sintetica e allegati separati dal testo comp
   assert.match(card,/href="\/corsi\/principianti\/"/);
   assert.doesNotMatch(card,/Testo lungo del corso|locandina.pdf/);
   assert.match(courseAttachments(course),/locandina.pdf/);
-  assert.throws(()=>validateRecord('courses',{...editableCourse,image:undefined}),/richiede.*immagine/);
+  assert.doesNotThrow(()=>validateRecord('courses',{...editableCourse,image:undefined}));
 });
 test('PGN da file e PGN incollato; rifiuta ambiguità e partite vuote pubblicate',()=>{
   const game={title:'Partita prova',status:'published',pgn_text:'[Event "Prova"]\n\n1. e4 e5 2. Nf3 *'};
   validateRecord('games',game);
   validateRecord('games',{title:game.title,status:'published',pgn_file:'/media/pgn/2026/prova.pgn'});
-  assert.throws(()=>validateRecord('games',{...game,pgn_file:'/media/pgn/2026/prova.pgn'}),/non entrambi/);
-  assert.throws(()=>validateRecord('games',{title:game.title,status:'published'}),/richiede un PGN/);
+  warns(()=>validateRecord('games',{...game,pgn_file:'/media/pgn/2026/prova.pgn'}),/non entrambi/);
+  warns(()=>validateRecord('games',{title:game.title,status:'published'}),/richiede un PGN/);
 });
 test('Blocchi riordinabili con dati conservati; blocchi ignoti rifiutati',()=>{
   const sections=[{type:'text',heading:'Una sezione',body:'Contenuto modificabile'},{type:'gallery',images:[{image:'/media/images/2026/foto.jpg',alt:'Scacchiera',added_on:'2026-10-15'}]}];
@@ -60,8 +62,8 @@ test('La mappa resta editabile nel CMS e accetta solo un URL embed Google Maps',
   validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:embed});
   validateRecord('pages',{title:'Orari',status:'published',sections:[{type:'contact',show_map_link:true,map_location:'administrative',hours_intro:'Il gioco libero si svolge in sede.'}]});
   validateRecord('home',{title:'Home',status:'published',sections:[{type:'map',heading:'Dove giochiamo',map_location:'administrative'}]});
-  assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
-  assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
+  assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:'https://example.com/maps?output=embed'}),/Formato non valido|Google Maps/);
+  assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:'https://example.com/maps?output=embed'}),/Formato non valido|Google Maps/);
 });
 test('La home usa soltanto le foto della pagina Galleria, dalla più recente',()=>{
   const context={
@@ -76,18 +78,18 @@ test('La home usa soltanto le foto della pagina Galleria, dalla più recente',()
 });
 test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
   const file='content/games/prova.yaml';
-  assert.throws(()=>validateRecord('news',{...news,games:[file]},{records:new Map()}),/inesistente/);
-  assert.throws(()=>validateRecord('news',{...news,games:[file]},{records:new Map([[file,{status:'draft'}]])}),/bozza/);
+  warns(()=>validateRecord('news',{...news,games:[file]},{records:new Map()}),/non esiste/);
+  warns(()=>validateRecord('news',{...news,games:[file]},{records:new Map([[file,{status:'draft'}]])}),/bozza/);
 });
 test('URL pericolosi, traversal media e HTML WordPress rifiutati',()=>{
   assert.throws(()=>validateRecord('site',{url:'javascript:alert(1)'}),/URL/);
   assert.throws(()=>validateRecord('games',{title:'Prova',status:'draft',pgn_file:'/media/pgn/../../../../secret.pgn'}),/fuori/);
-  assert.throws(()=>validateRecord('news',{...news,body:'[table id=2 /]'}),/shortcode/);
+  warns(()=>validateRecord('news',{...news,body:'[table id=2 /]'}),/shortcode/);
 });
 test('Campi obbligatori, date, tipi e copertine verificati',()=>{
   assert.throws(()=>validateRecord('news',{...news,title:''}),/obbligatorio/);
   assert.throws(()=>validateRecord('news',{...news,date:'2026-02-30'}),/Data/);
-  assert.throws(()=>validateRecord('news',{...news,cover:{image:'/media/images/2026/foto.jpg'}}),/copertina/);
+  assert.doesNotThrow(()=>validateRecord('news',{...news,cover:{image:'/media/images/2026/foto.jpg'}}));
   assert.throws(()=>validateRecord('pages',{title:'P',status:'draft',sections:[{type:'news_list',limit:0}]}),/intervallo/);
 });
 test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>{
@@ -110,15 +112,25 @@ test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>
   validateRecord('tournaments',tournament,{records});
   validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica finale',file}]});
   assert.deepEqual(parse(stringify(tournament)).inline_pdfs,tournament.inline_pdfs);
-  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'0,2'}]}),/Intervallo/);
-  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'5-3'}]}),/Intervallo/);
-  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',document,file}]}),/oppure/);
-  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{file}]}),/titolo/);
+  warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'0,2'}]}),/Intervallo/);
+  warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'5-3'}]}),/Intervallo/);
+  warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',document,file}]}),/oppure/);
+  warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{file}]}),/titolo/);
   assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file:'/media/documents/2026/classifica.jpg'}]}),/Estensione non consentita|PDF/);
-  assert.throws(()=>validateRecord('tournaments',tournament,{records:new Map([[document,{title:'Testo',status:'published',file:'/media/documents/2026/testo.doc'}]])}),/deve essere un PDF/);
+  warns(()=>validateRecord('tournaments',tournament,{records:new Map([[document,{title:'Testo',status:'published',file:'/media/documents/2026/testo.doc'}]])}),/deve essere un PDF/);
 });
 test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso spazio URL',()=>{
   assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));
-  assert.throws(()=>publicUrl('pages','home.yaml'),/riservato/);
+  warns(()=>assert.equal(publicUrl('pages','home.yaml'),'/home-pagina/'),/riservato/);
   for(const name of ['pages','pages_club','pages_activities','pages_legal']) { const c=config.content.find(entry=>entry.name===name); assert.equal(c.operations.rename,true); assert.equal(c.operations.delete,true); }
+});
+test('I link controllati dal CMS al salvataggio accettano anche un campo vuoto',()=>{
+  const patterns=[];
+  const walk=fields=>{ for(const f of fields||[]) { if(f.pattern && /(^url|map_url|map_embed_url)$/.test(f.name)) patterns.push(f); walk(f.fields); for(const b of f.blocks||[]) walk(b.fields); } };
+  for(const c of config.content) walk(c.fields);
+  assert.ok(patterns.length>0);
+  for(const f of patterns) { const re=new RegExp(f.pattern.regex); assert.ok(re.test(''),f.name); assert.ok(f.pattern.message,f.name); }
+  const url=patterns.find(f=>f.name==='url'); const re=new RegExp(url.pattern.regex);
+  for(const ok of ['/tornei/','https://example.com','mailto:a@b.it','tel:+390425','#mappa']) assert.ok(re.test(ok),ok);
+  for(const ko of ['javascript:alert(1)','//evil.com','http://x.it','www.sito.it']) assert.ok(!re.test(ko),ko);
 });
