@@ -84,6 +84,9 @@ content:
                 label: Destinazione
                 type: string
                 required: true
+                pattern:
+                  regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                  message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
           - name: hero_visit_link
             label: Secondo pulsante della hero
             type: object
@@ -96,6 +99,9 @@ content:
                 label: Destinazione
                 type: string
                 required: true
+                pattern:
+                  regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                  message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
           - &a6
             name: sections
             label: Sezioni della pagina
@@ -130,6 +136,9 @@ content:
                         label: Destinazione
                         type: string
                         required: true
+                        pattern:
+                          regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                          message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
               - name: history
                 label: Storia del circolo
                 fields:
@@ -214,6 +223,9 @@ content:
                         type: string
                         required: true
                         description: "Percorso /pagina/ oppure URL https://, mailto: o tel:"
+                        pattern:
+                          regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                          message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
               - name: gallery
                 label: Galleria fotografica
                 fields:
@@ -498,6 +510,9 @@ content:
                   - name: url
                     label: Oppure link al video esterno
                     type: string
+                    pattern:
+                      regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                      message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
                   - name: caption
                     label: Didascalia
                     type: string
@@ -647,18 +662,30 @@ content:
           - name: map_url
             label: Link alla mappa
             type: string
+            pattern:
+              regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+              message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
           - name: map_embed_url
             label: URL mappa incorporata
             type: string
             required: true
             description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
+            pattern:
+              regex: '^(|https://(www|maps)\.google\.com/maps(/embed\?\S*pb=\S+|\?\S*output=embed\S*))$'
+              message: "Incolla il link di incorporamento di Google Maps (Condividi > Incorpora una mappa)"
           - name: administrative_map_url
             label: Link mappa sede amministrativa
             type: string
+            pattern:
+              regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+              message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
           - name: administrative_map_embed_url
             label: URL mappa incorporata sede amministrativa
             type: string
             description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
+            pattern:
+              regex: '^(|https://(www|maps)\.google\.com/maps(/embed\?\S*pb=\S+|\?\S*output=embed\S*))$'
+              message: "Incolla il link di incorporamento di Google Maps (Condividi > Incorpora una mappa)"
           - name: hours
             label: Orari
             type: object
@@ -1157,6 +1184,9 @@ content:
                 label: Destinazione della scheda
                 type: string
                 required: true
+                pattern:
+                  regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                  message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
       - name: categories
         label: Categorie notizie
         description: Categorie selezionabili nelle notizie.

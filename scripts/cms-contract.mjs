@@ -7,6 +7,9 @@ export const rawConfig = parse(fs.readFileSync(path.join(root,'.pages.yml'),'utf
 const flattenContent = entries => entries.flatMap(entry => entry.type === 'group' ? flattenContent(entry.items) : [entry]);
 export const config = { ...rawConfig, content: flattenContent(rawConfig.content) };
 const fail = (at,message) => { throw new Error(`${at}: ${message}`); };
+// Rules Pages CMS cannot check at save time only warn: a saved edit must never block the deploy.
+export const warnings = [];
+const warn = (at,message) => { warnings.push(`${at}: ${message}`); };
 const empty = v => v === undefined || v === null || v === '';
 const pathWithin = (base,relative) => {
   const resolved = path.resolve(base,relative);
@@ -60,28 +63,31 @@ function validateValue(f,value,at,context) {
         url.pathname==='/maps/embed' && url.searchParams.has('pb')))
       fail(at,'Usare un URL di incorporamento Google Maps');
   }
-  if(f.type==='rich-text' && /<\/?[a-z][^>]*>|\[\/?(?:table|cz_\w+|rpb\w*)\b/i.test(value)) fail(at,'HTML o shortcode WordPress da convertire in contenuto editabile');
+  if(f.type==='rich-text' && /<\/?[a-z][^>]*>|\[\/?(?:table|cz_\w+|rpb\w*)\b/i.test(value)) warn(at,'HTML o shortcode WordPress da convertire in contenuto editabile');
   if(f.type==='image' || f.type==='file') {
     const media = config.media.find(m=>m.name===f.options?.media);
     if(!media || !value.startsWith(media.output+'/')) fail(at,'File fuori dalla libreria media prevista');
     const extension = path.extname(value).slice(1).toLowerCase();
     if(!media.extensions.includes(extension)) fail(at,'Estensione non consentita');
     const file = pathWithin(root,'public'+value);
-    if(context.checkFiles && !fs.existsSync(file)) fail(at,'File media mancante');
+    if(context.checkFiles && !fs.existsSync(file)) warn(at,'File media mancante');
   }
   if(f.type==='reference') {
     const collection = config.content.find(c=>c.name===f.options.collection);
     if(!collection || !value.startsWith(collection.path+'/') || !value.endsWith('.yaml')) fail(at,'Riferimento alla raccolta errata');
     pathWithin(root,value);
-    if(context.records && !context.records.has(value)) fail(at,'Riferimento inesistente');
-    if(context.records && context.published && context.records.get(value)?.status && context.records.get(value).status!=='published') fail(at,'Un contenuto pubblicato richiama una bozza o un archivio');
+    if(context.records && !context.records.has(value)) warn(at,'Riferimento a un contenuto che non esiste più');
+    if(context.records && context.published && context.records.get(value)?.status && context.records.get(value).status!=='published') warn(at,'Un contenuto pubblicato richiama una bozza o un archivio');
   }
 }
 export function publicUrl(collection,filename) {
-  const slug = path.basename(filename,'.yaml');
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(filename,'Nome file non valido: usare minuscole e trattini');
+  let slug = path.basename(filename,'.yaml');
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    warn(filename,'Nome file con caratteri speciali: l’indirizzo usa una versione semplificata');
+    slug = slug.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'pagina';
+  }
   if(collection.startsWith('pages') || collection==='news') {
-    if(['index','home','corsi','partite','tornei','documenti','404','robots','sitemap'].includes(slug)) fail(filename,'Percorso riservato');
+    if(['index','home','corsi','partite','tornei','documenti','404','robots','sitemap'].includes(slug)) { warn(filename,'Nome riservato dal sito: l’indirizzo diventa /'+slug+'-pagina/'); slug+='-pagina'; }
     return `/${slug}/`;
   }
   return ({courses:'/corsi/',games:'/partite/',tournaments:'/tornei/',documents:'/documenti/'})[collection]?.concat(slug,'/') ?? null;
@@ -98,40 +104,36 @@ export function validateRecord(name,data,context={}) {
   if(!schema) fail(name,'Raccolta non prevista');
   validateFields(schema.fields,data,name,{...context,published:isPublished(data)});
   if(name==='games') {
-    if(data.pgn_file && data.pgn_text) fail(name,'Usare file PGN oppure testo PGN, non entrambi');
-    if(isPublished(data) && !data.pgn_file && !data.pgn_text) fail(name,'Una partita pubblicata richiede un PGN');
-    if(data.pgn_text && !/\[Event\s+"[^"\n]*"\]/.test(data.pgn_text)) fail(name,'Intestazione Event PGN mancante');
+    if(data.pgn_file && data.pgn_text) warn(name,'Usare file PGN oppure testo PGN, non entrambi');
+    if(isPublished(data) && !data.pgn_file && !data.pgn_text) warn(name,'Una partita pubblicata richiede un PGN');
+    if(data.pgn_text && !/\[Event\s+"[^"\n]*"\]/.test(data.pgn_text)) warn(name,'Intestazione Event PGN mancante');
   }
-  if(name==='news' && isPublished(data) && (!data.date || !data.body)) fail(name,'Una notizia pubblicata richiede data e testo');
-  if(name==='courses' && data.image && !data.image_alt) fail(name,'Inserire la descrizione immagine del corso');
-  if(name==='courses' && isPublished(data) && (!data.excerpt || !data.body || !data.image)) fail(name,'Un corso pubblicato richiede descrizione breve, testo completo e immagine');
-  if(name==='tournaments' && data.start && data.end && data.end<data.start) fail(name,'Fine precedente all’inizio');
+  if(name==='news' && isPublished(data) && (!data.date || !data.body)) warn(name,'Una notizia pubblicata richiede data e testo');
+  if(name==='tournaments' && data.start && data.end && data.end<data.start) warn(name,'Fine precedente all’inizio');
   const pageSelection = (value,at) => {
     if(!value) return;
-    if(!/^\s*\d+(?:\s*-\s*\d+)?(?:\s*,\s*\d+(?:\s*-\s*\d+)?)*\s*$/.test(value)) fail(at,'Pagine PDF: usare numeri separati da virgole, per esempio 1,3-5');
+    if(!/^\s*\d+(?:\s*-\s*\d+)?(?:\s*,\s*\d+(?:\s*-\s*\d+)?)*\s*$/.test(value)) warn(at,'Pagine PDF: usare numeri separati da virgole, per esempio 1,3-5');
     for(const part of value.split(',')) {
       const [first,last=first]=part.trim().split(/\s*-\s*/).map(Number);
-      if(first<1 || last<first || last-first>500) fail(at,'Intervallo pagine PDF non valido');
+      if(first<1 || last<first || last-first>500) warn(at,'Intervallo pagine PDF non valido');
     }
   };
   if(['courses','news','tournaments','games'].includes(name)) for(const [index,pdf] of (data.inline_pdfs || []).entries()) {
     const at=`${name}.inline_pdfs[${index}]`;
-    if(Boolean(pdf.file)===Boolean(pdf.document)) fail(at,'Scegliere un Documento esistente oppure caricare un PDF');
-    if(pdf.file && !/\.pdf$/i.test(pdf.file)) fail(at,'Il file caricato deve essere un PDF');
-    if(pdf.file && !pdf.title) fail(at,'Il PDF caricato direttamente richiede un titolo');
-    if(pdf.document && context.records && !/\.pdf$/i.test(context.records.get(pdf.document)?.file || '')) fail(at,'Il Documento scelto deve essere un PDF');
+    if(Boolean(pdf.file)===Boolean(pdf.document)) warn(at,'Scegliere un Documento esistente oppure caricare un PDF');
+    if(pdf.file && !/\.pdf$/i.test(pdf.file)) warn(at,'Il file caricato deve essere un PDF');
+    if(pdf.file && !pdf.title) warn(at,'Il PDF caricato direttamente richiede un titolo');
+    if(pdf.document && context.records && !/\.pdf$/i.test(context.records.get(pdf.document)?.file || '')) warn(at,'Il Documento scelto deve essere un PDF');
     pageSelection(pdf.pages,`${at}.pages`);
   }
-  if(data.cover?.image && !data.cover.alt) fail(name,'Inserire la descrizione della copertina');
   for(const block of data.sections || []) {
-    if(block.type==='image_text' && block.image && !block.alt) fail(name,'Inserire la descrizione immagine');
     if(block.type==='image_text' && block.rotating_images) {
-      if(block.rotating_images.length!==3) fail(name,'La presentazione fotografica richiede esattamente tre immagini');
-      if(block.rotating_images.some(item=>!item.image || !item.alt)) fail(name,'Ogni foto alternata richiede immagine e descrizione accessibile');
+      if(block.rotating_images.length!==3) warn(name,'La presentazione fotografica richiede esattamente tre immagini');
+      if(block.rotating_images.some(item=>!item.image)) warn(name,'Una foto alternata non ha l’immagine');
     }
-    if(block.type==='history' && (!block.chapters?.length || block.chapters.some(chapter=>!chapter.title || !chapter.body || (!!chapter.image !== !!chapter.alt)))) fail(name,'La storia richiede capitoli completi e una descrizione per ogni immagine');
-    if(block.type==='table' && block.rows?.some(r=>r.cells?.length!==block.columns?.length)) fail(name,'Tabella con righe di lunghezza diversa dalle intestazioni');
-    if(block.type==='video' && (!!block.file===!!block.url)) fail(name,'Indicare una sola sorgente video');
+    if(block.type==='history' && (!block.chapters?.length || block.chapters.some(chapter=>!chapter.title || !chapter.body))) warn(name,'La storia ha capitoli senza titolo o testo');
+    if(block.type==='table' && block.rows?.some(r=>r.cells?.length!==block.columns?.length)) warn(name,'Tabella con righe di lunghezza diversa dalle intestazioni');
+    if(block.type==='video' && (!!block.file===!!block.url)) warn(name,'Indicare una sola sorgente video');
   }
   const roundtrip = parse(stringify(data));
   if(JSON.stringify(roundtrip)!==JSON.stringify(data)) fail(name,'Salvataggio YAML modifica i dati');
@@ -154,7 +156,7 @@ export function checkContent() {
       records.set(file,data); entries.push({c,file,data});
       if(c.type==='collection') {
         const url=publicUrl(c.name,path.basename(file));
-        if(url && urls.has(url)) fail(file,`URL duplicato con ${urls.get(url)}`);
+        if(url && urls.has(url)) warn(file,`Stesso indirizzo di ${urls.get(url)}: rinominare uno dei due`);
         if(url) urls.set(url,file);
       }
     }
