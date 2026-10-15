@@ -28,6 +28,1362 @@
     {
       "from": "/category/uncategorized/",
       "to": "/blog/"
+    },
+    {
+      "from": "/riassunto-deliberazione-del-consiglio-del-6-agosto-2020/",
+      "to": "/deliberazioni-del-circolo/"
+    },
+    {
+      "from": "/statuto-2006/",
+      "to": "/statuto-del-circolo/"
+    },
+    {
+      "from": "/statuto-2023/",
+      "to": "/statuto-del-circolo/"
+    },
+    {
+      "from": "/verbale-assemblea-costituente-2006/",
+      "to": "/deliberazioni-del-circolo/"
+    },
+    {
+      "from": "/verbale-assemblea-straordinaria-26-11-2023/",
+      "to": "/deliberazioni-del-circolo/"
+    },
+    {
+      "from": "/tutti-i-tornei/",
+      "to": "/tornei/"
+    },
+    {
+      "from": "/prova-sezioni-cms/",
+      "to": "/"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Assemblea-costituente-2006.pdf",
+      "to": "/media/documents/2024/Assemblea-costituente-2006.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Assemblea-straordinaria-26-11-2023.pdf",
+      "to": "/media/documents/2024/Assemblea-straordinaria-26-11-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Di-Pasquale-Karol_vs_Pitacco-Mitja_____.__.__.pgn",
+      "to": "/media/pgn/2024/Di-Pasquale-Karol_vs_Pitacco-Mitja_____.__.__.pgn"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Statuto-2006.pdf",
+      "to": "/media/documents/2024/Statuto-2006.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/STATUTO-26-11-2023-REGISTRATO_compressed.pdf",
+      "to": "/media/documents/2024/STATUTO-26-11-2023-REGISTRATO_compressed.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/180-^-SAGRA-DI-SAN-BORTOLO.pdf",
+      "to": "/media/documents/2024/180-^-SAGRA-DI-SAN-BORTOLO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Assemblea-Straordinaria-8-sett-2024-per-sito.pdf",
+      "to": "/media/documents/2024/Assemblea-Straordinaria-8-sett-2024-per-sito.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/BANDO-3°-TROFEO-CITTA-DI-ROVIGO-1.pdf",
+      "to": "/media/documents/2024/BANDO-3°-TROFEO-CITTA-DI-ROVIGO-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/BANDO-3°-TROFEO-CITTA-DI-ROVIGO.pdf",
+      "to": "/media/documents/2024/BANDO-3°-TROFEO-CITTA-DI-ROVIGO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/CLASS-TORNEO-A-San-Martino-2023.pdf",
+      "to": "/media/documents/2024/CLASS-TORNEO-A-San-Martino-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/CLASS-TORNEO-B-San-Martino-2023.pdf",
+      "to": "/media/documents/2024/CLASS-TORNEO-B-San-Martino-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/CLASS-TORNEO-OPEN-San-Martino-2023.pdf",
+      "to": "/media/documents/2024/CLASS-TORNEO-OPEN-San-Martino-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/classifica-San-Bortolo-2024.pdf",
+      "to": "/media/documents/2024/classifica-San-Bortolo-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Giulio-Bissoli_vs_Riccardo-Canossa_2024.09.15.pgn",
+      "to": "/media/pgn/2024/Giulio-Bissoli_vs_Riccardo-Canossa_2024.09.15.pgn"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/MATRICI-CON-RISULTATI-PREMIO-CARLO-PENTO-2023.pdf",
+      "to": "/media/documents/2024/MATRICI-CON-RISULTATI-PREMIO-CARLO-PENTO-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/PUNTEGGI-ELO-al-01-12-2023.pdf",
+      "to": "/media/documents/2024/PUNTEGGI-ELO-al-01-12-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-06-09-2023.pdf",
+      "to": "/media/documents/2024/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-06-09-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-24-01-2024.pdf",
+      "to": "/media/documents/2024/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-24-01-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Rovigobanca-natale-2023-bando-con-patrocinio-Comune-Rovigo.pdf",
+      "to": "/media/documents/2024/Rovigobanca-natale-2023-bando-con-patrocinio-Comune-Rovigo.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Rovigobanca-natale-2023-classifiche.pdf",
+      "to": "/media/documents/2024/Rovigobanca-natale-2023-classifiche.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf",
+      "to": "/media/documents/2024/STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/STATUTO-FINALE-13-09-2024.pdf",
+      "to": "/media/documents/2024/STATUTO-FINALE-13-09-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale-CSR-21-06-2021.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-21-06-2021.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale-CSR-21-12-2020.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-21-12-2020.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale-CSR-24-11-2022.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-24-11-2022.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale-CSR-25-06-2021.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-25-06-2021.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale-di-assemblea-13-ottobre-2022.pdf",
+      "to": "/media/documents/2024/Verbale-di-assemblea-13-ottobre-2022.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale-riunione-22-11-2021.pdf",
+      "to": "/media/documents/2024/Verbale-riunione-22-11-2021.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale-riunione-28-gennaio-2022.pdf",
+      "to": "/media/documents/2024/Verbale-riunione-28-gennaio-2022.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/verbale-riunione-8-gennaio-2021.pdf",
+      "to": "/media/documents/2024/verbale-riunione-8-gennaio-2021.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale_assemblea-11-02-2022.pdf",
+      "to": "/media/documents/2024/Verbale_assemblea-11-02-2022.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale_assemblea_elettiva_12-12-2021.pdf",
+      "to": "/media/documents/2024/Verbale_assemblea_elettiva_12-12-2021.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale_riunione-del-14-10-21.pdf",
+      "to": "/media/documents/2024/Verbale_riunione-del-14-10-21.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Verbale_riunione_13-01-2022.pdf",
+      "to": "/media/documents/2024/Verbale_riunione_13-01-2022.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Scaranaro-Martone.pgn",
+      "to": "/media/pgn/2024/Scaranaro-Martone.pgn"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-Assemblea-10-03-2024-e-bilancio-consult.pdf",
+      "to": "/media/documents/2024/Verbale-Assemblea-10-03-2024-e-bilancio-consult.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-06-03-2024.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-06-03-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-06-09-2023.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-06-09-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-12-01-2023.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-12-01-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-17-01-2024.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-17-01-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-19-01-2023.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-19-01-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-21-11-2023.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-21-11-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-29-11-2023.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-29-11-2023.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Verbale-CSR-del-24-01-2024.pdf",
+      "to": "/media/documents/2024/Verbale-CSR-del-24-01-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/3°-Trofeo-Citta-di-Rovigo_standing.pdf",
+      "to": "/media/documents/2024/3°-Trofeo-Citta-di-Rovigo_standing.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Lazzarini-Bissoli.pgn",
+      "to": "/media/pgn/2024/Lazzarini-Bissoli.pgn"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Verbale-di-riunione-del-direttivo-del-08-05-2024.pdf",
+      "to": "/media/documents/2024/Verbale-di-riunione-del-direttivo-del-08-05-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Verbale-di-riunione-del-direttivo-del-09-10-2024-.pdf",
+      "to": "/media/documents/2024/Verbale-di-riunione-del-direttivo-del-09-10-2024-.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Verbale-di-riunione-del-direttivo-del-19-09-2024.pdf",
+      "to": "/media/documents/2024/Verbale-di-riunione-del-direttivo-del-19-09-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Verbale-di-riunione-del-direttivo-del-28-08-2024-.pdf",
+      "to": "/media/documents/2024/Verbale-di-riunione-del-direttivo-del-28-08-2024-.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/BVR-Natale-2024-bando-REL-1.pdf",
+      "to": "/media/documents/2024/BVR-Natale-2024-bando-REL-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/RISULTATO-FINALE-PREMIO-CARLO-PENTO-2024-1.pdf",
+      "to": "/media/documents/2024/RISULTATO-FINALE-PREMIO-CARLO-PENTO-2024-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/VERBALE-ASSEMBLEA-ELETTIVA-15-12-2024.pdf",
+      "to": "/media/documents/2024/VERBALE-ASSEMBLEA-ELETTIVA-15-12-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/Verbale-riunione-direttivo-del-10-06-2024.pdf",
+      "to": "/media/documents/2024/Verbale-riunione-direttivo-del-10-06-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/01/Verbale-CSR-08-01-2025.pdf",
+      "to": "/media/documents/2025/Verbale-CSR-08-01-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/01/Verbale-CSR-18-12-2024.pdf",
+      "to": "/media/documents/2025/Verbale-CSR-18-12-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/02/Convocazione-Assemblea-Ordinaria.pdf",
+      "to": "/media/documents/2025/Convocazione-Assemblea-Ordinaria.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/03/VERBALE-ASSEMBLEA-ORIDNARIA-16-02-2025-APPROVAZ-BILANCIO.pdf",
+      "to": "/media/documents/2025/VERBALE-ASSEMBLEA-ORIDNARIA-16-02-2025-APPROVAZ-BILANCIO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/03/Verbale-del-CSR-22-01-2025.pdf",
+      "to": "/media/documents/2025/Verbale-del-CSR-22-01-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/03/Verbale-del-CSR-29-01-2025.pdf",
+      "to": "/media/documents/2025/Verbale-del-CSR-29-01-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/ALL-1-MODELLO-ISCRIZIONE-1.pdf",
+      "to": "/media/documents/2025/ALL-1-MODELLO-ISCRIZIONE-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/ALL-2-LISTA-ATLETI-1.pdf",
+      "to": "/media/documents/2025/ALL-2-LISTA-ATLETI-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/ALL-3-PRIVACY-1.pdf",
+      "to": "/media/documents/2025/ALL-3-PRIVACY-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/Campionato-Regionale-Giovanile-a-squadre-2025-completo-2.pdf",
+      "to": "/media/documents/2025/Campionato-Regionale-Giovanile-a-squadre-2025-completo-2.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/Codice-di-condotta.pdf",
+      "to": "/media/documents/2025/Codice-di-condotta.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/MOC-13032025-Corretto.pdf",
+      "to": "/media/documents/2025/MOC-13032025-Corretto.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/PREMIO-GIOVANILE-Comunicazione-2025-1.pdf",
+      "to": "/media/documents/2025/PREMIO-GIOVANILE-Comunicazione-2025-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/PREMIO-GIOVANILE-Comunicazione-2025.pdf",
+      "to": "/media/documents/2025/PREMIO-GIOVANILE-Comunicazione-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/REGOLAMENTO-PREMIO-PENTO-2025-Variazione-con-Delibera-09-04-2025.pdf",
+      "to": "/media/documents/2025/REGOLAMENTO-PREMIO-PENTO-2025-Variazione-con-Delibera-09-04-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/05/Comunicato-Organizzativo-n°-1.pdf",
+      "to": "/media/documents/2025/Comunicato-Organizzativo-n°-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Campionato-Sociale-Rapid-2025-1.pdf",
+      "to": "/media/documents/2025/Campionato-Sociale-Rapid-2025-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Campionato-Sociale-Rapid-2025.pdf",
+      "to": "/media/documents/2025/Campionato-Sociale-Rapid-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u10-classifica-giocatori.pdf",
+      "to": "/media/documents/2025/u10-classifica-giocatori.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u10-classifica.pdf",
+      "to": "/media/documents/2025/u10-classifica.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u12-classifica-scacchiera.pdf",
+      "to": "/media/documents/2025/u12-classifica-scacchiera.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u12-classifica-squadra.pdf",
+      "to": "/media/documents/2025/u12-classifica-squadra.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u14-classifica-giocatori.pdf",
+      "to": "/media/documents/2025/u14-classifica-giocatori.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u14-classifica-squadra.pdf",
+      "to": "/media/documents/2025/u14-classifica-squadra.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u18-classifica-giocatore.pdf",
+      "to": "/media/documents/2025/u18-classifica-giocatore.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/u18-classifica-squadra.pdf",
+      "to": "/media/documents/2025/u18-classifica-squadra.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Verbale-del-26-marzo-2025.pdf",
+      "to": "/media/documents/2025/Verbale-del-26-marzo-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Verbale-del-5-marzo-2025.pdf",
+      "to": "/media/documents/2025/Verbale-del-5-marzo-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Verbale-di-riunione-del-19-febbraio.pdf",
+      "to": "/media/documents/2025/Verbale-di-riunione-del-19-febbraio.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Verbale-riunione-del-30-aprile-2025.pdf",
+      "to": "/media/documents/2025/Verbale-riunione-del-30-aprile-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Verbale-riunione-del-9-aprile-2025.pdf",
+      "to": "/media/documents/2025/Verbale-riunione-del-9-aprile-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/07/Bando-rapid-San-Bortolo-2025-REV-4.pdf",
+      "to": "/media/documents/2025/Bando-rapid-San-Bortolo-2025-REV-4.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/07/Bando-San-Bortolo-2025-FINALE.pdf",
+      "to": "/media/documents/2025/Bando-San-Bortolo-2025-FINALE.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/07/REGOLAMENTO-PREMIO-PENTO-2025-Variazione-con-Delibera-del-09-07-2025.pdf",
+      "to": "/media/documents/2025/REGOLAMENTO-PREMIO-PENTO-2025-Variazione-con-Delibera-del-09-07-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/08/Verbale-di-riunione-del-direttivo-del-11-giugno-2025.pdf",
+      "to": "/media/documents/2025/Verbale-di-riunione-del-direttivo-del-11-giugno-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/08/Verbale-di-riunione-del-Direttivo-del-20-maggio-2025.pdf",
+      "to": "/media/documents/2025/Verbale-di-riunione-del-Direttivo-del-20-maggio-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/10/Bando-3°-Memorial-Landi-2025-.pdf",
+      "to": "/media/documents/2025/Bando-3°-Memorial-Landi-2025-.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/10/LETTERA-DEL-PRESIDENTE.pdf",
+      "to": "/media/documents/2025/LETTERA-DEL-PRESIDENTE.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/11/CLASSIFICA-FINALE.pdf",
+      "to": "/media/documents/2025/CLASSIFICA-FINALE.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/11/Natale-di-Scacchi-a-Rovigo-2025.pdf",
+      "to": "/media/documents/2025/Natale-di-Scacchi-a-Rovigo-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/CLASSIFICA-FINALE-2025-MATRICI-UNITE.pdf",
+      "to": "/media/documents/2025/CLASSIFICA-FINALE-2025-MATRICI-UNITE.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/CLASSIFICA-FINALE.pdf",
+      "to": "/media/documents/2025/12-CLASSIFICA-FINALE.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/NATALE-DI-SCACCHI-A-ROVIGO-2025-REV-3-PATROCINIO.pdf",
+      "to": "/media/documents/2025/NATALE-DI-SCACCHI-A-ROVIGO-2025-REV-3-PATROCINIO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/PREMIO-CARLO-PENTO-2025-MATRICE-A-Tornei-effettuati.pdf",
+      "to": "/media/documents/2025/PREMIO-CARLO-PENTO-2025-MATRICE-A-Tornei-effettuati.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/PREMIO-CARLO-PENTO-2025-MATRICE-B1-Progress-ELO-Standard.pdf",
+      "to": "/media/documents/2025/PREMIO-CARLO-PENTO-2025-MATRICE-B1-Progress-ELO-Standard.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/PREMIO-CARLO-PENTO-2025-MATRICE-B2-Progress-ELO-Rapid.pdf",
+      "to": "/media/documents/2025/PREMIO-CARLO-PENTO-2025-MATRICE-B2-Progress-ELO-Rapid.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/PREMIO-CARLO-PENTO-2025-MATRICE-C-Ponderaz-Risultati-Positivi.pdf",
+      "to": "/media/documents/2025/PREMIO-CARLO-PENTO-2025-MATRICE-C-Ponderaz-Risultati-Positivi.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Verbale-05-11-2025.pdf",
+      "to": "/media/documents/2025/Verbale-05-11-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Verbale-06-08-2025.pdf",
+      "to": "/media/documents/2025/Verbale-06-08-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Verbale-08-10-2025.pdf",
+      "to": "/media/documents/2025/Verbale-08-10-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Verbale-09-07-2025.pdf",
+      "to": "/media/documents/2025/Verbale-09-07-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Verbale-11-09-2025.pdf",
+      "to": "/media/documents/2025/Verbale-11-09-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Verbale-26-11-2025.pdf",
+      "to": "/media/documents/2025/Verbale-26-11-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Verbale-30-07-2025.pdf",
+      "to": "/media/documents/2025/Verbale-30-07-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/01/Verbale-09-12-2025.pdf",
+      "to": "/media/documents/2026/Verbale-09-12-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/BILANCIO-CONSUNTIVO-2025-COMPLETO.pdf",
+      "to": "/media/documents/2026/BILANCIO-CONSUNTIVO-2025-COMPLETO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/BILANCIO-CONSUNTIVO-ESERCIZIO-2024.pdf",
+      "to": "/media/documents/2026/BILANCIO-CONSUNTIVO-ESERCIZIO-2024.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/BILANCIO-PREVENTIVO-2026-COMPLETO.pdf",
+      "to": "/media/documents/2026/BILANCIO-PREVENTIVO-2026-COMPLETO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/BILANCIO-PREVENTIVO-ESERCIZIO-2025.pdf",
+      "to": "/media/documents/2026/BILANCIO-PREVENTIVO-ESERCIZIO-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Cena-Sociale-2026.pdf",
+      "to": "/media/documents/2026/Cena-Sociale-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Convocazione-Assemblea-Ordinaria-2026.pdf",
+      "to": "/media/documents/2026/Convocazione-Assemblea-Ordinaria-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/lichess_pgn_2026.02.06_ENNIO__LORENZO._vs_GIURIATO__SERGIO.t20Fa762.pgn",
+      "to": "/media/pgn/2026/lichess_pgn_2026.02.06_ENNIO__LORENZO._vs_GIURIATO__SERGIO.t20Fa762.pgn"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/RELAZIONE-DI-BILANCIO-2025.pdf",
+      "to": "/media/documents/2026/RELAZIONE-DI-BILANCIO-2025.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/RELAZIONE-DI-BILANCIO-2026.pdf",
+      "to": "/media/documents/2026/RELAZIONE-DI-BILANCIO-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Verbale-08-01-2026-1.pdf",
+      "to": "/media/documents/2026/Verbale-08-01-2026-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Verbale-08-01-2026-2.pdf",
+      "to": "/media/documents/2026/Verbale-08-01-2026-2.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Verbale-08-01-2026.pdf",
+      "to": "/media/documents/2026/Verbale-08-01-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Verbale-29-01-2026.pdf",
+      "to": "/media/documents/2026/Verbale-29-01-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/03/Campionato-Sociale-Rapid-2026.pdf",
+      "to": "/media/documents/2026/Campionato-Sociale-Rapid-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/03/PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf",
+      "to": "/media/documents/2026/PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/03/Verbale-05-02-2026.pdf",
+      "to": "/media/documents/2026/Verbale-05-02-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/Convocazione-Assemblea-Straordinaria-10-5-2026.pdf",
+      "to": "/media/documents/2026/Convocazione-Assemblea-Straordinaria-10-5-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/REVISIONE-STATUTO-2026-Testo-coordinato-1.pdf",
+      "to": "/media/documents/2026/REVISIONE-STATUTO-2026-Testo-coordinato-1.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/Verbale-05-03-2026.pdf",
+      "to": "/media/documents/2026/Verbale-05-03-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/ASSEMBLEA-ORDINARIA-BILANCIO-01-03-2026.pdf",
+      "to": "/media/documents/2026/ASSEMBLEA-ORDINARIA-BILANCIO-01-03-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/BANDO-CAMP-REG-U-18-SQUADRE-2026-COMPLETO-COMPRESSO.pdf",
+      "to": "/media/documents/2026/BANDO-CAMP-REG-U-18-SQUADRE-2026-COMPLETO-COMPRESSO.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/Ricevuta-di-Registrazione.pdf",
+      "to": "/media/documents/2026/Ricevuta-di-Registrazione.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/STATUTO-10-05-2026.pdf",
+      "to": "/media/documents/2026/STATUTO-10-05-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/Verbale-07-05-2026.pdf",
+      "to": "/media/documents/2026/Verbale-07-05-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/Verbale-14-04-2026.pdf",
+      "to": "/media/documents/2026/Verbale-14-04-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/Verbale-30-03-2026.pdf",
+      "to": "/media/documents/2026/Verbale-30-03-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/Verbale-Assemblea-Straordnaria-10-05-2026.pdf",
+      "to": "/media/documents/2026/Verbale-Assemblea-Straordnaria-10-05-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/06/Verbale-27-05-2026.pdf",
+      "to": "/media/documents/2026/Verbale-27-05-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/07/BANDO-SAN-BORTOLO-2026.pdf",
+      "to": "/media/documents/2026/BANDO-SAN-BORTOLO-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/08/Verbale-15-07-2026.pdf",
+      "to": "/media/documents/2026/Verbale-15-07-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2026/08/Verbale-17-06-2026.pdf",
+      "to": "/media/documents/2026/Verbale-17-06-2026.pdf"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Andrea.jpg",
+      "to": "/media/images/2024/Andrea.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/bishop.png",
+      "to": "/media/images/2024/bishop.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/chess-pawn-games-board-game-wallpaper-preview-2.jpg",
+      "to": "/media/images/2024/chess-pawn-games-board-game-wallpaper-preview-2.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Dr-Brtolozzi001.jpg",
+      "to": "/media/images/2024/Dr-Brtolozzi001.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Ermanno.jpg",
+      "to": "/media/images/2024/Ermanno.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/fsi_logo_piccolo-e1726581827276.jpg",
+      "to": "/media/images/2024/fsi_logo_piccolo-e1726581827276.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Giovannino-Landi.jpg",
+      "to": "/media/images/2024/Giovannino-Landi.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Graziano.jpg",
+      "to": "/media/images/2024/Graziano.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/imgbin_chess-png.png",
+      "to": "/media/images/2024/imgbin_chess-png.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/king.png",
+      "to": "/media/images/2024/king.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/king_alt.png",
+      "to": "/media/images/2024/king_alt.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/knight.png",
+      "to": "/media/images/2024/knight.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/knight_alt.png",
+      "to": "/media/images/2024/knight_alt.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Marina-Romea-75.jpg",
+      "to": "/media/images/2024/Marina-Romea-75.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Michele.jpg",
+      "to": "/media/images/2024/Michele.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/new.jpg",
+      "to": "/media/images/2024/new.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Nicola.jpg",
+      "to": "/media/images/2024/Nicola.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/peakpx-a-scaled.jpg",
+      "to": "/media/images/2024/peakpx-a-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Riccardo-Pigato.jpg",
+      "to": "/media/images/2024/Riccardo-Pigato.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/rock_alt.png",
+      "to": "/media/images/2024/rock_alt.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/rook.png",
+      "to": "/media/images/2024/rook.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/rook_alt.png",
+      "to": "/media/images/2024/rook_alt.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Scacchiera.png",
+      "to": "/media/images/2024/Scacchiera.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Tre-salami-1.jpg",
+      "to": "/media/images/2024/Tre-salami-1.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/08/Zani-per-sito.jpg",
+      "to": "/media/images/2024/Zani-per-sito.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-1.jpg",
+      "to": "/media/images/2024/galleria/1-1.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-11.jpg",
+      "to": "/media/images/2024/galleria/1-11.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-12.jpg",
+      "to": "/media/images/2024/galleria/1-12.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-13-600x600.jpg",
+      "to": "/media/images/2024/1-13-600x600.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-13-scaled.jpg",
+      "to": "/media/images/2024/galleria/1-13-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-2.jpg",
+      "to": "/media/images/2024/galleria/1-2.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-3.jpg",
+      "to": "/media/images/2024/galleria/1-3.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-5-600x600.jpg",
+      "to": "/media/images/2024/1-5-600x600.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-5-scaled.jpg",
+      "to": "/media/images/2024/galleria/1-5-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-6.jpg",
+      "to": "/media/images/2024/galleria/1-6.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-7.jpg",
+      "to": "/media/images/2024/galleria/1-7.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-8-600x600.jpg",
+      "to": "/media/images/2024/1-8-600x600.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-8-scaled.jpg",
+      "to": "/media/images/2024/galleria/1-8-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/1-9.jpg",
+      "to": "/media/images/2024/galleria/1-9.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Classifica-Serie-B8.jpg",
+      "to": "/media/images/2024/Classifica-Serie-B8.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Classifica-Veneto-4.jpg",
+      "to": "/media/images/2024/Classifica-Veneto-4.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Classifica-Veneto-5.jpg",
+      "to": "/media/images/2024/Classifica-Veneto-5.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Consorzio-Bonifica.jpg",
+      "to": "/media/images/2024/Consorzio-Bonifica.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/DSC00627-scaled-1-2048x1365.jpg",
+      "to": "/media/images/2024/DSC00627-scaled-1-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/DSC00627-scaled-1-scaled.jpg",
+      "to": "/media/images/2024/DSC00627-scaled-1-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/DSC01756-2048x1365.jpg",
+      "to": "/media/images/2024/DSC01756-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/DSC01756-scaled.jpg",
+      "to": "/media/images/2024/DSC01756-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/favicon.png",
+      "to": "/media/images/2024/favicon.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/IMG-20191110-WA0003-scaled-1.jpg",
+      "to": "/media/images/2024/IMG-20191110-WA0003-scaled-1.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/logo_def_idle.png",
+      "to": "/media/images/2024/logo_def_idle.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Mardimago-11-luglio-2010-011-scaled-1.jpg",
+      "to": "/media/images/2024/Mardimago-11-luglio-2010-011-scaled-1.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Nuova-sede-1.jpg",
+      "to": "/media/images/2024/Nuova-sede-1.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Nuovo-sito-2.jpg",
+      "to": "/media/images/2024/Nuovo-sito-2.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Rhodigium.jpg",
+      "to": "/media/images/2024/Rhodigium.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Roditorri.jpg",
+      "to": "/media/images/2024/Roditorri.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/Rovigoscacchi.jpg",
+      "to": "/media/images/2024/Rovigoscacchi.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/09/scacchi.avif",
+      "to": "/media/images/2024/scacchi.avif"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Loghi-in-formato-stretto_page-0001.jpg",
+      "to": "/media/images/2024/Loghi-in-formato-stretto_page-0001.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Loghi-in-formato-verticale_page-0001-360x320.jpg",
+      "to": "/media/images/2024/Loghi-in-formato-verticale_page-0001-360x320.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/Loghi-in-formato-verticale_page-0001-e1727866901823.jpg",
+      "to": "/media/images/2024/Loghi-in-formato-verticale_page-0001-e1727866901823.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/10/zerga.jpg",
+      "to": "/media/images/2024/zerga.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/CERVATI-ZERBA-2048x1365.jpg",
+      "to": "/media/images/2024/CERVATI-ZERBA-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/CLASSIFICA-FINALE-2-1448x2048.jpg",
+      "to": "/media/images/2024/CLASSIFICA-FINALE-2-1448x2048.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/CLASSIFICA-FINALE-2-scaled.jpg",
+      "to": "/media/images/2024/CLASSIFICA-FINALE-2-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC01704-600x600.jpg",
+      "to": "/media/images/2024/DSC01704-600x600.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC01704-scaled.jpg",
+      "to": "/media/images/2024/galleria/DSC01704-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02549-1365x2048.jpg",
+      "to": "/media/images/2024/DSC02549-1365x2048.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02549-scaled.jpg",
+      "to": "/media/images/2024/DSC02549-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02584-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02584-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02590-1-600x600.jpg",
+      "to": "/media/images/2024/DSC02590-1-600x600.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02590-1-scaled.jpg",
+      "to": "/media/images/2024/galleria/DSC02590-1-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02590-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02590-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02594-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02594-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02596-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02596-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02598-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02598-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02600-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02600-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02600-scaled.jpg",
+      "to": "/media/images/2024/galleria/DSC02600-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02612-1365x2048.jpg",
+      "to": "/media/images/2024/DSC02612-1365x2048.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02612-scaled.jpg",
+      "to": "/media/images/2024/DSC02612-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02613-1365x2048.jpg",
+      "to": "/media/images/2024/DSC02613-1365x2048.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02613-scaled.jpg",
+      "to": "/media/images/2024/DSC02613-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02622-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02622-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02626-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02626-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02627-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02627-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02629-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02629-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/DSC02668-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02668-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/FOTO-1-2048x1365.jpg",
+      "to": "/media/images/2024/FOTO-1-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/FOTO-2-2048x1365.jpg",
+      "to": "/media/images/2024/FOTO-2-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/FOTO-3-2048x1365.jpg",
+      "to": "/media/images/2024/FOTO-3-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/FOTO-4-1-2048x1365.jpg",
+      "to": "/media/images/2024/FOTO-4-1-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/FOTO-SCARANARO-2048x1365.jpg",
+      "to": "/media/images/2024/FOTO-SCARANARO-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/image.png",
+      "to": "/media/images/2024/image.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_112007-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_112007-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_112428-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_112428-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_112436-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_112436-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_112555-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_112555-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_113931-1536x2048.jpg",
+      "to": "/media/images/2024/IMG_20241102_113931-1536x2048.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_113931-scaled.jpg",
+      "to": "/media/images/2024/IMG_20241102_113931-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_120245-1-600x600.jpg",
+      "to": "/media/images/2024/IMG_20241102_120245-1-600x600.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_120245-1-scaled.jpg",
+      "to": "/media/images/2024/galleria/IMG_20241102_120245-1-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_120245-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_120245-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_144346-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_144346-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_144437-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_144437-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_144456-1536x2048.jpg",
+      "to": "/media/images/2024/IMG_20241102_144456-1536x2048.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_144456-scaled.jpg",
+      "to": "/media/images/2024/IMG_20241102_144456-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_144523-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_144523-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/IMG_20241102_144554-2048x1536.jpg",
+      "to": "/media/images/2024/IMG_20241102_144554-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Loghi-in-formato-stretto-2048x335.jpg",
+      "to": "/media/images/2024/Loghi-in-formato-stretto-2048x335.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Sportivamente_logo_RGB.png",
+      "to": "/media/images/2024/Sportivamente_logo_RGB.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Sportivamente_logo_RGB-2.png",
+      "to": "/media/images/2024/Sportivamente_logo_RGB-2.png"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Taglio-1.jpg",
+      "to": "/media/images/2024/Taglio-1.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/11/Timbro-circolare.jpg",
+      "to": "/media/images/2024/Timbro-circolare.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/Carlo-Pento-Ritaglio.jpg",
+      "to": "/media/images/2024/Carlo-Pento-Ritaglio.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/Classifica-finale-FIN.jpg",
+      "to": "/media/images/2024/Classifica-finale-FIN.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/DSC02677-2048x1365.jpg",
+      "to": "/media/images/2024/DSC02677-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/Il-vincitore-2024-Alberto-Celadon.jpg",
+      "to": "/media/images/2024/Il-vincitore-2024-Alberto-Celadon.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2024/12/positivo-quadrato-e1733239917288.jpg",
+      "to": "/media/images/2024/positivo-quadrato-e1733239917288.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/01/Foto-Dario-150x150.jpg",
+      "to": "/media/images/2025/Foto-Dario-150x150.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/01/photo_2025-01-17_15-00-39.jpg",
+      "to": "/media/images/2025/photo_2025-01-17_15-00-39.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/03/LOGO-FSI.jpg",
+      "to": "/media/images/2025/LOGO-FSI.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/3-LOGHI-RAGGRUPPATI.jpg",
+      "to": "/media/images/2025/3-LOGHI-RAGGRUPPATI.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/Logo-300x185-1.png",
+      "to": "/media/images/2025/Logo-300x185-1.png"
+    },
+    {
+      "from": "/wp-content/uploads/2025/04/Logo-300x185-2.png",
+      "to": "/media/images/2025/Logo-300x185-2.png"
+    },
+    {
+      "from": "/wp-content/uploads/2025/05/Logo-a-colori-in-formato-jpg-dimensioni-1140x1730-pixel.jpg.jpeg",
+      "to": "/media/images/2025/Logo-a-colori-in-formato-jpg-dimensioni-1140x1730-pixel.jpg.jpeg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/05/Logo-a-colori-su-sfondo-trasparente-in-formato-gif-medio.gif",
+      "to": "/media/images/2025/Logo-a-colori-su-sfondo-trasparente-in-formato-gif-medio.gif"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/classifica-finale.jpg",
+      "to": "/media/images/2025/classifica-finale.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03275-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03275-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03276-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03276-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03277-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03277-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03278-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03278-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03280-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03280-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03282-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03282-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03283-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03283-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03284-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03284-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03286-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03286-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03288-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03288-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03289-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03289-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03291-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03291-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03296-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03296-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03345-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03345-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03348-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03348-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03352-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03352-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03354-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03354-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03358-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03358-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03363-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03363-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03370-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03370-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03386-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03386-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03395-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03395-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03399-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03399-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/DSC03407-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03407-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/IMG-20250627-WA0016.jpg",
+      "to": "/media/images/2025/IMG-20250627-WA0016.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/IMG-20250627-WA0018.jpg",
+      "to": "/media/images/2025/IMG-20250627-WA0018.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/06/Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg",
+      "to": "/media/images/2025/Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/08/classifica-finale-scaled.jpg",
+      "to": "/media/images/2025/classifica-finale-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/08/DSC03416-2048x1365.jpg",
+      "to": "/media/images/2025/DSC03416-2048x1365.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/08/DSC03416-scaled.jpg",
+      "to": "/media/images/2025/DSC03416-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/08/IL-VINCITORE.jpg",
+      "to": "/media/images/2025/IL-VINCITORE.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/10/IMG-20191225-WA0056.jpg",
+      "to": "/media/images/2025/IMG-20191225-WA0056.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/10/VOLANTINO-SCACCHI-SAN-MARTINO.jpg",
+      "to": "/media/images/2025/VOLANTINO-SCACCHI-SAN-MARTINO.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/11/CLASSIFICA-FINALE.jpg",
+      "to": "/media/images/2025/CLASSIFICA-FINALE.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/11/IMG-20251111-WA0007.jpg",
+      "to": "/media/images/2025/IMG-20251111-WA0007.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/11/Immagine-WhatsApp-2025-11-09-ore-15.57.28_c523f658.jpg",
+      "to": "/media/images/2025/Immagine-WhatsApp-2025-11-09-ore-15.57.28_c523f658.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/11/logo-banca.jpg",
+      "to": "/media/images/2025/logo-banca.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/CLASSIFICA-FINALE-scaled.jpg",
+      "to": "/media/images/2025/CLASSIFICA-FINALE-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/FOTO-PIXELLATA-2.jpg",
+      "to": "/media/images/2025/FOTO-PIXELLATA-2.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/FOTO-PIXELLATA.jpg",
+      "to": "/media/images/2025/FOTO-PIXELLATA.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/IMG-20251223-WA0021.jpg",
+      "to": "/media/images/2025/IMG-20251223-WA0021.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/IMG-20251223-WA0033.jpg",
+      "to": "/media/images/2025/IMG-20251223-WA0033.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/IMG-20251223-WA0034.jpg",
+      "to": "/media/images/2025/IMG-20251223-WA0034.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/IMG-20251223-WA0035.jpg",
+      "to": "/media/images/2025/IMG-20251223-WA0035.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2025/12/Stemma_comune.jpg",
+      "to": "/media/images/2025/Stemma_comune.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Classifica-Inteprov-PD-RO-VI-2026-BIS-scaled.jpg",
+      "to": "/media/images/2026/Classifica-Inteprov-PD-RO-VI-2026-BIS-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/ENNIO-GIURIATO-2.jpg",
+      "to": "/media/images/2026/ENNIO-GIURIATO-2.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/Mitjia-ritaglio.jpg",
+      "to": "/media/images/2026/Mitjia-ritaglio.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/02/PITACCO-CELADON-1.jpg",
+      "to": "/media/images/2026/PITACCO-CELADON-1.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/03/IMG-20260314-WA0007.jpg",
+      "to": "/media/images/2026/galleria/IMG-20260314-WA0007.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/03/Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg",
+      "to": "/media/images/2026/galleria/Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/CLASSIFICA-6-TURNO.jpg",
+      "to": "/media/images/2026/CLASSIFICA-6-TURNO.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/DSC04435-1-1024x683.jpg",
+      "to": "/media/images/2026/galleria/DSC04435-1-1024x683.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/Mitja-resized.jpg",
+      "to": "/media/images/2026/Mitja-resized.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/Solo-prima-pagina-bando-1-scaled.jpg",
+      "to": "/media/images/2026/Solo-prima-pagina-bando-1-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/Torneo-1.jpeg",
+      "to": "/media/images/2026/galleria/Torneo-1.jpeg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/UNDER-10.jpg",
+      "to": "/media/images/2026/UNDER-10.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/UNDER-12.jpg",
+      "to": "/media/images/2026/UNDER-12.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/UNDER-14.jpg",
+      "to": "/media/images/2026/UNDER-14.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/UNDER-16.jpg",
+      "to": "/media/images/2026/UNDER-16.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/04/UNDER-18.jpg",
+      "to": "/media/images/2026/UNDER-18.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/IMG_20250614_183352-2048x1536.jpg",
+      "to": "/media/images/2026/IMG_20250614_183352-2048x1536.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/05/IMG_20250614_183352-scaled.jpg",
+      "to": "/media/images/2026/galleria/IMG_20250614_183352-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/07/Aperture-estive-2026.jpg",
+      "to": "/media/images/2026/Aperture-estive-2026.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/07/DSC00093-scaled.jpg",
+      "to": "/media/images/2026/galleria/DSC00093-scaled.jpg"
+    },
+    {
+      "from": "/wp-content/uploads/2026/08/Rosino.jpg",
+      "to": "/media/images/2026/Rosino.jpg"
     }
   ]
 }

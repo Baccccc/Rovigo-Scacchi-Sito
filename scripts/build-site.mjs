@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -26,10 +27,40 @@ const link = (item, className = '') => {
 const image = (src, alt, className = '', extra = '') => src && safeUrl(src)
   ? `<img src="${attr(src)}" alt="${attr(alt || '')}" loading="${extra.includes('loading=') ? 'eager' : 'lazy'}" decoding="async"${className ? ` class="${className}"` : ''}>`
   : '';
-const galleryFigure = item => {
+const galleryFigure = (item, eager = false) => {
   const src = safeUrl(item.image);
   if (!src) return '';
-  return `<figure><a class="gallery-open" href="${attr(src)}" data-lightbox aria-label="Ingrandisci: ${attr(item.alt || 'fotografia del circolo')}">${image(src, item.alt)}</a>${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}</figure>`;
+  return `<figure><a class="gallery-open" href="${attr(src)}" data-lightbox aria-label="Ingrandisci: ${attr(item.alt || 'fotografia del circolo')}">${image(src, item.alt, '', eager ? 'loading=eager' : '')}</a>${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}</figure>`;
+};
+const recentPhotos = (context, count) => {
+  const base = path.join(root, 'public/media/images');
+  const imageTypes = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
+  const oldDates = new Map((context.settings.site.redirects || [])
+    .filter(rule => /^\/wp-content\/uploads\/20\d\d\/\d\d\//.test(rule.from) && /^\/media\/images\/20\d\d\/galleria\//.test(rule.to))
+    .map(rule => [rule.to, rule.from.match(/uploads\/(20\d\d\/\d\d)\//)[1].replace('/', '-')]));
+  const altByUrl = new Map();
+  const collectDescriptions = value => {
+    if (!value || typeof value !== 'object') return;
+    if (typeof value.image === 'string' && typeof value.alt === 'string' && value.alt.trim()) altByUrl.set(value.image, value.alt);
+    for (const child of Object.values(value)) collectDescriptions(child);
+  };
+  collectDescriptions(context.settings.home);
+  for (const page of context.collections.pages || []) collectDescriptions(page);
+  const photos = [];
+  for (const year of fs.readdirSync(base).filter(name => /^20\d\d$/.test(name))) {
+    const galleryFolder = path.join(base, year, 'galleria');
+    if (!fs.existsSync(galleryFolder)) continue;
+    for (const filename of fs.readdirSync(galleryFolder)) {
+      if (!imageTypes.has(path.extname(filename).toLowerCase())) continue;
+      const imageUrl = `/media/images/${year}/galleria/${filename}`;
+      let addedAt = '';
+      try {
+        addedAt = execFileSync('git', ['log', '-1', '--diff-filter=A', '--format=%aI', '--', `public/media/images/${year}/galleria/${filename}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      } catch { /* A new photo may not have been committed yet. */ }
+      photos.push({ image: imageUrl, alt: altByUrl.get(imageUrl) || 'Fotografia del circolo', date: oldDates.get(imageUrl) || addedAt || `${year}-01` });
+    }
+  }
+  return photos.sort((a, b) => b.date.localeCompare(a.date) || b.image.localeCompare(a.image)).slice(0, count);
 };
 const imageCarousel = images => {
   const validImages = (images || []).filter(item => safeUrl(item.image));
@@ -39,6 +70,7 @@ const imageCarousel = images => {
   return `<div class="image-carousel" data-image-carousel role="group" aria-label="Foto del circolo" aria-roledescription="carosello"><div class="image-carousel-slides">${slides}</div><button class="image-carousel-toggle" type="button" data-carousel-action="toggle" aria-label="Metti in pausa la rotazione delle immagini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><div class="image-carousel-dots">${dots}</div></div>`;
 };
 const heading = value => value ? `<h2 class="section-heading">${escapeHtml(value)}</h2>` : '';
+const deferredEmbed = (src, title, provider, kind = 'map') => `<div class="${kind === 'map' ? 'map-frame ' : ''}external-embed" data-external-embed data-src="${attr(src)}" data-title="${attr(title)}" data-kind="${kind}"><div class="external-embed-prompt"><p>${provider} viene caricato solo quando scegli di aprirlo. Il servizio esterno può ricevere dati di navigazione.</p><button type="button" class="button" data-load-embed>Carica ${kind === 'map' ? 'la mappa' : 'il video'}</button><a href="/cookie/">Informazioni sui cookie</a></div></div>`;
 const limit = (items, n) => items.slice(0, Number.isFinite(n) ? Math.max(0, n) : 6);
 const dateIt = (value, timezone = 'Europe/Rome') => {
   if (!value) return '';
@@ -83,6 +115,8 @@ function loadRecords() {
       collections[collection.name] = entries;
     }
   }
+  collections.pages.push(...collections.pages_club, ...collections.pages_activities, ...collections.pages_legal);
+  settings.site = parse(fs.readFileSync(path.join(root, 'content/settings/site.yaml'), 'utf8'));
   return { records, collections, settings };
 }
 
@@ -95,7 +129,7 @@ function recordLink(ref, context) {
 }
 function documentCard(record) {
   const file = safeUrl(record.file);
-  return `<li class="document-item"><div><span class="item-kind">${escapeHtml(record.kind || 'Documento')}</span><h3>${escapeHtml(record.title)}</h3>${record.description ? `<div class="prose">${markdown(record.description)}</div>` : ''}</div>${file ? `<a class="text-link" href="${attr(file)}" download>Scarica il documento <span aria-hidden="true">↗</span></a>` : ''}</li>`;
+  return `<li class="document-item"><div><span class="item-kind">${escapeHtml(record.kind || 'Documento')}</span><h3>${escapeHtml(record.title)}</h3></div>${file ? `<a class="text-link" href="${attr(file)}" download>Scarica il documento <span aria-hidden="true">↗</span></a>` : ''}</li>`;
 }
 function pdfViewer(record) {
   const file = safeUrl(record.file);
@@ -154,7 +188,7 @@ function infoCard(item) {
 }
 
 function tournamentCategoryCard(item) {
-  const url = safeUrl(item.link?.url);
+  const url = safeUrl(item.url);
   if (!url) return '';
   return `<a class="tournament-category-card" href="${attr(url)}">${image(item.image, '', 'tournament-category-image')}<span class="tournament-category-title">${escapeHtml(item.title)}</span></a>`;
 }
@@ -185,10 +219,11 @@ function renderBlock(block, context, options = {}) {
     case 'history': return historySection(block);
     case 'image_text': return `<section class="${sectionClass} split"><div class="split-media">${imageCarousel(block.rotating_images) || image(block.image, block.alt)}</div><div>${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button')}</div>${options.homeLead ? homeActivityLinks(context) : ''}</section>`;
     case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(block.images || []).map(galleryFigure).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
+    case 'recent_gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${recentPhotos(context, block.limit || 6).map(item => galleryFigure(item, true)).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
     case 'map': {
       const club = context.settings.club;
       const embedded = safeUrl(club.map_embed_url);
-      return embedded ? `<section class="${sectionClass}">${title}<div class="map-frame"><iframe src="${attr(embedded)}" title="${attr(block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="map-actions">${link(block.link, 'button')}${safeUrl(club.map_url) ? `<a class="text-link map-directions" href="${attr(club.map_url)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
+      return embedded ? `<section class="${sectionClass}">${title}${deferredEmbed(embedded, block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo', 'Google Maps')}<div class="map-actions">${link(block.link, 'button')}${safeUrl(club.map_url) ? `<a class="text-link map-directions" href="${attr(club.map_url)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
     }
     case 'documents': {
       const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
@@ -220,7 +255,7 @@ function contactDetails(club, showMap, mapLocation = 'operational', hoursIntro =
   const administrative = mapLocation === 'administrative';
   const embedded = showMap && safeUrl(administrative ? club.administrative_map_embed_url : club.map_embed_url);
   const directions = showMap && safeUrl(administrative ? club.administrative_map_url : club.map_url);
-  const map = embedded ? `<div class="map-frame"><iframe src="${attr(embedded)}" title="Mappa della sede ${administrative ? 'amministrativa' : 'operativa'}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : '';
+  const map = embedded ? deferredEmbed(embedded, `Mappa della sede ${administrative ? 'amministrativa' : 'operativa'}`, 'Google Maps') : '';
   const mapLink = directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : '';
   const address = (kind, label, value) => value ? `<h4>${label}</h4><p>${escapeHtml(value)}</p>${(administrative ? kind === 'administrative' : kind === 'operational') ? map + mapLink : ''}` : '';
   const operationalAddress = address('operational', 'Sede operativa', club.operational_address);
@@ -247,7 +282,7 @@ function videoEmbed(url, caption) {
       if (id) embedded = `https://player.vimeo.com/video/${id}`;
     }
   } catch { /* A relative link falls back to a normal anchor. */ }
-  return embedded ? `<iframe src="${attr(embedded)}" title="${attr(caption || 'Video del circolo')}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+  return embedded ? deferredEmbed(embedded, caption || 'Video del circolo', embedded.includes('youtube') ? 'YouTube' : 'Vimeo', 'video')
     : `<a class="video-link" href="${attr(url)}" rel="noopener noreferrer">Guarda il video <span aria-hidden="true">↗</span></a>`;
 }
 
@@ -296,10 +331,19 @@ function layout({ title, body, url, record = {}, context, type = 'page', date = 
   const { site, navigation, appearance, club } = context.settings;
   const base = safeUrl(site.url)?.replace(/\/$/, '') || canonicalBase;
   const canonical = `${base}${url}`;
-  const seoTitle = record.seo?.title || title;
+  const seoTitle = title;
   const pageTitle = seoTitle === site.name ? seoTitle : `${seoTitle} | ${site.name || club.name || 'Circolo Scacchistico Rodigino'}`;
-  const description = plain(record.seo?.description || record.excerpt || site.description).slice(0, 300);
-  const socialImage = record.seo?.image || record.cover?.image || context.settings.home.seo?.image || club.image;
+  const description = plain(record.excerpt || (url === '/' ? site.description : '')).slice(0, 300);
+  const firstImage = value => {
+    if (!value || typeof value !== 'object') return '';
+    if (typeof value.image === 'string' && safeUrl(value.image)) return value.image;
+    for (const child of Object.values(value)) {
+      const found = firstImage(child);
+      if (found) return found;
+    }
+    return '';
+  };
+  const socialImage = record.cover?.image || record.image || firstImage(record.sections || record.images || []);
   const absoluteImage = socialImage ? (socialImage.startsWith('/') ? `${base}${socialImage}` : socialImage) : '';
   const colors = `--brand:${attr(appearance.primary_color || '#111111')};--accent:${attr(appearance.accent_color || '#ff7c0a')}`;
   const logo = club.image ? image(club.image, club.name || site.name || '', 'brand-logo', ' loading="eager"') : `<span class="brand-mark" aria-hidden="true">♜</span>`;
@@ -314,9 +358,9 @@ function layout({ title, body, url, record = {}, context, type = 'page', date = 
 <html lang="${attr(site.language || 'it')}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(pageTitle)}</title><meta name="description" content="${attr(description)}">
+<title>${escapeHtml(pageTitle)}</title>${description ? `<meta name="description" content="${attr(description)}">` : ''}
 <link rel="canonical" href="${attr(canonical)}"><meta name="robots" content="${record.seo?.noindex ? 'noindex,follow' : 'index,follow'}">
-<meta property="og:type" content="${type === 'article' ? 'article' : 'website'}"><meta property="og:title" content="${attr(seoTitle)}"><meta property="og:description" content="${attr(description)}"><meta property="og:url" content="${attr(canonical)}">
+<meta property="og:type" content="${type === 'article' ? 'article' : 'website'}"><meta property="og:title" content="${attr(seoTitle)}">${description ? `<meta property="og:description" content="${attr(description)}">` : ''}<meta property="og:url" content="${attr(canonical)}">
 ${absoluteImage ? `<meta property="og:image" content="${attr(absoluteImage)}">` : ''}
 <meta name="twitter:card" content="${absoluteImage ? 'summary_large_image' : 'summary'}">
 ${date ? `<meta property="article:published_time" content="${attr(date)}">` : ''}
@@ -414,11 +458,11 @@ export function buildSite() {
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body }), item, item.start);
   }
   for (const item of published(collections.games)) {
-    const body = `${pageHeader(item.title, 'Partite')}<article class="container article">${gameViewer(item)}<div class="prose">${markdown(item.body)}</div>${contentPdfs(item, context)}</article>`;
+    const body = `${pageHeader(item.title, 'Partite')}<article class="container article">${gameViewer(item)}${contentPdfs(item, context)}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body }), item, item.date);
   }
   for (const item of published(collections.documents)) {
-    const body = `${pageHeader(item.title, 'Documenti')}<article class="container article"><div class="prose">${markdown(item.description)}</div><ul class="document-list">${documentCard(item)}</ul></article>`;
+    const body = `${pageHeader(item.title, 'Documenti')}<article class="container article"><ul class="document-list">${documentCard(item)}</ul></article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body }), item, item.date);
   }
   for (const item of collections.categories || []) {

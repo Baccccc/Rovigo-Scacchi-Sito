@@ -257,6 +257,12 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .contact-location h4{margin:24px 0 8px;font-size:1rem;font-weight:700;letter-spacing:0}
 .contact-location .map-frame{margin-top:22px}
 .contact-location .map-frame iframe{height:clamp(280px,30vw,400px)}
+.external-embed{border:1px solid var(--line);background:var(--soft)}
+.external-embed-prompt{min-height:280px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:clamp(24px,5vw,56px)}
+.external-embed-prompt p{max-width:55ch;margin:0;line-height:1.6}
+.external-embed-prompt .button{margin:0;cursor:pointer;border:0;font:inherit;font-weight:700}
+.external-embed-prompt a{color:var(--ink);text-underline-offset:.2em}
+.external-embed iframe{display:block;width:100%;min-height:360px;border:0}
 .contact-location .map-directions{margin:16px 0 30px}
 @media(max-width:850px){.block-contact .contact-grid{grid-template-columns:1fr;gap:44px}}
 

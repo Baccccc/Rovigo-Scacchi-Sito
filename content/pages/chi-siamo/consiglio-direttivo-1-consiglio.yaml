@@ -4,7 +4,7 @@
   "sections": [
     {
       "type": "text",
-      "body": "Consiglio 2020-2021"
+      "body": "1° Consiglio 2022 - 2024"
     },
     {
       "type": "people",
@@ -13,54 +13,54 @@
         {
           "name": "Stefano Zanirato",
           "role": "Presidente",
-          "image": "/wp-content/uploads/2024/08/Zani-per-sito.jpg",
+          "image": "/media/images/2024/Zani-per-sito.jpg",
           "alt": ""
         },
         {
           "name": "Ermanno Benà",
           "role": "Vice Presidente",
-          "image": "/wp-content/uploads/2024/08/Ermanno.jpg",
+          "image": "/media/images/2024/Ermanno.jpg",
           "alt": ""
         },
         {
           "name": "Fabio Zerba",
-          "role": "Consigliere",
-          "image": "/wp-content/uploads/2024/10/zerga.jpg",
+          "role": "Segretario",
+          "image": "/media/images/2024/zerga.jpg",
           "alt": ""
         },
         {
           "name": "Nicola Aliberti",
           "role": "Consigliere",
-          "image": "/wp-content/uploads/2024/08/Nicola.jpg",
+          "image": "/media/images/2024/Nicola.jpg",
           "alt": ""
         },
         {
-          "name": "Andrea Martarello",
+          "name": "Giovannino Landi",
           "role": "Consigliere",
-          "image": "/wp-content/uploads/2024/08/Andrea.jpg",
+          "image": "/media/images/2024/Giovannino-Landi.jpg",
           "alt": ""
         },
         {
           "name": "Michele Rizzo",
           "role": "Consigliere",
-          "image": "/wp-content/uploads/2024/08/Michele.jpg",
+          "image": "/media/images/2024/Michele.jpg",
           "alt": ""
         },
         {
           "name": "Graziano Rosina",
           "role": "Tesoriere",
-          "image": "/wp-content/uploads/2024/08/Graziano.jpg",
+          "image": "/media/images/2024/Graziano.jpg",
           "alt": ""
         }
       ]
     },
     {
       "type": "text",
-      "body": "[**1° Consiglio 2022-2024**](/consiglio-direttivo-1-consiglio/) · [**2° Consiglio 2022-2024**](/consiglio/)"
+      "body": "[**2° Consiglio 2022-2024**](/consiglio/) · [**Consiglio 2020-2021**](/consiglio-direttivo-2020-2021/)"
     }
   ],
   "legacy": {
-    "wordpress_id": 2573,
-    "url": "https://rovigoscacchi.it/consiglio-direttivo-2020-2021/"
+    "wordpress_id": 2614,
+    "url": "https://rovigoscacchi.it/consiglio-direttivo-1-consiglio/"
   }
 }
