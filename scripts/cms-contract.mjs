@@ -137,15 +137,23 @@ export function validateRecord(name,data,context={}) {
   if(JSON.stringify(roundtrip)!==JSON.stringify(data)) fail(name,'Salvataggio YAML modifica i dati');
   return data;
 }
+// Page folders are views of content/pages: the build reads every subfolder once, through "pages".
+const pageFolderViews = new Set(['pages_club','pages_activities','pages_legal']);
+export function collectionFiles(c) {
+  if(c.type==='file') return [c.path];
+  if(pageFolderViews.has(c.name)) return [];
+  const walk = dir => fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(entry => entry.isDirectory() ? (c.name==='pages' ? walk(`${dir}/${entry.name}`) : []) : entry.name.endsWith('.yaml') ? [`${dir}/${entry.name}`] : []);
+  return walk(c.path).sort();
+}
 export function checkContent() {
   const records = new Map(), entries=[], urls=new Map();
   for(const c of config.content) {
-    const files = c.type==='file'?[c.path]:fs.readdirSync(path.join(root,c.path)).filter(f=>f.endsWith('.yaml')).map(f=>`${c.path}/${f}`);
+    const files = collectionFiles(c);
     for(const file of files) {
       const data = parse(fs.readFileSync(path.join(root,file),'utf8'));
       records.set(file,data); entries.push({c,file,data});
       if(c.type==='collection') {
-        const url=publicUrl(c.name,file);
+        const url=publicUrl(c.name,path.basename(file));
         if(url && urls.has(url)) fail(file,`URL duplicato con ${urls.get(url)}`);
         if(url) urls.set(url,file);
       }

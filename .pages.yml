@@ -534,6 +534,8 @@ content:
           field: false
         exclude:
           - .gitkeep
+          # Le informative hanno già la loro voce "Informative e norme" nella barra di sinistra.
+          - informative
         operations:
           create: true
           rename: true
