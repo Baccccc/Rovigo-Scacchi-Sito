@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse,stringify } from 'yaml';
 import { config,validateRecord,publicUrl,isPublished } from '../scripts/cms-contract.mjs';
+import { contentPdfs } from '../scripts/build-site.mjs';
 const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
 test('Salvataggio completo: i campi svuotati non devono riapparire con il merge',()=>{
   // Regression observed on the hosted CMS: empty pgn_text was omitted and merge restored it.
@@ -58,15 +59,30 @@ test('Campi obbligatori, date, tipi e copertine verificati',()=>{
 });
 test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>{
   const file='/wp-content/uploads/classifica.pdf';
-  const tournament={title:'Torneo prova',status:'draft',category:'elo',inline_pdfs:[{title:'Classifica finale',file,pages:'1,3-5'}]};
+  const document='content/documents/classifica.yaml';
+  const records=new Map([[document,{title:'Classifica finale',status:'published',file}]]);
+  const tournament={title:'Torneo prova',status:'draft',category:'elo',inline_pdfs:[{document,pages:'1,3-5'}]};
+  for(const collection of ['courses','news','tournaments','games']) {
+    const field=config.content.find(item=>item.name===collection).fields.find(item=>item.name==='inline_pdfs');
+    assert.equal(field.type,'object');
+    assert.equal(field.list,true);
+  }
+  assert.equal(config.content.find(item=>item.name==='documents').fields.some(item=>item.name==='show_pdf_inline'),false);
+  assert.equal(contentPdfs({title:'Torneo senza PDF'}, {records}), '');
+  const html=contentPdfs(tournament,{records});
+  assert.match(html,/data-pdf-pages="1,3-5"/);
+  assert.match(html,/classifica\.pdf/);
+  assert.match(html,/Classifica finale/);
   validateRecord('tournaments',tournament);
+  validateRecord('tournaments',tournament,{records});
   validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica finale',file}]});
   assert.deepEqual(parse(stringify(tournament)).inline_pdfs,tournament.inline_pdfs);
-  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file,pages:'0,2'}]}),/Intervallo/);
-  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file,pages:'5-3'}]}),/Intervallo/);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'0,2'}]}),/Intervallo/);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'5-3'}]}),/Intervallo/);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',document,file}]}),/oppure/);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{file}]}),/titolo/);
   assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file:'/wp-content/uploads/classifica.jpg'}]}),/Estensione non consentita|PDF/);
-  validateRecord('documents',{title:'Classifica',status:'draft',file,kind:'classifica',show_pdf_inline:true,pages:'2'});
-  assert.throws(()=>validateRecord('documents',{title:'Classifica',status:'draft',file:'/wp-content/uploads/foto.jpg',show_pdf_inline:true}),/Estensione non consentita|richiede un PDF/);
+  assert.throws(()=>validateRecord('tournaments',tournament,{records:new Map([[document,{title:'Testo',status:'published',file:'/wp-content/uploads/testo.doc'}]])}),/deve essere un PDF/);
 });
 test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso spazio URL',()=>{
   assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));

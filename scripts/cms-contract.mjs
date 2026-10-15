@@ -105,13 +105,13 @@ export function validateRecord(name,data,context={}) {
       if(first<1 || last<first || last-first>500) fail(at,'Intervallo pagine PDF non valido');
     }
   };
-  if(name==='documents') {
-    if((data.show_pdf_inline || data.pages) && !/\.pdf$/i.test(data.file || '')) fail(name,'La visualizzazione in pagina richiede un PDF');
-    pageSelection(data.pages,'documents.pages');
-  }
-  if(name==='tournaments') for(const [index,pdf] of (data.inline_pdfs || []).entries()) {
-    if(!/\.pdf$/i.test(pdf.file || '')) fail(`tournaments.inline_pdfs[${index}]`,'Caricare un PDF');
-    pageSelection(pdf.pages,`tournaments.inline_pdfs[${index}].pages`);
+  if(['courses','news','tournaments','games'].includes(name)) for(const [index,pdf] of (data.inline_pdfs || []).entries()) {
+    const at=`${name}.inline_pdfs[${index}]`;
+    if(Boolean(pdf.file)===Boolean(pdf.document)) fail(at,'Scegliere un Documento esistente oppure caricare un PDF');
+    if(pdf.file && !/\.pdf$/i.test(pdf.file)) fail(at,'Il file caricato deve essere un PDF');
+    if(pdf.file && !pdf.title) fail(at,'Il PDF caricato direttamente richiede un titolo');
+    if(pdf.document && context.records && !/\.pdf$/i.test(context.records.get(pdf.document)?.file || '')) fail(at,'Il Documento scelto deve essere un PDF');
+    pageSelection(pdf.pages,`${at}.pages`);
   }
   if(data.cover?.image && !data.cover.alt) fail(name,'Inserire la descrizione della copertina');
   for(const block of data.sections || []) {

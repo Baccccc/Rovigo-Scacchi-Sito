@@ -27,13 +27,6 @@ media:
       - csv
       - txt
     rename: safe
-  - name: pdfs
-    label: PDF per i tornei
-    input: public/wp-content/uploads
-    output: /wp-content/uploads
-    extensions:
-      - pdf
-    rename: safe
   - name: pgn
     label: Partite PGN
     input: public/wp-content/uploads
@@ -585,6 +578,33 @@ content:
       - name: image_alt
         label: Descrizione immagine
         type: string
+      - &pdfBlocks
+        name: inline_pdfs
+        label: PDF da mostrare in questo contenuto
+        description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
+        type: object
+        list: true
+        fields:
+          - name: document
+            label: Scegli un Documento PDF esistente
+            type: reference
+            options:
+              collection: documents
+              value: "{path}"
+              label: "{primary}"
+          - name: file
+            label: Oppure carica un PDF
+            type: file
+            options:
+              media: documents
+          - name: title
+            label: Titolo da mostrare
+            type: string
+            description: Obbligatorio solo se carichi un PDF direttamente.
+          - name: pages
+            label: Pagine da mostrare
+            type: string
+            description: "Vuoto = tutte. Esempio: 1,3-5."
   - name: news
     label: Notizie
     description: Aggiungi una notizia senza modificare codice. Rimane in bozza finché scegli Pubblicato.
@@ -654,6 +674,7 @@ content:
           value: "{path}"
           label: "{primary}"
           multiple: true
+      - *pdfBlocks
       - name: games
         label: Partite collegate
         type: reference
@@ -736,26 +757,7 @@ content:
           value: "{path}"
           label: "{primary}"
           multiple: true
-      - name: inline_pdfs
-        label: PDF da mostrare nel torneo
-        description: Carica qui un PDF senza creare una scheda Documento. Lascia vuote le pagine per mostrarle tutte.
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Titolo
-            type: string
-            required: true
-          - name: file
-            label: PDF
-            type: file
-            required: true
-            options:
-              media: pdfs
-          - name: pages
-            label: Pagine da mostrare
-            type: string
-            description: "Vuoto = tutte. Esempio: 1,3-5."
+      - *pdfBlocks
       - name: links
         label: Altri link
         type: object
@@ -838,6 +840,7 @@ content:
         options:
           format: markdown
           media: images
+      - *pdfBlocks
       - *a7
       - *a9
   - name: documents
@@ -873,15 +876,6 @@ content:
         required: true
         options:
           media: documents
-      - name: show_pdf_inline
-        label: Mostra PDF nelle pagine che lo collegano
-        type: boolean
-        default: false
-        description: Per le classifiche PDF, mostra le pagine direttamente nel torneo oltre al link al documento.
-      - name: pages
-        label: Pagine PDF da mostrare
-        type: string
-        description: "Vuoto = tutte. Esempio: 1,3-5. Vale solo per i PDF mostrati nella pagina."
       - name: kind
         label: Tipo
         type: select
