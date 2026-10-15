@@ -1,72 +1,41 @@
-{
-  "title": "Consiglio Direttivo",
-  "status": "published",
-  "sections": [
-    {
-      "type": "text",
-      "body": "Consiglio 2025-2027"
-    },
-    {
-      "type": "people",
-      "heading": "Il nostro consiglio direttivo",
-      "people": [
-        {
-          "name": "Ermanno Benà",
-          "role": "Presidente",
-          "image": "/media/images/2024/Ermanno.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Fabio Zerba",
-          "role": "Vice Presidente",
-          "image": "/media/images/2024/zerga.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Stefano Zanirato",
-          "role": "Consigliere Segretario",
-          "image": "/media/images/2024/Zani-per-sito.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Graziano Rosina",
-          "role": "Consigliere Tesoriere",
-          "image": "/media/images/2024/Graziano.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Dario Zuolo",
-          "role": "Consigliere con delega: Responsabile attività giovanile",
-          "image": "/media/images/2025/photo_2025-01-17_15-00-39.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Michele Rizzo",
-          "role": "Consigliere con delega: rapporti con istituzioni scolastiche e addetto stampa",
-          "image": "/media/images/2024/Michele.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Nicola Aliberti",
-          "role": "Consigliere responsabile attività istruttori",
-          "image": "/media/images/2024/Nicola.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Dario Pitacco",
-          "role": "Consigliere con delega: Rapporti con la pubblica amministrazione",
-          "image": "/media/images/2025/Foto-Dario-150x150.jpg",
-          "alt": ""
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "body": "[**2° Consiglio 2022-2024**](/consiglio/) · [**1° Consiglio 2022-2024**](/consiglio-direttivo-1-consiglio/)"
-    }
-  ],
-  "legacy": {
-    "wordpress_id": 3726,
-    "url": "https://rovigoscacchi.it/consiglio-direttivo-2025-2027/"
-  }
-}
+title: 3° Consiglio Direttivo 2025-2027
+status: published
+sections:
+  - type: text
+    body: 3° Consiglio 2025-2027
+  - type: people
+    heading: Il nostro consiglio direttivo
+    people:
+      - name: Ermanno Benà
+        role: Presidente
+        image: /media/images/2024/Ermanno.jpg
+      - name: Fabio Zerba
+        role: Vice Presidente
+        image: /media/images/2024/zerga.jpg
+      - name: Stefano Zanirato
+        role: Consigliere Segretario
+        image: /media/images/2024/Zani-per-sito.jpg
+      - name: Graziano Rosina
+        role: Consigliere Tesoriere
+        image: /media/images/2024/Graziano.jpg
+      - name: Dario Zuolo
+        role: "Consigliere con delega: Responsabile attività giovanile"
+        image: /media/images/2025/photo_2025-01-17_15-00-39.jpg
+      - name: Michele Rizzo
+        role: "Consigliere con delega: rapporti con istituzioni scolastiche e addetto
+          stampa"
+        image: /media/images/2024/Michele.jpg
+      - name: Nicola Aliberti
+        role: Consigliere responsabile attività istruttori
+        image: /media/images/2024/Nicola.jpg
+      - name: Dario Pitacco
+        role: "Consigliere con delega: Rapporti con la pubblica amministrazione"
+        image: /media/images/2025/Foto-Dario-150x150.jpg
+  - type: text
+    body: "**[2° Consiglio 2022-2024](/consiglio/)** · **[1° Consiglio
+      2022-2024](/consiglio-direttivo-1-consiglio/)**"
+seo:
+  noindex: false
+legacy:
+  wordpress_id: 3726
+  url: https://rovigoscacchi.it/consiglio-direttivo-2025-2027/
