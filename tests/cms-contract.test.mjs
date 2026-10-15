@@ -13,8 +13,8 @@ test('Salvataggio completo: i campi svuotati non devono riapparire con il merge'
 test('Le etichette delle sezioni e dei capitoli non mostrano oggetti grezzi nel CMS',()=>{
   const sections=config.content.find(item=>item.name==='home').fields.find(field=>field.name==='sections');
   const history=sections.blocks.find(block=>block.name==='history');
-  assert.equal(sections.list.collapsible.summary,'Sezione {index}');
-  assert.equal(history.fields.find(field=>field.name==='chapters').list.collapsible.summary,'Capitolo {index}');
+  assert.equal(sections.list.collapsible.summary,'{index}. {heading}');
+  assert.equal(history.fields.find(field=>field.name==='chapters').list.collapsible.summary,'{index}. {title}');
 });
 test('Nuovo articolo, modifica titolo, salvataggio: URL stabile senza codice',()=>{
   const filename='torneo-di-prova.yaml';
@@ -100,7 +100,7 @@ test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>
   for(const collection of ['courses','news','tournaments','games']) {
     const field=config.content.find(item=>item.name===collection).fields.find(item=>item.name==='inline_pdfs');
     assert.equal(field.type,'object');
-    assert.equal(field.list,true);
+    assert.ok(field.list);
   }
   assert.equal(config.content.find(item=>item.name==='documents').fields.some(item=>item.name==='show_pdf_inline'),false);
   assert.equal(contentPdfs({title:'Torneo senza PDF'}, {records}), '');
@@ -122,7 +122,7 @@ test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>
 test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso spazio URL',()=>{
   assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));
   warns(()=>assert.equal(publicUrl('pages','home.yaml'),'/home-pagina/'),/riservato/);
-  for(const name of ['pages','pages_club','pages_activities','pages_legal']) { const c=config.content.find(entry=>entry.name===name); assert.equal(c.operations.rename,true); assert.equal(c.operations.delete,true); }
+  for(const name of ['pages','pages_legal']) { const c=config.content.find(entry=>entry.name===name); assert.equal(c.operations.rename,true); assert.equal(c.operations.delete,true); }
   assert.equal(config.content.find(entry=>entry.name==='courses').operations.delete,true);
 });
 test('I link controllati dal CMS al salvataggio accettano anche un campo vuoto',()=>{

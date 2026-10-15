@@ -26,3 +26,7 @@ function fields(list) {
 for(const c of config.content) fields(c.fields);
 console.log(`Pages CMS: configurazione valida sullo schema ufficiale; ${config.content.length} sezioni, ${checkContent()} file contenuto verificati.`);
 for(const message of warnings) console.warn(`Avviso (non blocca la pubblicazione): ${message}`);
+// On GitHub the summary page shows the warnings to whoever pressed "Controlla il sito" in the CMS.
+if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, warnings.length
+  ? `## Avvisi sui contenuti\n\nIl sito si pubblica lo stesso. Correggi questi punti quando puoi:\n\n${warnings.map(w=>`- ${w}`).join('\n')}\n`
+  : '## Contenuti in ordine\n\nNessun avviso.\n');

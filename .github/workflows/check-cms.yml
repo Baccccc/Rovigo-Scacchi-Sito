@@ -2,6 +2,8 @@ name: Verifica contenuti CMS
 on:
   push:
   pull_request:
+  # Avviato anche dal pulsante "Controlla il sito" in Pages CMS.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

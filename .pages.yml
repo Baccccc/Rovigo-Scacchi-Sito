@@ -70,6 +70,7 @@ content:
                   label: Pubblicato
                 - value: archived
                   label: Archiviato
+              placeholder: Bozza
             default: draft
             required: true
           - name: hero_primary_link
@@ -109,7 +110,7 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "Sezione {index}"
+                summary: "{index}. {heading}"
             blockKey: type
             blocks:
               - name: text
@@ -152,7 +153,7 @@ content:
                     list:
                       collapsible:
                         collapsed: true
-                        summary: "Capitolo {index}"
+                        summary: "{index}. {title}"
                     fields:
                       - name: title
                         label: Titolo capitolo
@@ -191,7 +192,10 @@ content:
                   - name: rotating_images
                     label: Foto alternate (3)
                     type: object
-                    list: true
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: Foto {index}
                     fields:
                       - name: image
                         label: Immagine
@@ -253,7 +257,10 @@ content:
                       - name: caption
                         label: Didascalia
                         type: string
-                    list: true
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: Foto {index}
                   - name: link
                     label: Pulsante sotto la galleria
                     type: object
@@ -338,7 +345,10 @@ content:
                         label: Link
                         type: object
                         fields: *a3
-                    list: true
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{index}. {title}"
               - name: tournament_categories
                 label: Categorie tornei condivise
                 fields:
@@ -372,7 +382,10 @@ content:
                         options:
                           format: markdown
                           media: images
-                    list: true
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{index}. {name}"
               - name: notice
                 label: Avviso e pulsante
                 fields:
@@ -495,7 +508,10 @@ content:
                         label: Celle
                         type: string
                         list: true
-                    list: true
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: Riga {index}
               - name: video
                 label: Video
                 fields:
@@ -537,10 +553,12 @@ content:
                 label: Escludi dai motori di ricerca
                 type: boolean
                 default: false
+        commit:
+          templates:
+            update: Home · modifica · {user}
       - name: pages
         label: Pagine principali
-        description: Pagine composte da sezioni riordinabili. Il nome file determina il percorso; conservarlo per non
-          rompere i link.
+        description: Pagine composte da sezioni riordinabili. Il nome file determina il percorso; conservarlo per non rompere i link.
         type: collection
         path: content/pages
         format: yaml
@@ -565,6 +583,7 @@ content:
           sort:
             - title
             - status
+          layout: tree
         fields:
           - *a4
           - *a5
@@ -583,42 +602,12 @@ content:
                 type: string
             hidden: true
             readonly: true
-      - name: pages_club
-        label: Dentro Chi siamo
-        type: collection
-        path: content/pages/chi-siamo
-        format: yaml
-        filename:
-          template: "{primary}.yaml"
-          field: false
-        operations:
-          create: true
-          rename: true
-          delete: true
-        view:
-          primary: title
-          fields: [title, status]
-          search: [title]
-          sort: [title]
-        fields: [*a4, *a5, *a6, *a7, *a9]
-      - name: pages_activities
-        label: Dentro Attività
-        type: collection
-        path: content/pages/attivita
-        format: yaml
-        filename:
-          template: "{primary}.yaml"
-          field: false
-        operations:
-          create: true
-          rename: true
-          delete: true
-        view:
-          primary: title
-          fields: [title, status]
-          search: [title]
-          sort: [title]
-        fields: [*a4, *a5, *a6, *a7, *a9]
+        commit:
+          templates:
+            create: "Pagina · creazione: {filename} · {user}"
+            update: "Pagina · modifica: {filename} · {user}"
+            delete: "Pagina · eliminazione: {filename} · {user}"
+            rename: "Pagina · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: pages_legal
         label: Informative e norme
         type: collection
@@ -633,10 +622,16 @@ content:
           delete: true
         view:
           primary: title
-          fields: [title, status]
-          search: [title]
-          sort: [title]
-        fields: [*a4, *a5, *a6, *a7, *a9]
+          fields: [ title, status ]
+          search: [ title ]
+          sort: [ title ]
+        fields: [ *a4, *a5, *a6, *a7, *a9 ]
+        commit:
+          templates:
+            create: "Informativa · creazione: {filename} · {user}"
+            update: "Informativa · modifica: {filename} · {user}"
+            delete: "Informativa · eliminazione: {filename} · {user}"
+            rename: "Informativa · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: club
         label: Circolo e contatti
         type: file
@@ -696,7 +691,10 @@ content:
               - name: hours
                 label: Orario
                 type: string
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{day}"
           - name: hours_notice
             label: Avviso sugli orari
             type: rich-text
@@ -707,7 +705,13 @@ content:
             label: Link social
             type: object
             fields: *a3
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+        commit:
+          templates:
+            update: Circolo e contatti · modifica · {user}
   - name: editable_content
     label: Contenuti da aggiornare
     type: group
@@ -753,14 +757,12 @@ content:
           - name: body
             label: Testo del corso
             type: rich-text
-            required: true
             options:
               format: markdown
               media: images
           - name: excerpt
             label: Descrizione breve per la card
             type: text
-            required: true
           - name: when
             label: Quando
             type: string
@@ -777,7 +779,10 @@ content:
           - name: attachments
             label: Locandine e altri allegati
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
             fields:
               - name: title
                 label: Titolo allegato
@@ -794,7 +799,10 @@ content:
             label: PDF da mostrare in questo contenuto
             description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: PDF {index} {title}
             fields:
               - name: document
                 label: Scegli un Documento PDF esistente
@@ -816,6 +824,12 @@ content:
                 label: Pagine da mostrare
                 type: string
                 description: "Vuoto = tutte. Esempio: 1,3-5."
+        commit:
+          templates:
+            create: "Corso · creazione: {filename} · {user}"
+            update: "Corso · modifica: {filename} · {user}"
+            delete: "Corso · eliminazione: {filename} · {user}"
+            rename: "Corso · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: news
         label: Notizie
         description: Aggiungi una notizia senza modificare codice. Rimane in bozza finché scegli Pubblicato.
@@ -836,7 +850,6 @@ content:
           fields:
             - title
             - status
-            - added_at
             - date
           search:
             - title
@@ -845,7 +858,7 @@ content:
             - added_at
             - date
           default:
-            sort: added_at
+            sort: date
             order: desc
         fields:
           - *a4
@@ -900,7 +913,10 @@ content:
               - name: caption
                 label: Didascalia
                 type: string
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: Foto {index}
           - name: documents
             label: Allegati
             type: reference
@@ -920,6 +936,12 @@ content:
               multiple: true
           - *a7
           - *a9
+        commit:
+          templates:
+            create: "Notizia · creazione: {filename} · {user}"
+            update: "Notizia · modifica: {filename} · {user}"
+            delete: "Notizia · eliminazione: {filename} · {user}"
+            rename: "Notizia · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: tournaments
         label: Tornei
         description: Sostituisce le tabelle TablePress; le pagine elenco leggono automaticamente questi record.
@@ -940,7 +962,6 @@ content:
           fields:
             - title
             - status
-            - added_at
             - start
           search:
             - title
@@ -949,7 +970,7 @@ content:
             - added_at
             - start
           default:
-            sort: added_at
+            sort: start
             order: desc
         fields:
           - *a4
@@ -1005,9 +1026,18 @@ content:
             label: Altri link
             type: object
             fields: *a3
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
           - *a7
           - *a9
+        commit:
+          templates:
+            create: "Torneo · creazione: {filename} · {user}"
+            update: "Torneo · modifica: {filename} · {user}"
+            delete: "Torneo · eliminazione: {filename} · {user}"
+            rename: "Torneo · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: games
         label: Partite
         description: Visualizzazione delle mosse nel browser. Nessun motore scacchistico richiesto.
@@ -1028,7 +1058,6 @@ content:
           fields:
             - title
             - status
-            - added_at
             - date
           search:
             - title
@@ -1037,7 +1066,7 @@ content:
             - added_at
             - date
           default:
-            sort: added_at
+            sort: date
             order: desc
         fields:
           - *a4
@@ -1090,6 +1119,12 @@ content:
           - *pdfBlocks
           - *a7
           - *a9
+        commit:
+          templates:
+            create: "Partita · creazione: {filename} · {user}"
+            update: "Partita · modifica: {filename} · {user}"
+            delete: "Partita · eliminazione: {filename} · {user}"
+            rename: "Partita · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: documents
         label: Documenti
         description: Archivio riutilizzabile nelle pagine e nei tornei.
@@ -1110,7 +1145,6 @@ content:
           fields:
             - title
             - status
-            - added_at
             - date
           search:
             - title
@@ -1119,7 +1153,7 @@ content:
             - added_at
             - date
           default:
-            sort: added_at
+            sort: date
             order: desc
         fields:
           - *a4
@@ -1153,6 +1187,12 @@ content:
               time: false
           - *a7
           - *a9
+        commit:
+          templates:
+            create: "Documento · creazione: {filename} · {user}"
+            update: "Documento · modifica: {filename} · {user}"
+            delete: "Documento · eliminazione: {filename} · {user}"
+            rename: "Documento · nuovo nome: {oldFilename} → {newFilename} · {user}"
   - name: site_structure
     label: Organizzazione del sito
     type: group
@@ -1173,7 +1213,7 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "Scheda {index}"
+                summary: "{index}. {title}"
             fields:
               - name: title
                 label: Titolo
@@ -1187,6 +1227,9 @@ content:
                 pattern:
                   regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
                   message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
+        commit:
+          templates:
+            update: Schede tornei · modifica · {user}
       - name: categories
         label: Categorie notizie
         description: Categorie selezionabili nelle notizie.
@@ -1219,6 +1262,12 @@ content:
             label: Descrizione
             type: text
           - *a7
+        commit:
+          templates:
+            create: "Categoria notizie · creazione: {filename} · {user}"
+            update: "Categoria notizie · modifica: {filename} · {user}"
+            delete: "Categoria notizie · eliminazione: {filename} · {user}"
+            rename: "Categoria notizie · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: navigation
         label: Menu e piè di pagina
         type: file
@@ -1235,8 +1284,14 @@ content:
                 label: Sottomenu
                 type: object
                 fields: *a3
-                list: true
-            list: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{label}"
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
           - name: footer
             label: Testo piè di pagina
             type: rich-text
@@ -1247,7 +1302,13 @@ content:
             label: Link nel piè di pagina
             type: object
             fields: *a3
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+        commit:
+          templates:
+            update: Menu · modifica · {user}
       - name: appearance
         label: Aspetto
         type: file
@@ -1269,8 +1330,25 @@ content:
             type: image
             options:
               media: images
+        commit:
+          templates:
+            update: Aspetto · modifica · {user}
 settings:
   hide: true
   content:
     merge: false
-
+  commit:
+    templates:
+      create: "Nuovo file: {path} · {user}"
+      update: "Modifica: {path} · {user}"
+      delete: "Eliminato: {path} · {user}"
+      rename: "Rinominato: {oldPath} → {newPath} · {user}"
+actions:
+  - name: controlla-sito
+    label: Controlla il sito
+    workflow: check-cms.yml
+    ref: main
+    confirm:
+      title: Controllare il sito?
+      message: Il controllo dura circa un minuto e non modifica niente. Alla fine trovi gli avvisi nel risultato.
+      button: Controlla
