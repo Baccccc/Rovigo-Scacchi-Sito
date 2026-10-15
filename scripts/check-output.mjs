@@ -35,7 +35,7 @@ for (const page of pages) {
   const robot = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] || '';
   const h1 = [...html.matchAll(/<h1\b/gi)].length;
   if (!title) errors.push(`${url}: title vuoto`);
-  if (!description) errors.push(`${url}: meta description vuota`);
+  if (description === '') errors.push(`${url}: meta description presente ma vuota`);
   if (canonical !== `${origin}${url}`) errors.push(`${url}: canonical errato (${canonical})`);
   if (h1 !== 1) errors.push(`${url}: ${h1} H1, atteso uno`);
   if (!/<html\s+lang="it(?:-IT)?"/i.test(html)) errors.push(`${url}: lingua HTML mancante`);

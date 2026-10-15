@@ -3,8 +3,8 @@
 media:
   - name: images
     label: Immagini
-    input: public/wp-content/uploads
-    output: /wp-content/uploads
+    input: public/media/images
+    output: /media/images
     extensions:
       - jpg
       - jpeg
@@ -15,8 +15,8 @@ media:
     rename: safe
   - name: documents
     label: PDF e documenti
-    input: public/wp-content/uploads
-    output: /wp-content/uploads
+    input: public/media/documents
+    output: /media/documents
     extensions:
       - pdf
       - doc
@@ -29,250 +29,88 @@ media:
     rename: safe
   - name: pgn
     label: Partite PGN
-    input: public/wp-content/uploads
-    output: /wp-content/uploads
+    input: public/media/pgn
+    output: /media/pgn
     extensions:
       - pgn
     rename: safe
   - name: videos
     label: Video
-    input: public/wp-content/uploads
-    output: /wp-content/uploads
+    input: public/media/videos
+    output: /media/videos
     extensions:
       - mp4
       - webm
     rename: safe
 content:
-  - name: home
-    label: Home
-    type: file
-    path: content/settings/home.yaml
-    format: yaml
-    fields:
-      - &a4
-        name: title
-        label: Titolo
-        type: string
-        required: true
-      - &a5
-        name: status
-        label: Stato
-        type: select
-        options:
-          values:
-            - value: draft
-              label: Bozza
-            - value: published
-              label: Pubblicato
-            - value: archived
-              label: Archiviato
-        default: draft
-        required: true
-      - name: hero_primary_link
-        label: Pulsante principale della hero
-        type: object
+  - name: pages_and_contacts
+    label: Pagine e contatti
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: content/settings/home.yaml
+        format: yaml
         fields:
-          - name: label
-            label: Testo del pulsante
+          - &a4
+            name: title
+            label: Titolo
             type: string
             required: true
-          - name: url
-            label: Destinazione
-            type: string
+          - &a5
+            name: status
+            label: Stato
+            type: select
+            options:
+              values:
+                - value: draft
+                  label: Bozza
+                - value: published
+                  label: Pubblicato
+                - value: archived
+                  label: Archiviato
+            default: draft
             required: true
-      - name: hero_visit_link
-        label: Secondo pulsante della hero
-        type: object
-        fields:
-          - name: label
-            label: Testo del pulsante
-            type: string
-            required: true
-          - name: url
-            label: Destinazione
-            type: string
-            required: true
-      - &a6
-        name: sections
-        label: Sezioni della pagina
-        type: block
-        list: true
-        blockKey: type
-        blocks:
-          - name: text
-            label: Testo
+          - name: hero_primary_link
+            label: Pulsante principale della hero
+            type: object
             fields:
-              - name: heading
-                label: Titolo sezione
-                type: string
-              - name: body
-                label: Testo
-                type: rich-text
-                options:
-                  format: markdown
-                  media: images
-              - name: link
-                label: Pulsante
-                type: object
-                fields:
-                  - name: label
-                    label: Testo del link
-                    type: string
-                    required: true
-                  - name: url
-                    label: Destinazione
-                    type: string
-                    required: true
-          - name: history
-            label: Storia del circolo
-            fields:
-              - name: heading
-                label: Titolo sezione
+              - name: label
+                label: Testo del pulsante
                 type: string
                 required: true
-              - name: chapters
-                label: Capitoli
-                type: object
-                list: true
-                fields:
-                  - name: title
-                    label: Titolo capitolo
-                    type: string
-                    required: true
-                  - name: body
-                    label: Testo capitolo
-                    type: rich-text
-                    required: true
-                    options:
-                      format: markdown
-                      media: images
-                  - name: image
-                    label: Immagine illustrativa
-                    type: image
-                    options:
-                      media: images
-                  - name: alt
-                    label: Descrizione immagine
-                    type: string
-          - name: image_text
-            label: Immagine e testo
+              - name: url
+                label: Destinazione
+                type: string
+                required: true
+          - name: hero_visit_link
+            label: Secondo pulsante della hero
+            type: object
             fields:
-              - name: heading
-                label: Titolo
+              - name: label
+                label: Testo del pulsante
                 type: string
-              - &a2
-                name: image
-                label: Immagine
-                type: image
-                options: &a1
-                  media: images
-              - name: alt
-                label: Descrizione immagine
+                required: true
+              - name: url
+                label: Destinazione
                 type: string
-              - name: rotating_images
-                label: Foto alternate (3)
-                type: object
-                list: true
-                fields:
-                  - name: image
-                    label: Immagine
-                    type: image
-                    options: *a1
-                    required: true
-                  - name: alt
-                    label: Descrizione per accessibilità
-                    type: string
-                    required: true
-              - name: body
+                required: true
+          - &a6
+            name: sections
+            label: Sezioni della pagina
+            type: block
+            list:
+              collapsible:
+                collapsed: true
+                summary: "Sezione {index}"
+            blockKey: type
+            blocks:
+              - name: text
                 label: Testo
-                type: rich-text
-                options:
-                  format: markdown
-                  media: images
-              - name: link
-                label: Pulsante
-                type: object
-                fields: &a3
-                  - &a11
-                    name: label
-                    label: Testo del link
-                    type: string
-                    required: true
-                  - &a12
-                    name: url
-                    label: Destinazione
-                    type: string
-                    required: true
-                    description: "Percorso /pagina/ oppure URL https://, mailto: o tel:"
-          - name: gallery
-            label: Galleria fotografica
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - &a8
-                name: images
-                label: Fotografie
-                type: object
                 fields:
-                  - name: image
-                    label: Immagine
-                    type: image
-                    options: *a1
-                    required: true
-                  - name: alt
-                    label: Descrizione per accessibilità
-                    type: string
-                    required: true
-                  - name: caption
-                    label: Didascalia
-                    type: string
-                list: true
-              - name: link
-                label: Pulsante sotto la galleria
-                type: object
-                fields: *a3
-          - name: map
-            label: Mappa del circolo
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: link
-                label: Pulsante
-                type: object
-                fields: *a3
-          - name: documents
-            label: Documenti scaricabili
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: documents
-                label: Documenti
-                type: reference
-                options:
-                  collection: documents
-                  value: "{path}"
-                  label: "{primary}"
-                  multiple: true
-          - name: cards
-            label: Schede con link
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: items
-                label: Schede
-                type: object
-                fields:
-                  - name: title
-                    label: Titolo
-                    type: string
-                    required: true
-                  - *a2
-                  - name: alt
-                    label: Descrizione immagine
+                  - name: heading
+                    label: Titolo sezione
                     type: string
                   - name: body
                     label: Testo
@@ -281,820 +119,1126 @@ content:
                       format: markdown
                       media: images
                   - name: link
-                    label: Link
+                    label: Pulsante
                     type: object
-                    fields: *a3
-                list: true
-          - name: tournament_categories
-            label: Categorie tornei condivise
-            fields: []
-          - name: people
-            label: Consiglio e persone
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: people
-                label: Persone
-                type: object
+                    fields:
+                      - name: label
+                        label: Testo del link
+                        type: string
+                        required: true
+                      - name: url
+                        label: Destinazione
+                        type: string
+                        required: true
+              - name: history
+                label: Storia del circolo
                 fields:
-                  - name: name
-                    label: Nome
+                  - name: heading
+                    label: Titolo sezione
                     type: string
                     required: true
-                  - name: role
-                    label: Ruolo
+                  - name: chapters
+                    label: Capitoli
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "Capitolo {index}"
+                    fields:
+                      - name: title
+                        label: Titolo capitolo
+                        type: string
+                        required: true
+                      - name: body
+                        label: Testo capitolo
+                        type: rich-text
+                        required: true
+                        options:
+                          format: markdown
+                          media: images
+                      - name: image
+                        label: Immagine illustrativa
+                        type: image
+                        options:
+                          media: images
+                      - name: alt
+                        label: Descrizione immagine
+                        type: string
+              - name: image_text
+                label: Immagine e testo
+                fields:
+                  - name: heading
+                    label: Titolo
                     type: string
-                  - *a2
+                  - &a2
+                    name: image
+                    label: Immagine
+                    type: image
+                    options: &a1
+                      media: images
                   - name: alt
-                    label: Descrizione ritratto
+                    label: Descrizione immagine
                     type: string
-                  - name: bio
-                    label: Presentazione
+                  - name: rotating_images
+                    label: Foto alternate (3)
+                    type: object
+                    list: true
+                    fields:
+                      - name: image
+                        label: Immagine
+                        type: image
+                        options: *a1
+                        required: true
+                      - name: alt
+                        label: Descrizione per accessibilità
+                        type: string
+                        required: true
+                  - name: body
+                    label: Testo
                     type: rich-text
                     options:
                       format: markdown
                       media: images
-                list: true
-          - name: notice
-            label: Avviso e pulsante
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: body
-                label: Testo
-                type: rich-text
-                options:
-                  format: markdown
-                  media: images
-              - name: link
-                label: Pulsante
-                type: object
-                fields: *a3
-          - name: news_list
-            label: Elenco automatico notizie
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: limit
-                label: Numero di notizie
-                type: number
-                default: 6
-                options:
-                  min: 1
-                  max: 100
-              - name: link
-                label: Pulsante sotto le notizie
-                type: object
-                fields: *a3
-          - name: tournament_list
-            label: Elenco automatico tornei
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: category
-                label: Categoria
-                type: select
-                options:
-                  values:
-                    - all
-                    - elo
-                    - grand-prix
-                    - promozionali
-                    - squadre
-                default: all
-              - name: limit
-                label: Numero di tornei
-                type: number
-                default: 20
-                options:
-                  min: 1
-                  max: 100
-          - name: games_list
-            label: Elenco automatico partite
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: limit
-                label: Numero di partite
-                type: number
-                default: 12
-                options:
-                  min: 1
-                  max: 100
-          - name: game
-            label: Partita con scacchiera
-            fields:
-              - name: game
-                label: Partita
-                type: reference
-                options:
-                  collection: games
-                  value: "{path}"
-                  label: "{primary}"
-                  multiple: false
-          - name: contact
-            label: Contatti e orari del circolo
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: show_map_link
-                label: Mostra mappa e indicazioni
-                type: boolean
-                default: true
-              - name: map_location
-                label: Sede mostrata nella mappa
-                type: select
-                options:
-                  values:
-                    - label: Sede operativa
-                      value: operational
-                    - label: Sede amministrativa
-                      value: administrative
-                default: operational
-              - name: hours_intro
-                label: Avviso prima delle note sugli orari
-                type: text
-          - name: table
-            label: Tabella generica
-            fields:
-              - name: heading
-                label: Titolo
-                type: string
-              - name: columns
-                label: Intestazioni
-                type: string
-                list: true
-              - name: rows
-                label: Righe
-                type: object
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields: &a3
+                      - &a11
+                        name: label
+                        label: Testo del link
+                        type: string
+                        required: true
+                      - &a12
+                        name: url
+                        label: Destinazione
+                        type: string
+                        required: true
+                        description: "Percorso /pagina/ oppure URL https://, mailto: o tel:"
+              - name: gallery
+                label: Galleria fotografica
                 fields:
-                  - name: cells
-                    label: Celle
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: images
+                    label: Fotografie
+                    type: object
+                    fields:
+                      - name: image
+                        label: Immagine
+                        type: image
+                        options: *a1
+                        required: true
+                      - name: alt
+                        label: Descrizione per accessibilità
+                        type: string
+                        required: true
+                      - name: added_on
+                        label: Data di aggiunta alla galleria
+                        type: date
+                        required: true
+                        description: "La home mostra prima le foto con la data più recente. Per le foto importate, il giorno 1 indica il mese di pubblicazione originario."
+                      - name: caption
+                        label: Didascalia
+                        type: string
+                    list: true
+                  - name: link
+                    label: Pulsante sotto la galleria
+                    type: object
+                    fields: *a3
+              - name: recent_gallery
+                label: Ultime foto caricate
+                fields:
+                  - name: heading
+                    label: Titolo sezione
+                    type: string
+                    required: true
+                  - name: limit
+                    label: Numero di foto da mostrare
+                    type: number
+                    default: 6
+                    options:
+                      min: 1
+                      max: 100
+                  - name: link
+                    label: Pulsante sotto le foto
+                    type: object
+                    fields: *a3
+              - name: map
+                label: Mappa del circolo
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: map_location
+                    label: Sede mostrata nella mappa
+                    type: select
+                    options:
+                      values:
+                        - label: Sede operativa
+                          value: operational
+                        - label: Sede amministrativa
+                          value: administrative
+                    default: operational
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields: *a3
+              - name: documents
+                label: Documenti scaricabili
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: documents
+                    label: Documenti
+                    type: reference
+                    options:
+                      collection: documents
+                      value: "{path}"
+                      label: "{primary}"
+                      multiple: true
+              - name: cards
+                label: Schede con link
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: items
+                    label: Schede
+                    type: object
+                    fields:
+                      - name: title
+                        label: Titolo
+                        type: string
+                        required: true
+                      - *a2
+                      - name: alt
+                        label: Descrizione immagine
+                        type: string
+                      - name: body
+                        label: Testo
+                        type: rich-text
+                        options:
+                          format: markdown
+                          media: images
+                      - name: link
+                        label: Link
+                        type: object
+                        fields: *a3
+                    list: true
+              - name: tournament_categories
+                label: Categorie tornei condivise
+                fields:
+                  - name: heading
+                    label: Titolo sezione
+                    type: string
+              - name: people
+                label: Consiglio e persone
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: people
+                    label: Persone
+                    type: object
+                    fields:
+                      - name: name
+                        label: Nome
+                        type: string
+                        required: true
+                      - name: role
+                        label: Ruolo
+                        type: string
+                      - *a2
+                      - name: alt
+                        label: Descrizione ritratto
+                        type: string
+                      - name: bio
+                        label: Presentazione
+                        type: rich-text
+                        options:
+                          format: markdown
+                          media: images
+                    list: true
+              - name: notice
+                label: Avviso e pulsante
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: body
+                    label: Testo
+                    type: rich-text
+                    options:
+                      format: markdown
+                      media: images
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields: *a3
+              - name: news_list
+                label: Elenco automatico notizie
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: limit
+                    label: Numero di notizie
+                    type: number
+                    default: 6
+                    options:
+                      min: 1
+                      max: 100
+                  - name: link
+                    label: Pulsante sotto le notizie
+                    type: object
+                    fields: *a3
+              - name: tournament_list
+                label: Elenco automatico tornei
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: category
+                    label: Categoria
+                    type: select
+                    options:
+                      values:
+                        - all
+                        - elo
+                        - grand-prix
+                        - promozionali
+                        - squadre
+                    default: all
+                  - name: limit
+                    label: Numero di tornei
+                    type: number
+                    default: 20
+                    options:
+                      min: 1
+                      max: 100
+              - name: games_list
+                label: Elenco automatico partite
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: limit
+                    label: Numero di partite
+                    type: number
+                    default: 12
+                    options:
+                      min: 1
+                      max: 100
+              - name: game
+                label: Partita con scacchiera
+                fields:
+                  - name: game
+                    label: Partita
+                    type: reference
+                    options:
+                      collection: games
+                      value: "{path}"
+                      label: "{primary}"
+                      multiple: false
+              - name: contact
+                label: Contatti e orari del circolo
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: show_map_link
+                    label: Mostra mappa e indicazioni
+                    type: boolean
+                    default: true
+                  - name: map_location
+                    label: Sede mostrata nella mappa
+                    type: select
+                    options:
+                      values:
+                        - label: Sede operativa
+                          value: operational
+                        - label: Sede amministrativa
+                          value: administrative
+                    default: operational
+                  - name: hours_intro
+                    label: Avviso prima delle note sugli orari
+                    type: text
+              - name: table
+                label: Tabella generica
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: columns
+                    label: Intestazioni
                     type: string
                     list: true
-                list: true
-          - name: video
-            label: Video
+                  - name: rows
+                    label: Righe
+                    type: object
+                    fields:
+                      - name: cells
+                        label: Celle
+                        type: string
+                        list: true
+                    list: true
+              - name: video
+                label: Video
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: file
+                    label: Video caricato
+                    type: file
+                    options:
+                      media: videos
+                  - name: url
+                    label: Oppure link al video esterno
+                    type: string
+                  - name: caption
+                    label: Didascalia
+                    type: string
+          - &a7
+            name: seo
+            label: Anteprima nei motori di ricerca
+            type: object
+            hidden: true
             fields:
-              - name: heading
-                label: Titolo
+              - name: title
+                label: Titolo SEO
                 type: string
-              - name: file
-                label: Video caricato
-                type: file
+              - name: description
+                label: Descrizione
+                type: text
+              - name: image
+                label: Immagine di condivisione
+                type: image
                 options:
-                  media: videos
+                  media: images
+              - name: noindex
+                label: Escludi dai motori di ricerca
+                type: boolean
+                default: false
+      - name: pages
+        label: Pagine principali
+        description: Pagine composte da sezioni riordinabili. Il nome file determina il percorso; conservarlo per non
+          rompere i link.
+        type: collection
+        path: content/pages
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        exclude:
+          - .gitkeep
+        operations:
+          create: true
+          rename: true
+          delete: true
+        view:
+          primary: title
+          fields:
+            - title
+            - status
+          search:
+            - title
+          sort:
+            - title
+            - status
+        fields:
+          - *a4
+          - *a5
+          - *a6
+          - *a7
+          - &a9
+            name: legacy
+            label: Dati del vecchio sito
+            type: object
+            fields:
+              - name: wordpress_id
+                label: ID WordPress
+                type: number
               - name: url
-                label: Oppure link al video esterno
+                label: URL originale
                 type: string
-              - name: caption
-                label: Didascalia
-                type: string
-      - &a7
-        name: seo
-        label: Anteprima nei motori di ricerca
-        type: object
+            hidden: true
+            readonly: true
+      - name: pages_club
+        label: Dentro Chi siamo
+        type: collection
+        path: content/pages/chi-siamo
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        operations:
+          create: true
+          rename: true
+          delete: true
+        view:
+          primary: title
+          fields: [title, status]
+          search: [title]
+          sort: [title]
+        fields: [*a4, *a5, *a6, *a7, *a9]
+      - name: pages_activities
+        label: Dentro Attività
+        type: collection
+        path: content/pages/attivita
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        operations:
+          create: true
+          rename: true
+          delete: true
+        view:
+          primary: title
+          fields: [title, status]
+          search: [title]
+          sort: [title]
+        fields: [*a4, *a5, *a6, *a7, *a9]
+      - name: pages_legal
+        label: Informative e norme
+        type: collection
+        path: content/pages/informative
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        operations:
+          create: true
+          rename: true
+          delete: true
+        view:
+          primary: title
+          fields: [title, status]
+          search: [title]
+          sort: [title]
+        fields: [*a4, *a5, *a6, *a7, *a9]
+      - name: club
+        label: Circolo e contatti
+        type: file
+        path: content/settings/club.yaml
+        format: yaml
         fields:
-          - name: title
-            label: Titolo SEO
+          - name: name
+            label: Nome del circolo
             type: string
-          - name: description
-            label: Descrizione
-            type: text
-          - name: image
-            label: Immagine di condivisione
-            type: image
-            options:
-              media: images
-          - name: noindex
-            label: Escludi dai motori di ricerca
-            type: boolean
-            default: false
-  - name: tournament_categories
-    label: Categorie tornei condivise
-    type: file
-    path: content/settings/tournament-categories.yaml
-    format: yaml
-    fields:
-      - name: heading
-        label: Titolo della sezione
-        type: string
-        required: true
-      - name: items
-        label: Schede dei tornei
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Titolo
+          - *a2
+          - name: email
+            label: Email pubblica
+            type: string
+          - name: phone
+            label: Telefono pubblico
+            type: string
+          - name: administrative_address
+            label: Indirizzo sede amministrativa
+            type: string
+          - name: operational_address
+            label: Indirizzo sede operativa
+            type: string
+          - name: map_url
+            label: Link alla mappa
+            type: string
+          - name: map_embed_url
+            label: URL mappa incorporata
             type: string
             required: true
-          - *a2
-          - name: alt
+            description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
+          - name: administrative_map_url
+            label: Link mappa sede amministrativa
+            type: string
+          - name: administrative_map_embed_url
+            label: URL mappa incorporata sede amministrativa
+            type: string
+            description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
+          - name: hours
+            label: Orari
+            type: object
+            fields:
+              - name: day
+                label: Giorno
+                type: string
+              - name: hours
+                label: Orario
+                type: string
+            list: true
+          - name: hours_notice
+            label: Avviso sugli orari
+            type: rich-text
+            options:
+              format: markdown
+              media: images
+          - name: social
+            label: Link social
+            type: object
+            fields: *a3
+            list: true
+  - name: editable_content
+    label: Contenuti da aggiornare
+    type: group
+    items:
+      - name: courses
+        label: Corsi
+        description: Ogni corso ha una card e una pagina dedicata. Le bozze non sono visibili sul sito; quando non ci sono corsi pubblicati, la pagina Corsi mostra un avviso e il richiamo in home si nasconde.
+        type: collection
+        path: content/courses
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        operations:
+          create: true
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields:
+            - title
+            - status
+            - added_at
+          search:
+            - title
+          sort:
+            - title
+            - added_at
+          default:
+            sort: added_at
+            order: desc
+        fields:
+          - *a4
+          - *a5
+          - &added_at
+            name: added_at
+            label: Aggiunto il
+            type: date
+            readonly: true
+            options:
+              format: yyyy-MM-dd
+              time: false
+          - name: body
+            label: Testo del corso
+            type: rich-text
+            required: true
+            options:
+              format: markdown
+              media: images
+          - name: excerpt
+            label: Descrizione breve per la card
+            type: text
+            required: true
+          - name: when
+            label: Quando
+            type: string
+          - name: where
+            label: Dove
+            type: string
+          - name: image
+            label: Immagine di copertina
+            type: image
+            options: *a1
+          - name: image_alt
             label: Descrizione immagine
             type: string
+          - name: attachments
+            label: Locandine e altri allegati
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Titolo allegato
+                type: string
+                required: true
+              - name: file
+                label: File
+                type: file
+                required: true
+                options:
+                  media: documents
+          - &pdfBlocks
+            name: inline_pdfs
+            label: PDF da mostrare in questo contenuto
+            description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
+            type: object
+            list: true
+            fields:
+              - name: document
+                label: Scegli un Documento PDF esistente
+                type: reference
+                options:
+                  collection: documents
+                  value: "{path}"
+                  label: "{primary}"
+              - name: file
+                label: Oppure carica un PDF
+                type: file
+                options:
+                  media: documents
+              - name: title
+                label: Titolo da mostrare
+                type: string
+                description: Obbligatorio solo se carichi un PDF direttamente.
+              - name: pages
+                label: Pagine da mostrare
+                type: string
+                description: "Vuoto = tutte. Esempio: 1,3-5."
+      - name: news
+        label: Notizie
+        description: Aggiungi una notizia senza modificare codice. Rimane in bozza finché scegli Pubblicato.
+        type: collection
+        path: content/news
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        exclude:
+          - .gitkeep
+        operations:
+          create: true
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields:
+            - title
+            - status
+            - added_at
+            - date
+          search:
+            - title
+          sort:
+            - title
+            - added_at
+            - date
+          default:
+            sort: added_at
+            order: desc
+        fields:
+          - *a4
+          - *a5
+          - *added_at
+          - name: date
+            label: Data pubblicazione
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+              time: false
+          - name: excerpt
+            label: Sommario
+            type: text
+          - &a10
+            name: cover
+            label: Immagine di copertina
+            type: object
+            fields:
+              - *a2
+              - name: alt
+                label: Descrizione immagine
+                type: string
+          - name: categories
+            label: Categorie
+            type: reference
+            options:
+              collection: categories
+              value: "{path}"
+              label: "{primary}"
+              multiple: true
           - name: body
             label: Testo
             type: rich-text
             options:
               format: markdown
               media: images
-          - name: link
-            label: Link
+          - name: images
+            label: Fotografie
             type: object
-            fields: *a3
-  - name: pages
-    label: Pagine
-    description: Pagine composte da sezioni riordinabili. Il nome file determina il percorso; conservarlo per non
-      rompere i link.
-    type: collection
-    path: content/pages
-    format: yaml
-    filename:
-      template: "{primary}.yaml"
-      field: create
-    exclude:
-      - .gitkeep
-    operations:
-      create: true
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields:
-        - title
-        - status
-      search:
-        - title
-      sort:
-        - title
-    fields:
-      - *a4
-      - *a5
-      - *a6
-      - *a7
-      - &a9
-        name: legacy
-        label: Dati del vecchio sito
-        type: object
-        fields:
-          - name: wordpress_id
-            label: ID WordPress
-            type: number
-          - name: url
-            label: URL originale
-            type: string
-        hidden: true
-        readonly: true
-  - name: courses
-    label: Corsi
-    description: Aggiungi titolo, testo e, se vuoi, un'immagine. I corsi pubblicati appaiono automaticamente nella pagina Corsi.
-    type: collection
-    path: content/courses
-    format: yaml
-    filename:
-      template: "{primary}.yaml"
-      field: create
-    operations:
-      create: true
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields:
-        - title
-        - status
-      search:
-        - title
-      sort:
-        - title
-    fields:
-      - *a4
-      - *a5
-      - name: body
-        label: Testo del corso
-        type: rich-text
-        required: true
-        options:
-          format: markdown
-          media: images
-      - name: image
-        label: Immagine
-        type: image
-        options: *a1
-      - name: image_alt
-        label: Descrizione immagine
-        type: string
-      - &pdfBlocks
-        name: inline_pdfs
-        label: PDF da mostrare in questo contenuto
-        description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
-        type: object
-        list: true
-        fields:
-          - name: document
-            label: Scegli un Documento PDF esistente
+            fields:
+              - name: image
+                label: Immagine
+                type: image
+                options: *a1
+                required: true
+              - name: alt
+                label: Descrizione per accessibilità
+                type: string
+                required: true
+              - name: caption
+                label: Didascalia
+                type: string
+            list: true
+          - name: documents
+            label: Allegati
             type: reference
             options:
               collection: documents
               value: "{path}"
               label: "{primary}"
-          - name: file
-            label: Oppure carica un PDF
-            type: file
+              multiple: true
+          - *pdfBlocks
+          - name: games
+            label: Partite collegate
+            type: reference
             options:
-              media: documents
-          - name: title
-            label: Titolo da mostrare
-            type: string
-            description: Obbligatorio solo se carichi un PDF direttamente.
-          - name: pages
-            label: Pagine da mostrare
-            type: string
-            description: "Vuoto = tutte. Esempio: 1,3-5."
-  - name: news
-    label: Notizie
-    description: Aggiungi una notizia senza modificare codice. Rimane in bozza finché scegli Pubblicato.
-    type: collection
-    path: content/news
-    format: yaml
-    filename:
-      template: "{primary}.yaml"
-      field: create
-    exclude:
-      - .gitkeep
-    operations:
-      create: true
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields:
-        - title
-        - status
-      search:
-        - title
-      sort:
-        - title
-    fields:
-      - *a4
-      - *a5
-      - name: date
-        label: Data pubblicazione
-        type: date
-        default: ""
-        options:
-          format: yyyy-MM-dd
-          time: false
-      - name: excerpt
-        label: Sommario
-        type: text
-      - &a10
-        name: cover
-        label: Immagine di copertina
-        type: object
+              collection: games
+              value: "{path}"
+              label: "{primary}"
+              multiple: true
+          - *a7
+          - *a9
+      - name: tournaments
+        label: Tornei
+        description: Sostituisce le tabelle TablePress; le pagine elenco leggono automaticamente questi record.
+        type: collection
+        path: content/tournaments
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        exclude:
+          - .gitkeep
+        operations:
+          create: true
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields:
+            - title
+            - status
+            - added_at
+            - start
+          search:
+            - title
+          sort:
+            - title
+            - added_at
+            - start
+          default:
+            sort: added_at
+            order: desc
         fields:
-          - *a2
-          - name: alt
-            label: Descrizione immagine
+          - *a4
+          - *a5
+          - *added_at
+          - name: category
+            label: Tipo
+            type: select
+            options:
+              values:
+                - elo
+                - grand-prix
+                - promozionali
+                - squadre
+            required: true
+          - name: start
+            label: Data inizio
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+              time: false
+          - name: end
+            label: Data fine
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+              time: false
+          - name: date_label
+            label: Data da mostrare (anche per date storiche incomplete)
             type: string
-      - name: categories
-        label: Categorie
-        type: reference
-        options:
-          collection: categories
-          value: "{path}"
-          label: "{primary}"
-          multiple: true
-      - name: body
-        label: Testo
-        type: rich-text
-        options:
-          format: markdown
-          media: images
-      - *a8
-      - name: documents
-        label: Allegati
-        type: reference
-        options:
-          collection: documents
-          value: "{path}"
-          label: "{primary}"
-          multiple: true
-      - *pdfBlocks
-      - name: games
-        label: Partite collegate
-        type: reference
-        options:
-          collection: games
-          value: "{path}"
-          label: "{primary}"
-          multiple: true
-      - *a7
-      - *a9
-  - name: tournaments
-    label: Tornei
-    description: Sostituisce le tabelle TablePress; le pagine elenco leggono automaticamente questi record.
-    type: collection
-    path: content/tournaments
-    format: yaml
-    filename:
-      template: "{primary}.yaml"
-      field: create
-    exclude:
-      - .gitkeep
-    operations:
-      create: true
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields:
-        - title
-        - status
-      search:
-        - title
-      sort:
-        - title
-    fields:
-      - *a4
-      - *a5
-      - name: category
-        label: Tipo
-        type: select
-        options:
-          values:
-            - elo
-            - grand-prix
-            - promozionali
-            - squadre
-        required: true
-      - name: start
-        label: Data inizio
-        type: date
-        default: ""
-        options:
-          format: yyyy-MM-dd
-          time: false
-      - name: end
-        label: Data fine
-        type: date
-        default: ""
-        options:
-          format: yyyy-MM-dd
-          time: false
-      - name: date_label
-        label: Data da mostrare (anche per date storiche incomplete)
-        type: string
-      - name: location
-        label: Luogo
-        type: string
-      - *a10
-      - name: body
-        label: Testo
-        type: rich-text
-        options:
-          format: markdown
-          media: images
-      - name: documents
-        label: Bandi, classifiche e documenti
-        type: reference
-        options:
-          collection: documents
-          value: "{path}"
-          label: "{primary}"
-          multiple: true
-      - *pdfBlocks
-      - name: links
-        label: Altri link
-        type: object
-        fields: *a3
-        list: true
-      - *a7
-      - *a9
-  - name: games
-    label: Partite
-    description: Visualizzazione delle mosse nel browser. Nessun motore scacchistico richiesto.
-    type: collection
-    path: content/games
-    format: yaml
-    filename:
-      template: "{primary}.yaml"
-      field: create
-    exclude:
-      - .gitkeep
-    operations:
-      create: true
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields:
-        - title
-        - status
-      search:
-        - title
-      sort:
-        - title
-    fields:
-      - *a4
-      - *a5
-      - name: date
-        label: Data partita
-        type: date
-        default: ""
-        options:
-          format: yyyy-MM-dd
-          time: false
-      - name: white
-        label: Bianco
-        type: string
-      - name: black
-        label: Nero
-        type: string
-      - name: result
-        label: Risultato
-        type: select
-        options:
-          values:
-            - 1-0
-            - 0-1
-            - 1/2-1/2
-            - "*"
-      - name: event
-        label: Evento
-        type: string
-      - name: pgn_file
-        label: Carica il PGN
-        type: file
-        options:
-          media: pgn
-        description: Usa questo campo oppure incolla il PGN sotto, mai entrambi.
-      - name: pgn_text
-        label: Oppure incolla il PGN
-        type: text
-      - name: orientation
-        label: Orientamento scacchiera
-        type: select
-        options:
-          values:
-            - white
-            - black
-        default: white
-      - name: body
-        label: Commento alla partita
-        type: rich-text
-        options:
-          format: markdown
-          media: images
-      - *pdfBlocks
-      - *a7
-      - *a9
-  - name: documents
-    label: Documenti
-    description: Archivio riutilizzabile nelle pagine e nei tornei.
-    type: collection
-    path: content/documents
-    format: yaml
-    filename:
-      template: "{primary}.yaml"
-      field: create
-    exclude:
-      - .gitkeep
-    operations:
-      create: true
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields:
-        - title
-        - status
-      search:
-        - title
-      sort:
-        - title
-    fields:
-      - *a4
-      - *a5
-      - name: file
-        label: Documento
-        type: file
-        required: true
-        options:
-          media: documents
-      - name: kind
-        label: Tipo
-        type: select
-        options:
-          values:
-            - bando
-            - classifica
-            - statuto
-            - verbale
-            - delibera
-            - safeguarding
-            - altro
-        default: altro
-      - name: date
-        label: Data documento
-        type: date
-        default: ""
-        options:
-          format: yyyy-MM-dd
-          time: false
-      - name: description
-        label: Descrizione
-        type: rich-text
-        options:
-          format: markdown
-          media: images
-      - *a7
-      - *a9
-  - name: categories
-    label: Categorie notizie
-    description: Categorie selezionabili nelle notizie.
-    type: collection
-    path: content/categories
-    format: yaml
-    filename:
-      template: "{primary}.yaml"
-      field: create
-    exclude:
-      - .gitkeep
-    operations:
-      create: true
-      rename: false
-      delete: false
-    view:
-      primary: title
-      fields:
-        - title
-      search:
-        - title
-      sort:
-        - title
-    fields:
-      - name: title
-        label: Nome
-        type: string
-        required: true
-      - name: description
-        label: Descrizione
-        type: text
-      - *a7
-  - name: club
-    label: Circolo e contatti
-    type: file
-    path: content/settings/club.yaml
-    format: yaml
-    fields:
-      - name: name
-        label: Nome del circolo
-        type: string
-      - *a2
-      - name: email
-        label: Email pubblica
-        type: string
-      - name: phone
-        label: Telefono pubblico
-        type: string
-      - name: administrative_address
-        label: Indirizzo sede amministrativa
-        type: string
-      - name: operational_address
-        label: Indirizzo sede operativa
-        type: string
-      - name: map_url
-        label: Link alla mappa
-        type: string
-      - name: map_embed_url
-        label: URL mappa incorporata
-        type: string
-        required: true
-        description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
-      - name: administrative_map_url
-        label: Link mappa sede amministrativa
-        type: string
-      - name: administrative_map_embed_url
-        label: URL mappa incorporata sede amministrativa
-        type: string
-        description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
-      - name: hours
-        label: Orari
-        type: object
-        fields:
-          - name: day
-            label: Giorno
+          - name: location
+            label: Luogo
             type: string
-          - name: hours
-            label: Orario
-            type: string
-        list: true
-      - name: hours_notice
-        label: Avviso sugli orari
-        type: rich-text
-        options:
-          format: markdown
-          media: images
-      - name: social
-        label: Link social
-        type: object
-        fields: *a3
-        list: true
-  - name: navigation
-    label: Menu e piè di pagina
-    type: file
-    path: content/settings/navigation.yaml
-    format: yaml
-    fields:
-      - name: menu
-        label: Voci del menu
-        type: object
-        fields:
-          - *a11
-          - *a12
-          - name: children
-            label: Sottomenu
+          - *a10
+          - name: body
+            label: Testo
+            type: rich-text
+            options:
+              format: markdown
+              media: images
+          - name: documents
+            label: Bandi, classifiche e documenti
+            type: reference
+            options:
+              collection: documents
+              value: "{path}"
+              label: "{primary}"
+              multiple: true
+          - *pdfBlocks
+          - name: links
+            label: Altri link
             type: object
             fields: *a3
             list: true
-        list: true
-      - name: footer
-        label: Testo piè di pagina
-        type: rich-text
-        options:
-          format: markdown
-          media: images
-      - name: footer_links
-        label: Link nel piè di pagina
-        type: object
-        fields: *a3
-        list: true
-  - name: appearance
-    label: Aspetto
-    type: file
-    path: content/settings/appearance.yaml
-    format: yaml
-    fields:
-      - name: primary_color
-        label: Colore principale
-        type: string
-        default: "#1f4037"
-        pattern: ^#[0-9a-fA-F]{6}$
-      - name: accent_color
-        label: Colore accento
-        type: string
-        default: "#b8860b"
-        pattern: ^#[0-9a-fA-F]{6}$
-      - name: favicon
-        label: Icona sito
-        type: image
-        options:
-          media: images
-  - name: site
-    label: Impostazioni sito
-    type: file
-    path: content/settings/site.yaml
-    format: yaml
-    fields:
-      - name: name
-        label: Nome del sito
-        type: string
-      - name: description
-        label: Descrizione generale
-        type: text
-      - name: url
-        label: Indirizzo pubblico del sito
-        type: string
-      - name: language
-        label: Lingua
-        type: string
-        default: it
-      - name: timezone
-        label: Fuso orario
-        type: string
-        default: Europe/Rome
-      - *a2
-      - name: redirects
-        label: Reindirizzamenti
-        type: object
+          - *a7
+          - *a9
+      - name: games
+        label: Partite
+        description: Visualizzazione delle mosse nel browser. Nessun motore scacchistico richiesto.
+        type: collection
+        path: content/games
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        exclude:
+          - .gitkeep
+        operations:
+          create: true
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields:
+            - title
+            - status
+            - added_at
+            - date
+          search:
+            - title
+          sort:
+            - title
+            - added_at
+            - date
+          default:
+            sort: added_at
+            order: desc
         fields:
-          - name: from
-            label: Vecchio percorso
+          - *a4
+          - *a5
+          - *added_at
+          - name: date
+            label: Data partita
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+              time: false
+          - name: white
+            label: Bianco
+            type: string
+          - name: black
+            label: Nero
+            type: string
+          - name: result
+            label: Risultato
+            type: select
+            options:
+              values:
+                - 1-0
+                - 0-1
+                - 1/2-1/2
+                - "*"
+          - name: event
+            label: Evento
+            type: string
+          - name: pgn_file
+            label: Carica il PGN
+            type: file
+            options:
+              media: pgn
+            description: Usa questo campo oppure incolla il PGN sotto, mai entrambi.
+          - name: pgn_text
+            label: Oppure incolla il PGN
+            type: text
+          - name: orientation
+            label: Orientamento scacchiera
+            type: select
+            options:
+              values:
+                - value: white
+                  label: Bianco
+                - value: black
+                  label: Nero
+            default: white
+          - *pdfBlocks
+          - *a7
+          - *a9
+      - name: documents
+        label: Documenti
+        description: Archivio riutilizzabile nelle pagine e nei tornei.
+        type: collection
+        path: content/documents
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        exclude:
+          - .gitkeep
+        operations:
+          create: true
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields:
+            - title
+            - status
+            - added_at
+            - date
+          search:
+            - title
+          sort:
+            - title
+            - added_at
+            - date
+          default:
+            sort: added_at
+            order: desc
+        fields:
+          - *a4
+          - *a5
+          - *added_at
+          - name: file
+            label: Documento
+            type: file
+            required: true
+            options:
+              media: documents
+          - name: kind
+            label: Tipo
+            type: select
+            options:
+              values:
+                - bando
+                - classifica
+                - statuto
+                - verbale
+                - delibera
+                - safeguarding
+                - altro
+            default: altro
+          - name: date
+            label: Data documento
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+              time: false
+          - *a7
+          - *a9
+  - name: site_structure
+    label: Organizzazione del sito
+    type: group
+    items:
+      - name: tournament_categories
+        label: "Tornei e competizioni: schede della home"
+        type: file
+        path: content/settings/tournament-categories.yaml
+        format: yaml
+        fields:
+          - name: heading
+            label: Titolo della sezione
             type: string
             required: true
-          - name: to
-            label: Nuovo percorso
+          - name: items
+            label: Schede dei tornei
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "Scheda {index}"
+            fields:
+              - name: title
+                label: Titolo
+                type: string
+                required: true
+              - *a2
+              - name: url
+                label: Destinazione della scheda
+                type: string
+                required: true
+      - name: categories
+        label: Categorie notizie
+        description: Categorie selezionabili nelle notizie.
+        type: collection
+        path: content/categories
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        exclude:
+          - .gitkeep
+        operations:
+          create: true
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields:
+            - title
+          search:
+            - title
+          sort:
+            - title
+        fields:
+          - name: title
+            label: Nome
             type: string
             required: true
-        list: true
+          - name: description
+            label: Descrizione
+            type: text
+          - *a7
+      - name: navigation
+        label: Menu e piè di pagina
+        type: file
+        path: content/settings/navigation.yaml
+        format: yaml
+        fields:
+          - name: menu
+            label: Voci del menu
+            type: object
+            fields:
+              - *a11
+              - *a12
+              - name: children
+                label: Sottomenu
+                type: object
+                fields: *a3
+                list: true
+            list: true
+          - name: footer
+            label: Testo piè di pagina
+            type: rich-text
+            options:
+              format: markdown
+              media: images
+          - name: footer_links
+            label: Link nel piè di pagina
+            type: object
+            fields: *a3
+            list: true
+      - name: appearance
+        label: Aspetto
+        type: file
+        path: content/settings/appearance.yaml
+        format: yaml
+        fields:
+          - name: primary_color
+            label: Colore principale
+            type: string
+            default: "#1f4037"
+            pattern: ^#[0-9a-fA-F]{6}$
+          - name: accent_color
+            label: Colore accento
+            type: string
+            default: "#b8860b"
+            pattern: ^#[0-9a-fA-F]{6}$
+          - name: favicon
+            label: Icona sito
+            type: image
+            options:
+              media: images
 settings:
+  hide: true
   content:
     merge: false
+

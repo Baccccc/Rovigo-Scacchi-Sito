@@ -1,0 +1,37 @@
+title: 1° Consiglio Direttivo 2022 - 2024
+status: published
+sections:
+  - type: text
+    body: 1° Consiglio 2022 - 2024
+  - type: people
+    heading: Il nostro consiglio direttivo
+    people:
+      - name: Stefano Zanirato
+        role: Presidente
+        image: /media/images/2024/Zani-per-sito.jpg
+      - name: Ermanno Benà
+        role: Vice Presidente
+        image: /media/images/2024/Ermanno.jpg
+      - name: Fabio Zerba
+        role: Segretario
+        image: /media/images/2024/zerga.jpg
+      - name: Nicola Aliberti
+        role: Consigliere
+        image: /media/images/2024/Nicola.jpg
+      - name: Giovannino Landi
+        role: Consigliere
+        image: /media/images/2024/Giovannino-Landi.jpg
+      - name: Michele Rizzo
+        role: Consigliere
+        image: /media/images/2024/Michele.jpg
+      - name: Graziano Rosina
+        role: Tesoriere
+        image: /media/images/2024/Graziano.jpg
+  - type: text
+    body: "**[2° Consiglio 2022-2024](/consiglio/)** · **[Consiglio
+      2020-2021](/consiglio-direttivo-2020-2021/)**"
+seo:
+  noindex: false
+legacy:
+  wordpress_id: 2614
+  url: https://rovigoscacchi.it/consiglio-direttivo-1-consiglio/

@@ -2,11 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse,stringify } from 'yaml';
 import { config,validateRecord,publicUrl,isPublished } from '../scripts/cms-contract.mjs';
-import { contentPdfs } from '../scripts/build-site.mjs';
+import { contentPdfs, galleryPhotos, courseCard, courseAttachments } from '../scripts/build-site.mjs';
 const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
 test('Salvataggio completo: i campi svuotati non devono riapparire con il merge',()=>{
   // Regression observed on the hosted CMS: empty pgn_text was omitted and merge restored it.
   assert.equal(config.settings.content.merge,false);
+});
+test('Le etichette delle sezioni e dei capitoli non mostrano oggetti grezzi nel CMS',()=>{
+  const sections=config.content.find(item=>item.name==='home').fields.find(field=>field.name==='sections');
+  const history=sections.blocks.find(block=>block.name==='history');
+  assert.equal(sections.list.collapsible.summary,'Sezione {index}');
+  assert.equal(history.fields.find(field=>field.name==='chapters').list.collapsible.summary,'Capitolo {index}');
 });
 test('Nuovo articolo, modifica titolo, salvataggio: URL stabile senza codice',()=>{
   const filename='torneo-di-prova.yaml';
@@ -21,15 +27,29 @@ test('Bozze e archivi esclusi dalla pubblicazione',()=>{
   for(const status of ['draft','archived',undefined]) assert.equal(isPublished({status}),false);
   assert.equal(isPublished(news),true);
 });
+test('Un corso ha URL stabile, card sintetica e allegati separati dal testo completo',()=>{
+  const course={title:'Scacchi per principianti',status:'published',excerpt:'Regole e prime partite.',body:'Testo lungo del corso.',when:'Venerdì alle 18:30',where:'Sala civica',image:'/media/images/2026/foto.jpg',image_alt:'Giocatori alla scacchiera',attachments:[{title:'Locandina',file:'/media/documents/2026/locandina.pdf'}],_url:'/corsi/principianti/'};
+  const {_url,...editableCourse}=course;
+  validateRecord('courses',editableCourse);
+  assert.equal(publicUrl('courses','principianti.yaml'),course._url);
+  const card=courseCard(course);
+  assert.match(card,/Regole e prime partite/);
+  assert.match(card,/Venerdì alle 18:30/);
+  assert.match(card,/Sala civica/);
+  assert.match(card,/href="\/corsi\/principianti\/"/);
+  assert.doesNotMatch(card,/Testo lungo del corso|locandina.pdf/);
+  assert.match(courseAttachments(course),/locandina.pdf/);
+  assert.throws(()=>validateRecord('courses',{...editableCourse,image:undefined}),/richiede.*immagine/);
+});
 test('PGN da file e PGN incollato; rifiuta ambiguità e partite vuote pubblicate',()=>{
   const game={title:'Partita prova',status:'published',pgn_text:'[Event "Prova"]\n\n1. e4 e5 2. Nf3 *'};
   validateRecord('games',game);
-  validateRecord('games',{title:game.title,status:'published',pgn_file:'/wp-content/uploads/prova.pgn'});
-  assert.throws(()=>validateRecord('games',{...game,pgn_file:'/wp-content/uploads/prova.pgn'}),/non entrambi/);
+  validateRecord('games',{title:game.title,status:'published',pgn_file:'/media/pgn/2026/prova.pgn'});
+  assert.throws(()=>validateRecord('games',{...game,pgn_file:'/media/pgn/2026/prova.pgn'}),/non entrambi/);
   assert.throws(()=>validateRecord('games',{title:game.title,status:'published'}),/richiede un PGN/);
 });
 test('Blocchi riordinabili con dati conservati; blocchi ignoti rifiutati',()=>{
-  const sections=[{type:'text',heading:'Una sezione',body:'Contenuto modificabile'},{type:'gallery',images:[{image:'/wp-content/uploads/foto.jpg',alt:'Scacchiera'}]}];
+  const sections=[{type:'text',heading:'Una sezione',body:'Contenuto modificabile'},{type:'gallery',images:[{image:'/media/images/2026/foto.jpg',alt:'Scacchiera',added_on:'2026-10-15'}]}];
   const page={title:'Pagina prova',status:'draft',sections};
   validateRecord('pages',page);page.sections.reverse();
   assert.deepEqual(parse(stringify(page)).sections,page.sections);
@@ -39,9 +59,20 @@ test('La mappa resta editabile nel CMS e accetta solo un URL embed Google Maps',
   const embed='https://maps.google.com/maps?q=Piazza%20XX%20Settembre%203%2C%20Rovigo&output=embed';
   validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:embed});
   validateRecord('pages',{title:'Orari',status:'published',sections:[{type:'contact',show_map_link:true,map_location:'administrative',hours_intro:'Il gioco libero si svolge in sede.'}]});
-  validateRecord('home',{title:'Home',status:'published',sections:[{type:'map',heading:'Dove giochiamo'}]});
+  validateRecord('home',{title:'Home',status:'published',sections:[{type:'map',heading:'Dove giochiamo',map_location:'administrative'}]});
   assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
   assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
+});
+test('La home usa soltanto le foto della pagina Galleria, dalla più recente',()=>{
+  const context={
+    collections:{pages:[{_url:'/galleria/',status:'published',sections:[{type:'gallery',images:[
+      {image:'/media/images/2024/galleria/vecchia.jpg',alt:'Foto vecchia',added_on:'2024-09-01'},
+      {image:'/media/images/2026/galleria/nuova.jpg',alt:'Foto nuova',added_on:'2026-07-01'}
+    ]}]}]},
+    settings:{site:{redirects:[]}}
+  };
+  assert.deepEqual(galleryPhotos(context).map(photo=>photo.alt),['Foto nuova','Foto vecchia']);
+  assert.throws(()=>validateRecord('pages',{title:'Galleria',status:'published',sections:[{type:'gallery',images:[{image:'/media/images/2026/nuova.jpg',alt:'Foto'}]}]}),/added_on/);
 });
 test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
   const file='content/games/prova.yaml';
@@ -50,17 +81,17 @@ test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
 });
 test('URL pericolosi, traversal media e HTML WordPress rifiutati',()=>{
   assert.throws(()=>validateRecord('site',{url:'javascript:alert(1)'}),/URL/);
-  assert.throws(()=>validateRecord('games',{title:'Prova',status:'draft',pgn_file:'/wp-content/uploads/../../../../secret.pgn'}),/fuori/);
+  assert.throws(()=>validateRecord('games',{title:'Prova',status:'draft',pgn_file:'/media/pgn/../../../../secret.pgn'}),/fuori/);
   assert.throws(()=>validateRecord('news',{...news,body:'[table id=2 /]'}),/shortcode/);
 });
 test('Campi obbligatori, date, tipi e copertine verificati',()=>{
   assert.throws(()=>validateRecord('news',{...news,title:''}),/obbligatorio/);
   assert.throws(()=>validateRecord('news',{...news,date:'2026-02-30'}),/Data/);
-  assert.throws(()=>validateRecord('news',{...news,cover:{image:'/wp-content/uploads/foto.jpg'}}),/copertina/);
+  assert.throws(()=>validateRecord('news',{...news,cover:{image:'/media/images/2026/foto.jpg'}}),/copertina/);
   assert.throws(()=>validateRecord('pages',{title:'P',status:'draft',sections:[{type:'news_list',limit:0}]}),/intervallo/);
 });
 test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>{
-  const file='/wp-content/uploads/classifica.pdf';
+  const file='/media/documents/2026/classifica.pdf';
   const document='content/documents/classifica.yaml';
   const records=new Map([[document,{title:'Classifica finale',status:'published',file}]]);
   const tournament={title:'Torneo prova',status:'draft',category:'elo',inline_pdfs:[{document,pages:'1,3-5'}]};
@@ -83,11 +114,11 @@ test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>
   assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'5-3'}]}),/Intervallo/);
   assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',document,file}]}),/oppure/);
   assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{file}]}),/titolo/);
-  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file:'/wp-content/uploads/classifica.jpg'}]}),/Estensione non consentita|PDF/);
-  assert.throws(()=>validateRecord('tournaments',tournament,{records:new Map([[document,{title:'Testo',status:'published',file:'/wp-content/uploads/testo.doc'}]])}),/deve essere un PDF/);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file:'/media/documents/2026/classifica.jpg'}]}),/Estensione non consentita|PDF/);
+  assert.throws(()=>validateRecord('tournaments',tournament,{records:new Map([[document,{title:'Testo',status:'published',file:'/media/documents/2026/testo.doc'}]])}),/deve essere un PDF/);
 });
 test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso spazio URL',()=>{
   assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));
   assert.throws(()=>publicUrl('pages','home.yaml'),/riservato/);
-  for(const c of config.content.filter(c=>c.type==='collection')) assert.equal(c.operations.rename,false);
+  for(const name of ['pages','pages_club','pages_activities','pages_legal']) { const c=config.content.find(entry=>entry.name===name); assert.equal(c.operations.rename,true); assert.equal(c.operations.delete,true); }
 });

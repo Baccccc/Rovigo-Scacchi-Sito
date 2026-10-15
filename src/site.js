@@ -24,6 +24,18 @@ if (header && hero) {
   addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
   addEventListener('resize', scheduleHeaderUpdate);
 }
+document.querySelectorAll('[data-external-embed]').forEach(container => {
+  container.querySelector('[data-load-embed]')?.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = container.dataset.src;
+    iframe.title = container.dataset.title;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    if (container.dataset.kind === 'video') iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    container.replaceChildren(iframe);
+  });
+});
 
 const homeSections = document.querySelectorAll('.page-home main > .content-section');
 if (homeSections.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

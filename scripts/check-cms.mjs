@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { z } from 'zod';
-import { config, root, checkContent } from './cms-contract.mjs';
+import { config, rawConfig, root, checkContent } from './cms-contract.mjs';
 // Execute the actual upstream schema, with only its UI registry import replaced.
 const source = fs.readFileSync(path.join(root,'vendor/pages-cms/config-schema.ts'),'utf8');
 const registry = fs.readFileSync(path.join(root,'vendor/pages-cms/registry.ts'),'utf8');
@@ -12,7 +12,7 @@ const adapted = source.replace('import { z } from "zod";','').replace('import { 
 if(adapted===source || /\bimport\s/.test(adapted)) throw new Error('Review schema adapter');
 const js = ts.transpileModule(adapted,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
 const schema = new Function('z','fieldTypes',js)(z,fieldTypes);
-const result = schema.safeParse(config);
+const result = schema.safeParse(rawConfig);
 if(!result.success) throw new Error(JSON.stringify(result.error.issues,null,2));
 // Validate raw config: upstream Zod strips options, so never use its parsed output as data.
 function fields(list) {

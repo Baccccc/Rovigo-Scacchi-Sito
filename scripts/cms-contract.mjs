@@ -3,7 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, stringify } from 'yaml';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const config = parse(fs.readFileSync(path.join(root,'.pages.yml'),'utf8'));
+export const rawConfig = parse(fs.readFileSync(path.join(root,'.pages.yml'),'utf8'));
+const flattenContent = entries => entries.flatMap(entry => entry.type === 'group' ? flattenContent(entry.items) : [entry]);
+export const config = { ...rawConfig, content: flattenContent(rawConfig.content) };
 const fail = (at,message) => { throw new Error(`${at}: ${message}`); };
 const empty = v => v === undefined || v === null || v === '';
 const pathWithin = (base,relative) => {
@@ -78,14 +80,20 @@ function validateValue(f,value,at,context) {
 export function publicUrl(collection,filename) {
   const slug = path.basename(filename,'.yaml');
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(filename,'Nome file non valido: usare minuscole e trattini');
-  if(collection==='pages' || collection==='news') {
+  if(collection.startsWith('pages') || collection==='news') {
     if(['index','home','corsi','partite','tornei','documenti','404','robots','sitemap'].includes(slug)) fail(filename,'Percorso riservato');
     return `/${slug}/`;
   }
-  return ({games:'/partite/',tournaments:'/tornei/',documents:'/documenti/'})[collection]?.concat(slug,'/') ?? null;
+  return ({courses:'/corsi/',games:'/partite/',tournaments:'/tornei/',documents:'/documenti/'})[collection]?.concat(slug,'/') ?? null;
 }
 export function isPublished(record) { return record.status==='published'; }
 export function validateRecord(name,data,context={}) {
+  if(name==='site') {
+    if(!data || typeof data!=='object' || Array.isArray(data)) fail('site','Impostazioni tecniche non valide');
+    if(data.url) validateValue({name:'url',type:'string'},data.url,'site.url',context);
+    if(data.redirects && (!Array.isArray(data.redirects) || data.redirects.some(rule=>!/^\/(?!\/)[^\s]*$/.test(rule.from) || !/^\/(?!\/)[^\s]*$/.test(rule.to)))) fail('site.redirects','Percorso di reindirizzamento non valido');
+    return data;
+  }
   const schema = config.content.find(c=>c.name===name);
   if(!schema) fail(name,'Raccolta non prevista');
   validateFields(schema.fields,data,name,{...context,published:isPublished(data)});
@@ -96,6 +104,7 @@ export function validateRecord(name,data,context={}) {
   }
   if(name==='news' && isPublished(data) && (!data.date || !data.body)) fail(name,'Una notizia pubblicata richiede data e testo');
   if(name==='courses' && data.image && !data.image_alt) fail(name,'Inserire la descrizione immagine del corso');
+  if(name==='courses' && isPublished(data) && (!data.excerpt || !data.body || !data.image)) fail(name,'Un corso pubblicato richiede descrizione breve, testo completo e immagine');
   if(name==='tournaments' && data.start && data.end && data.end<data.start) fail(name,'Fine precedente all’inizio');
   const pageSelection = (value,at) => {
     if(!value) return;
@@ -143,5 +152,8 @@ export function checkContent() {
     }
   }
   for(const {c,data} of entries) validateRecord(c.name,data,{records,checkFiles:true});
+  const site = parse(fs.readFileSync(path.join(root,'content/settings/site.yaml'),'utf8'));
+  if(!site?.name || !site?.url || !site?.timezone || !Array.isArray(site.redirects)) fail('site','Impostazioni tecniche del sito incomplete');
+  validateRecord('site',site);
   return entries.length;
 }
