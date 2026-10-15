@@ -1,66 +1,37 @@
-{
-  "title": "Consiglio Direttivo",
-  "status": "published",
-  "sections": [
-    {
-      "type": "text",
-      "body": "2° Consiglio 2022-2024"
-    },
-    {
-      "type": "people",
-      "heading": "Il nostro consiglio direttivo",
-      "people": [
-        {
-          "name": "Stefano Zanirato",
-          "role": "Presidente",
-          "image": "/media/images/2024/Zani-per-sito.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Ermanno Benà",
-          "role": "Vice Presidente",
-          "image": "/media/images/2024/Ermanno.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Fabio Zerba",
-          "role": "Segretario",
-          "image": "/media/images/2024/zerga.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Nicola Aliberti",
-          "role": "Consigliere",
-          "image": "/media/images/2024/Nicola.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Riccardo Pigato",
-          "role": "Consigliere",
-          "image": "/media/images/2024/Riccardo-Pigato.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Michele Rizzo",
-          "role": "Consigliere",
-          "image": "/media/images/2024/Michele.jpg",
-          "alt": ""
-        },
-        {
-          "name": "Graziano Rosina",
-          "role": "Tesoriere",
-          "image": "/media/images/2024/Graziano.jpg",
-          "alt": ""
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "body": "[**1° Consiglio 2022-2024**](/consiglio-direttivo-1-consiglio/) · [**Consiglio 2020-2021**](/consiglio-direttivo-2020-2021/)"
-    }
-  ],
-  "legacy": {
-    "wordpress_id": 2450,
-    "url": "https://rovigoscacchi.it/consiglio/"
-  }
-}
+title: 2° Consiglio 2022-2024
+status: published
+sections:
+  - type: text
+    body: 2° Consiglio 2022-2024
+  - type: people
+    heading: Il nostro consiglio direttivo
+    people:
+      - name: Stefano Zanirato
+        role: Presidente
+        image: /media/images/2024/Zani-per-sito.jpg
+      - name: Ermanno Benà
+        role: Vice Presidente
+        image: /media/images/2024/Ermanno.jpg
+      - name: Fabio Zerba
+        role: Segretario
+        image: /media/images/2024/zerga.jpg
+      - name: Nicola Aliberti
+        role: Consigliere
+        image: /media/images/2024/Nicola.jpg
+      - name: Riccardo Pigato
+        role: Consigliere
+        image: /media/images/2024/Riccardo-Pigato.jpg
+      - name: Michele Rizzo
+        role: Consigliere
+        image: /media/images/2024/Michele.jpg
+      - name: Graziano Rosina
+        role: Tesoriere
+        image: /media/images/2024/Graziano.jpg
+  - type: text
+    body: "**[1° Consiglio 2022-2024](/consiglio-direttivo-1-consiglio/)** ·
+      **[Consiglio 2020-2021](/consiglio-direttivo-2020-2021/)**"
+seo:
+  noindex: false
+legacy:
+  wordpress_id: 2450
+  url: https://rovigoscacchi.it/consiglio/
