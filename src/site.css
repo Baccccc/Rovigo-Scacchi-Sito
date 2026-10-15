@@ -399,10 +399,11 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .course-facts dd{margin:0;line-height:1.45}
 .course-card .text-link{margin-top:auto}
 .article-course{max-width:1000px}
-.article-course .article-header{max-width:780px;margin:20px auto 34px}
+.article-course .article-header{max-width:none;margin:20px 0 34px}
 .article-course .article-header h1{margin:0 0 18px;font-size:clamp(2.6rem,5vw,4.7rem);line-height:1.07}
 .article-course .article-cover{display:block;width:100%;max-height:550px;object-fit:cover}
-.article-course>.course-facts,.article-course>.prose,.course-attachments{max-width:780px;margin-left:auto;margin-right:auto}
+/* Title, facts and text share the cover image's edges. */
+.article-course>.course-facts,.article-course>.prose,.course-attachments{max-width:none;margin-left:0;margin-right:0}
 .article-course>.course-facts{gap:16px;padding:24px 0;border-block:1px solid var(--line)}
 .course-back-link{display:inline-block;margin-bottom:18px;color:var(--ink);text-decoration:none}
 .course-back-link:hover{text-decoration:underline}
