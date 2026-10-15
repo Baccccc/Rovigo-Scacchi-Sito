@@ -205,7 +205,7 @@ function renderBlock(block, context, options = {}) {
       const record = recordLink(block.game, context);
       return record ? `<section class="${sectionClass}">${title}${gameViewer(record)}</section>` : '';
     }
-    case 'contact': return `<section class="${sectionClass}">${title}${contactDetails(context.settings.club, block.show_map_link)}</section>`;
+    case 'contact': return `<section class="${sectionClass}">${title}${contactDetails(context.settings.club, block.show_map_link, block.map_location, block.hours_intro)}</section>`;
     case 'table': return `<section class="${sectionClass}">${title}<div class="table-scroll"><table><thead><tr>${(block.columns || []).map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join('')}</tr></thead><tbody>${(block.rows || []).map(row => `<tr>${(row.cells || []).map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
     case 'video': {
       const src = safeUrl(block.file || block.url);
@@ -216,12 +216,18 @@ function renderBlock(block, context, options = {}) {
   }
 }
 
-function contactDetails(club, showMap) {
-  const embedded = showMap && safeUrl(club.map_embed_url);
-  const directions = showMap && safeUrl(club.map_url);
-  const location = `<section class="contact-location"><h3>Sede</h3>${club.administrative_address ? `<h4>Sede amministrativa</h4><p>${escapeHtml(club.administrative_address)}</p>` : ''}${club.operational_address ? `<h4>Sede operativa</h4><p>${escapeHtml(club.operational_address)}</p>` : ''}${embedded ? `<div class="map-frame"><iframe src="${attr(embedded)}" title="Mappa della sede operativa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ''}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : ''}</section>`;
+function contactDetails(club, showMap, mapLocation = 'operational', hoursIntro = '') {
+  const administrative = mapLocation === 'administrative';
+  const embedded = showMap && safeUrl(administrative ? club.administrative_map_embed_url : club.map_embed_url);
+  const directions = showMap && safeUrl(administrative ? club.administrative_map_url : club.map_url);
+  const map = embedded ? `<div class="map-frame"><iframe src="${attr(embedded)}" title="Mappa della sede ${administrative ? 'amministrativa' : 'operativa'}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : '';
+  const mapLink = directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : '';
+  const address = (kind, label, value) => value ? `<h4>${label}</h4><p>${escapeHtml(value)}</p>${(administrative ? kind === 'administrative' : kind === 'operational') ? map + mapLink : ''}` : '';
+  const operationalAddress = address('operational', 'Sede operativa', club.operational_address);
+  const administrativeAddress = address('administrative', 'Sede amministrativa', club.administrative_address);
+  const location = `<section class="contact-location"><h3>Sede</h3>${administrative ? operationalAddress + administrativeAddress : administrativeAddress + operationalAddress}</section>`;
   const contacts = `<section class="contact-person"><h3>Contatti</h3>${club.email ? `<p><a href="mailto:${attr(club.email)}">${escapeHtml(club.email)}</a></p>` : ''}${club.phone ? `<p><a href="tel:${attr(club.phone.replace(/[^+\d]/g, ''))}">${escapeHtml(club.phone)}</a></p>` : ''}${club.social?.length ? `<ul>${club.social.map(item => `<li>${link(item)}</li>`).join('')}</ul>` : ''}</section>`;
-  const hours = club.hours?.length ? `<section class="contact-hours"><h3>Orari</h3><dl>${club.hours.map(item => `<div><dt>${escapeHtml(item.day)}</dt><dd>${escapeHtml(item.hours)}</dd></div>`).join('')}</dl>${club.hours_notice ? `<div class="prose">${markdown(club.hours_notice)}</div>` : ''}</section>` : '';
+  const hours = club.hours?.length ? `<section class="contact-hours"><h3>Orari</h3><dl>${club.hours.map(item => `<div><dt>${escapeHtml(item.day)}</dt><dd>${escapeHtml(item.hours)}</dd></div>`).join('')}</dl>${hoursIntro ? `<p class="hours-intro">${escapeHtml(hoursIntro)}</p>` : ''}${club.hours_notice ? `<div class="prose">${markdown(club.hours_notice)}</div>` : ''}</section>` : '';
   return `<div class="contact-grid"><div class="contact-stack">${location}${contacts}</div>${hours}</div>`;
 }
 function videoEmbed(url, caption) {
