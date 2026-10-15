@@ -35,6 +35,10 @@
       "url": "/orari-del-circolo/"
     },
     {
+      "label": "Corsi",
+      "url": "/corsi/"
+    },
+    {
       "label": "Attività",
       "url": "/attivita/",
       "children": [

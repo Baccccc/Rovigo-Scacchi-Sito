@@ -118,6 +118,18 @@ content:
                 options:
                   format: markdown
                   media: images
+              - name: link
+                label: Pulsante
+                type: object
+                fields:
+                  - name: label
+                    label: Testo del link
+                    type: string
+                    required: true
+                  - name: url
+                    label: Destinazione
+                    type: string
+                    required: true
           - name: history
             label: Storia del circolo
             fields:
@@ -534,6 +546,45 @@ content:
             type: string
         hidden: true
         readonly: true
+  - name: courses
+    label: Corsi
+    description: Aggiungi titolo, testo e, se vuoi, un'immagine. I corsi pubblicati appaiono automaticamente nella pagina Corsi.
+    type: collection
+    path: content/courses
+    format: yaml
+    filename:
+      template: "{primary}.yaml"
+      field: create
+    operations:
+      create: true
+      rename: false
+      delete: false
+    view:
+      primary: title
+      fields:
+        - title
+        - status
+      search:
+        - title
+      sort:
+        - title
+    fields:
+      - *a4
+      - *a5
+      - name: body
+        label: Testo del corso
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          media: images
+      - name: image
+        label: Immagine
+        type: image
+        options: *a1
+      - name: image_alt
+        label: Descrizione immagine
+        type: string
   - name: news
     label: Notizie
     description: Aggiungi una notizia senza modificare codice. Rimane in bozza finché scegli Pubblicato.

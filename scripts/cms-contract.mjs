@@ -79,7 +79,7 @@ export function publicUrl(collection,filename) {
   const slug = path.basename(filename,'.yaml');
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(filename,'Nome file non valido: usare minuscole e trattini');
   if(collection==='pages' || collection==='news') {
-    if(['index','home','partite','tornei','documenti','404','robots','sitemap'].includes(slug)) fail(filename,'Percorso riservato');
+    if(['index','home','corsi','partite','tornei','documenti','404','robots','sitemap'].includes(slug)) fail(filename,'Percorso riservato');
     return `/${slug}/`;
   }
   return ({games:'/partite/',tournaments:'/tornei/',documents:'/documenti/'})[collection]?.concat(slug,'/') ?? null;
@@ -95,6 +95,7 @@ export function validateRecord(name,data,context={}) {
     if(data.pgn_text && !/\[Event\s+"[^"\n]*"\]/.test(data.pgn_text)) fail(name,'Intestazione Event PGN mancante');
   }
   if(name==='news' && isPublished(data) && (!data.date || !data.body)) fail(name,'Una notizia pubblicata richiede data e testo');
+  if(name==='courses' && data.image && !data.image_alt) fail(name,'Inserire la descrizione immagine del corso');
   if(name==='tournaments' && data.start && data.end && data.end<data.start) fail(name,'Fine precedente all’inizio');
   const pageSelection = (value,at) => {
     if(!value) return;
