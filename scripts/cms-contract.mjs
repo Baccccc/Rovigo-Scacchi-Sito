@@ -84,7 +84,7 @@ export function publicUrl(collection,filename) {
     if(['index','home','corsi','partite','tornei','documenti','404','robots','sitemap'].includes(slug)) fail(filename,'Percorso riservato');
     return `/${slug}/`;
   }
-  return ({games:'/partite/',tournaments:'/tornei/',documents:'/documenti/'})[collection]?.concat(slug,'/') ?? null;
+  return ({courses:'/corsi/',games:'/partite/',tournaments:'/tornei/',documents:'/documenti/'})[collection]?.concat(slug,'/') ?? null;
 }
 export function isPublished(record) { return record.status==='published'; }
 export function validateRecord(name,data,context={}) {
@@ -104,6 +104,7 @@ export function validateRecord(name,data,context={}) {
   }
   if(name==='news' && isPublished(data) && (!data.date || !data.body)) fail(name,'Una notizia pubblicata richiede data e testo');
   if(name==='courses' && data.image && !data.image_alt) fail(name,'Inserire la descrizione immagine del corso');
+  if(name==='courses' && isPublished(data) && (!data.excerpt || !data.body || !data.image)) fail(name,'Un corso pubblicato richiede descrizione breve, testo completo e immagine');
   if(name==='tournaments' && data.start && data.end && data.end<data.start) fail(name,'Fine precedente all’inizio');
   const pageSelection = (value,at) => {
     if(!value) return;

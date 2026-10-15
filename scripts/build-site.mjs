@@ -122,6 +122,17 @@ export function contentPdfs(record, context) {
 function newsCard(record, context) {
   return `<article class="entry-card">${image(record.cover?.image, record.cover?.alt || '', 'entry-card-image')}<div class="entry-card-body"><time datetime="${attr(record.date || '')}">${dateIt(record.date, context.settings.site.timezone)}</time><h3><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h3>${record.excerpt ? `<p>${escapeHtml(record.excerpt)}</p>` : ''}<a class="text-link" href="${attr(record._url)}">Leggi la notizia <span aria-hidden="true">↗</span></a></div></article>`;
 }
+function courseFacts(record) {
+  if (!record.when && !record.where) return '';
+  return `<dl class="course-facts">${record.when ? `<div><dt>Quando</dt><dd>${escapeHtml(record.when)}</dd></div>` : ''}${record.where ? `<div><dt>Dove</dt><dd>${escapeHtml(record.where)}</dd></div>` : ''}</dl>`;
+}
+export function courseCard(record) {
+  return `<article class="course-card">${record.image ? `<a class="course-card-image-link" href="${attr(record._url)}">${image(record.image, record.image_alt, 'course-card-image')}</a>` : '<div class="course-card-image course-card-image-fallback" aria-hidden="true">♞</div>'}<div class="course-card-body"><h2><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h2>${record.excerpt ? `<p class="course-excerpt">${escapeHtml(record.excerpt)}</p>` : ''}${courseFacts(record)}<a class="text-link" href="${attr(record._url)}">Scopri il corso <span aria-hidden="true">↗</span></a></div></article>`;
+}
+export function courseAttachments(record) {
+  if (!record.attachments?.length) return '';
+  return `<section class="course-attachments"><h2>Allegati</h2><ul class="document-list">${record.attachments.map(item => `<li class="document-item"><div><h3>${escapeHtml(item.title)}</h3></div><a class="text-link" href="${attr(item.file)}" download>Scarica il file <span aria-hidden="true">↗</span></a></li>`).join('')}</ul></section>`;
+}
 function tournamentCard(record, context) {
   const date = record.date_label || dateIt(record.start, context.settings.site.timezone);
   return `<article class="entry-card"><div class="entry-card-body"><span class="item-kind">${escapeHtml(record.category || 'Torneo')}</span><h3><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h3>${date ? `<p>${escapeHtml(date)}</p>` : ''}${record.location ? `<p>${escapeHtml(record.location)}</p>` : ''}<a class="text-link" href="${attr(record._url)}">Dettagli torneo <span aria-hidden="true">↗</span></a></div></article>`;
@@ -415,18 +426,22 @@ export function buildSite() {
     pages.push({ url, title, date, noindex: Boolean(record.seo?.noindex) });
   };
   const home = settings.home;
+  const courses = published(collections.courses);
   const heroButtons = `${link(home.hero_primary_link, 'button button-dark')}${link(home.hero_visit_link, 'button button-outline')}`;
   const heroActions = heroButtons ? `<div class="hero-actions">${heroButtons}</div>` : '';
   const clubName = settings.site.name || settings.club.name || 'Circolo Scacchistico Rodigino';
-  add('/', home.title, layout({ title: home.title, url: '/', record: home, context, body: `<section class="home-intro"><div class="container hero-inner"><p class="hero-side-name">${escapeHtml(clubName)}</p><h1>${escapeHtml(home.title)}</h1>${heroActions}</div></section>${(home.sections || []).map((block, index) => renderBlock(block, context, { home: true, homeLead: index === 0 && block.type === 'image_text' })).join('')}` }), home);
+  const homeSections = (home.sections || []).filter(block => courses.length || !(block.type === 'text' && block.link?.url === '/corsi/'));
+  add('/', home.title, layout({ title: home.title, url: '/', record: home, context, body: `<section class="home-intro"><div class="container hero-inner"><p class="hero-side-name">${escapeHtml(clubName)}</p><h1>${escapeHtml(home.title)}</h1>${heroActions}</div></section>${homeSections.map((block, index) => renderBlock(block, context, { home: true, homeLead: index === 0 && block.type === 'image_text' })).join('')}` }), home);
   for (const page of published(collections.pages)) {
     const body = `${pageHeader(page.title)}${(page.sections || []).map(block => renderBlock(block, context, { pageUrl: page._url })).join('')}`;
     add(page._url, page.title, layout({ title: page.title, url: page._url, record: page, context, body }), page);
   }
-  const courses = published(collections.courses);
-  const courseCards = courses.map(course => `<article class="course-card">${image(course.image, course.image_alt || '', 'course-card-image')}<div class="course-card-body"><h2>${escapeHtml(course.title)}</h2><div class="prose">${markdown(course.body)}</div>${course.inline_pdfs?.length ? `<details class="course-pdf-details"><summary>Mostra i PDF del corso</summary>${contentPdfs(course, context)}</details>` : ''}</div></article>`).join('');
-  const coursesBody = `${pageHeader('Corsi')}${courses.length ? `<section class="content-section container"><div class="course-grid">${courseCards}</div></section>` : '<section class="content-section container courses-coming-soon"><h2>Prossimamente</h2><p>Stiamo preparando le informazioni sui corsi. Torna a trovarci presto.</p></section>'}`;
+  const coursesBody = `${pageHeader('Corsi')}${courses.length ? `<section class="content-section container"><div class="course-grid">${courses.map(courseCard).join('')}</div></section>` : '<section class="content-section container courses-coming-soon"><h2>Non ci sono ancora corsi pubblicati</h2><p>Stiamo preparando le informazioni sui prossimi corsi. Torna a trovarci presto.</p></section>'}`;
   add('/corsi/', 'Corsi', layout({ title: 'Corsi', url: '/corsi/', context, body: coursesBody }));
+  for (const course of courses) {
+    const body = `<article class="container article article-course"><a class="course-back-link" href="/corsi/">← Tutti i corsi</a><header class="article-header"><h1>${escapeHtml(course.title)}</h1>${course.excerpt ? `<p class="article-lead">${escapeHtml(course.excerpt)}</p>` : ''}</header>${image(course.image, course.image_alt || '', 'article-cover')}${courseFacts(course)}<div class="prose">${markdown(course.body)}</div>${courseAttachments(course)}${contentPdfs(course, context)}</article>`;
+    add(course._url, course.title, layout({ title: course.title, url: course._url, record: course, context, body }), course);
+  }
   for (const item of published(collections.news)) {
     const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${contentPdfs(item, context)}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body, type: 'article', date: item.date }), item, item.date);
@@ -466,8 +481,9 @@ export function buildSite() {
   const searchBody = `${pageHeader('Cerca nel sito')}<section class="content-section container" id="site-search"><form class="search-box" role="search"><label class="visually-hidden" for="search-query">Termine da cercare</label><input id="search-query" name="q" type="search" placeholder="Cerca notizie, tornei, partite e pagine" required><button type="submit">Cerca</button></form><div class="search-results" aria-live="polite"></div></section>`;
   add('/cerca/', 'Cerca nel sito', layout({ title: 'Cerca nel sito', url: '/cerca/', record: { seo: { noindex: true } }, context, body: searchBody }), { seo: { noindex: true } });
   const searchRecords = [
-    { url: '/', title: home.title, description: settings.site.description, text: (home.sections || []).map(block => JSON.stringify(block)).join(' ') },
-    { url: '/corsi/', title: 'Corsi', description: 'Corsi di scacchi del Circolo Scacchistico Rodigino', text: courses.map(course => `${course.title} ${course.body}`).join(' ') },
+    { url: '/', title: home.title, description: settings.site.description, text: homeSections.map(block => JSON.stringify(block)).join(' ') },
+    { url: '/corsi/', title: 'Corsi', description: 'Corsi di scacchi del Circolo Scacchistico Rodigino', text: courses.map(course => `${course.title} ${course.excerpt} ${course.body}`).join(' ') },
+    ...courses.map(course => ({ url: course._url, title: course.title, description: course.excerpt || '', text: [course.when, course.where, course.body].filter(Boolean).join(' ') })),
     ...published(collections.pages).map(item => ({ url: item._url, title: item.title, description: item.seo?.description || '', text: JSON.stringify(item.sections || []) })),
     ...['news', 'tournaments', 'games', 'documents'].flatMap(name => published(collections[name]).map(item => ({ url: item._url, title: item.title, description: item.excerpt || item.seo?.description || '', text: [item.body, item.description, item.location, item.date_label].filter(Boolean).join(' ') })))
   ];

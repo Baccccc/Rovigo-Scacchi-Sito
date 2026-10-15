@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parse,stringify } from 'yaml';
 import { config,validateRecord,publicUrl,isPublished } from '../scripts/cms-contract.mjs';
-import { contentPdfs, galleryPhotos } from '../scripts/build-site.mjs';
+import { contentPdfs, galleryPhotos, courseCard, courseAttachments } from '../scripts/build-site.mjs';
 const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
 test('Salvataggio completo: i campi svuotati non devono riapparire con il merge',()=>{
   // Regression observed on the hosted CMS: empty pgn_text was omitted and merge restored it.
@@ -26,6 +26,20 @@ test('Un campo AI senza editor viene rifiutato',()=>assert.throws(()=>validateRe
 test('Bozze e archivi esclusi dalla pubblicazione',()=>{
   for(const status of ['draft','archived',undefined]) assert.equal(isPublished({status}),false);
   assert.equal(isPublished(news),true);
+});
+test('Un corso ha URL stabile, card sintetica e allegati separati dal testo completo',()=>{
+  const course={title:'Scacchi per principianti',status:'published',excerpt:'Regole e prime partite.',body:'Testo lungo del corso.',when:'Venerdì alle 18:30',where:'Sala civica',image:'/media/images/2026/foto.jpg',image_alt:'Giocatori alla scacchiera',attachments:[{title:'Locandina',file:'/media/documents/2026/locandina.pdf'}],_url:'/corsi/principianti/'};
+  const {_url,...editableCourse}=course;
+  validateRecord('courses',editableCourse);
+  assert.equal(publicUrl('courses','principianti.yaml'),course._url);
+  const card=courseCard(course);
+  assert.match(card,/Regole e prime partite/);
+  assert.match(card,/Venerdì alle 18:30/);
+  assert.match(card,/Sala civica/);
+  assert.match(card,/href="\/corsi\/principianti\/"/);
+  assert.doesNotMatch(card,/Testo lungo del corso|locandina.pdf/);
+  assert.match(courseAttachments(course),/locandina.pdf/);
+  assert.throws(()=>validateRecord('courses',{...editableCourse,image:undefined}),/richiede.*immagine/);
 });
 test('PGN da file e PGN incollato; rifiuta ambiguità e partite vuote pubblicate',()=>{
   const game={title:'Partita prova',status:'published',pgn_text:'[Event "Prova"]\n\n1. e4 e5 2. Nf3 *'};

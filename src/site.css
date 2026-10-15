@@ -69,7 +69,7 @@ h1,h2,h3,.footer-name,.search-results li a{font-family:inherit}h1,h2,h3{font-wei
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0%20.20'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(to right,rgba(255,255,255,.13) 1px,transparent 1px),
-    radial-gradient(ellipse 210% 140% at 50% -40%,var(--accent) 0%,var(--accent) 36%,var(--brand) 91%,var(--brand) 100%);
+    radial-gradient(ellipse 116% 122% at 50% -12%,var(--accent) 0%,var(--accent) 24%,#d4640d 40%,#513522 59%,#242527 78%,var(--brand) 100%);
   background-size:180px 180px,160px 160px,100% 100%;
 }
 @media(min-width:851px){.menu-toggle{display:none}.site-header nav{display:block;position:static;max-height:none;overflow:visible;padding:0;background:transparent}.site-header nav>ul{display:flex}.site-header nav li ul{display:none;position:absolute}.site-header nav li:hover>ul,.site-header nav li:focus-within>ul{display:block}}
@@ -349,8 +349,39 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .course-card-body{padding-block:20px}
 .course-card h2{margin:0 0 16px;font-size:clamp(1.5rem,2.2vw,2.25rem)}
 .courses-coming-soon{min-height:300px}
+.page-home{overflow-x:clip}
+.page-home .home-intro{position:sticky;top:var(--home-header-height)}
+.page-home main>.content-section{position:relative;z-index:1;background:var(--paper)}
+.page-home main>.content-section::before{content:"";position:absolute;top:0;bottom:0;left:50%;z-index:-1;width:100vw;transform:translateX(-50%);background:var(--paper)}
+.page-home main>.home-reveal{opacity:1;transform:none;transition:none}
+.page-home .site-footer{position:relative;z-index:1}
+.course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.course-card{display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid var(--line);background:var(--paper)}
+.course-card-image-link,.course-card-image{display:block;width:100%;aspect-ratio:1.55}
+.course-card-image{object-fit:cover}
+.course-card-image-fallback{display:grid;place-items:center;background:linear-gradient(135deg,#2c2a28,#151515);color:var(--accent);font-size:clamp(5rem,10vw,9rem)}
+.course-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,34px)}
+.course-card h2{margin:0 0 12px;line-height:1.14}
+.course-card h2 a{color:inherit;text-decoration:none}
+.course-card h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.course-excerpt{margin:0 0 20px;line-height:1.55}
+.course-facts{display:grid;gap:12px;margin:0 0 24px}
+.course-facts div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px}
+.course-facts dt{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.course-facts dd{margin:0;line-height:1.45}
+.course-card .text-link{margin-top:auto}
+.article-course{max-width:1000px}
+.article-course .article-header{max-width:780px;margin:20px auto 34px}
+.article-course .article-header h1{margin:0 0 18px;font-size:clamp(2.6rem,5vw,4.7rem);line-height:1.07}
+.article-course .article-cover{display:block;width:100%;max-height:550px;object-fit:cover}
+.article-course>.course-facts,.article-course>.prose,.course-attachments{max-width:780px;margin-left:auto;margin-right:auto}
+.article-course>.course-facts{gap:16px;padding:24px 0;border-block:1px solid var(--line)}
+.course-back-link{display:inline-block;margin-bottom:18px;color:var(--ink);text-decoration:none}
+.course-back-link:hover{text-decoration:underline}
+.course-attachments{margin-top:60px}
 @media(max-width:1100px){.page-home .block-news-list .home-news-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.page-home .block-news-list .home-news-featured,.course-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.course-card-body{padding:22px}.course-facts div{grid-template-columns:1fr;gap:2px}.article-course .article-header{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.tournament-category-card{transition:none}}
 
 /* Hero arancione originale attiva: le sue regole sono sopra questo commento.
