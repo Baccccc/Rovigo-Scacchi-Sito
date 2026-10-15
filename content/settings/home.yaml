@@ -15,8 +15,8 @@ sections:
       url: /notizie/
   - type: text
     heading: Corsi di scacchi
-    body: Scopri i corsi di scacchi del Circolo. La pagina sarà presto aggiornata
-      con tutte le informazioni.
+    body: Scopri il corso per principianti e gli incontri settimanali del Circolo.
+      Scrivici per conoscere il gruppo più adatto a te.
     link:
       label: Scopri i corsi
       url: /corsi/
