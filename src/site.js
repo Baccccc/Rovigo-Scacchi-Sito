@@ -7,9 +7,9 @@ if (header && hero) {
   const updateHeader = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 0);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const heroStart = hero.getBoundingClientRect().top + window.scrollY;
-      const distance = Math.min(Math.max(window.scrollY - heroStart, 0), hero.offsetHeight);
-      hero.style.setProperty('--hero-parallax-y', `${distance * 0.35}px`);
+      // The hero moves up with the page at 60% speed until it leaves the screen.
+      const distance = Math.min(Math.max(window.scrollY, 0), hero.offsetTop + hero.offsetHeight);
+      hero.style.setProperty('--hero-parallax-y', `${distance * 0.4}px`);
     }
   };
   const scheduleHeaderUpdate = () => {

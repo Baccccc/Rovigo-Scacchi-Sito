@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
 import { Chess } from 'chess.js';
-import { checkContent, config, isPublished, publicUrl, root } from './cms-contract.mjs';
+import { checkContent, collectionFiles, config, isPublished, publicUrl, root } from './cms-contract.mjs';
 import { structuredData } from './seo.mjs';
 
 const dist = path.join(root, 'dist');
@@ -83,17 +83,15 @@ function loadRecords() {
     if (collection.type === 'file') {
       settings[collection.name] = parse(fs.readFileSync(path.join(root, collection.path), 'utf8'));
     } else {
-      const entries = fs.readdirSync(path.join(root, collection.path)).filter(name => name.endsWith('.yaml')).sort().map(name => {
-        const file = `${collection.path}/${name}`;
+      const entries = collectionFiles(collection).map(file => {
         const data = parse(fs.readFileSync(path.join(root, file), 'utf8'));
-        const record = { ...data, _file: file, _url: publicUrl(collection.name, name) };
+        const record = { ...data, _file: file, _url: publicUrl(collection.name, path.basename(file)) };
         records.set(file, record);
         return record;
       });
       collections[collection.name] = entries;
     }
   }
-  collections.pages.push(...collections.pages_club, ...collections.pages_activities, ...collections.pages_legal);
   settings.site = parse(fs.readFileSync(path.join(root, 'content/settings/site.yaml'), 'utf8'));
   return { records, collections, settings };
 }

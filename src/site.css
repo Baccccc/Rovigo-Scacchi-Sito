@@ -338,7 +338,7 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .page-home main>.block-image-text{border-top:0;border-bottom:0}
 
 /* The hero surface drifts upward more slowly than the page content. */
-.page-home .home-intro::before{clip-path:inset(0 0 var(--hero-parallax-y,0px) 0);transform:translate3d(0,var(--hero-parallax-y,0px),0);will-change:transform}
+.page-home .home-intro::before,.page-home .hero-inner{transform:translate3d(0,var(--hero-parallax-y,0px),0);will-change:transform}
 
 .history-navigation{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:28px}
 .history-navigation>button{display:grid;place-items:center;width:48px;height:48px;border:0;background:transparent;color:var(--paper);font-size:1.3rem;cursor:pointer}
@@ -347,20 +347,6 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .history-dots button{width:12px;height:12px;padding:0;border:1px solid var(--paper);border-radius:50%;background:transparent;cursor:pointer}
 .history-dots button[aria-current="true"]{border-color:var(--accent);background:var(--accent)}
 
-/* Keep history contrast explicit, even when shared home-block colors change. */
-.page-home main>.block-history{background-color:var(--brand);color:var(--paper)}
-.page-home main>.block-history .section-heading,
-.page-home main>.block-history .history-copy h3{color:var(--paper)}
-.page-home main>.block-history .history-copy .prose{color:#e5e5e5}
-
-/* Home separators span the page instead of stopping at each content container. */
-.page-home main>.content-section{position:relative;border-bottom:0}
-.page-home main>.content-section::after{content:"";position:absolute;z-index:1;left:50%;bottom:0;width:100vw;height:1px;transform:translateX(-50%);background:var(--line);pointer-events:none}
-.page-home main>.block-history::after{background:rgba(255,255,255,.22)}
-.page-home main>.block-image-text{border-top:0;border-bottom:0}
-
-/* The hero surface drifts upward more slowly than the page content. */
-.page-home .home-intro::before{clip-path:inset(0 0 var(--hero-parallax-y,0px) 0);transform:translate3d(0,var(--hero-parallax-y,0px),0);will-change:transform}
 
 /* Two image-led news stories, followed by four compact recent links. */
 .page-home .block-news-list .home-news-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
@@ -389,9 +375,12 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .course-card h2{margin:0 0 16px;font-size:clamp(1.5rem,2.2vw,2.25rem)}
 .courses-coming-soon{min-height:300px}
 .page-home{overflow-x:clip}
-.page-home .home-intro{position:sticky;top:var(--home-header-height)}
+/* The hero scrolls with the page but slower (site.js sets --hero-parallax-y); sections slide over it. */
+.page-home .home-intro{position:relative;z-index:0}
 .page-home main>.content-section{position:relative;z-index:1;background:var(--paper)}
 .page-home main>.content-section::before{content:"";position:absolute;top:0;bottom:0;left:50%;z-index:-1;width:100vw;transform:translateX(-50%);background:var(--paper)}
+/* Dark sections keep their dark surface over the shared paper background. */
+.page-home main>.block-history,.page-home main>.block-history::before{background:var(--brand)}
 .page-home main>.home-reveal{opacity:1;transform:none;transition:none}
 .page-home .site-footer{position:relative;z-index:1}
 .course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
