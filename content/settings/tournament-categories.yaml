@@ -3,35 +3,23 @@
   "items": [
     {
       "title": "Tornei a variazione Elo",
-      "link": {
-        "label": "Tornei a variazione Elo",
-        "url": "/tornei-a-variazione-elo/"
-      },
-      "image": "/wp-content/uploads/2024/08/bishop.png"
+      "image": "/media/images/2024/bishop.png",
+      "url": "/tornei-a-variazione-elo/"
     },
     {
       "title": "Grand Prix",
-      "link": {
-        "label": "Grand Prix",
-        "url": "/grand-prix/"
-      },
-      "image": "/wp-content/uploads/2024/08/knight.png"
+      "image": "/media/images/2024/knight.png",
+      "url": "/grand-prix/"
     },
     {
       "title": "Tornei Promozionali",
-      "link": {
-        "label": "Tornei Promozionali",
-        "url": "/tornei-promozionali/"
-      },
-      "image": "/wp-content/uploads/2024/08/king.png"
+      "image": "/media/images/2024/king.png",
+      "url": "/tornei-promozionali/"
     },
     {
       "title": "Tornei a squadre",
-      "link": {
-        "label": "Tornei a squadre",
-        "url": "/tornei-a-squadre/"
-      },
-      "image": "/wp-content/uploads/2024/08/rook.png"
+      "image": "/media/images/2024/rook.png",
+      "url": "/tornei-a-squadre/"
     }
   ]
 }

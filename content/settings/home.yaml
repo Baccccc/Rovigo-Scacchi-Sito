@@ -21,6 +21,7 @@ sections:
       label: Scopri i corsi
       url: /corsi/
   - type: tournament_categories
+    heading: Tornei e competizioni
   - type: games_list
     heading: L'archivio delle partite
     limit: 3
@@ -36,7 +37,7 @@ sections:
           italiani vinti nel 1956 e 1966, è stata una fucina di talenti
           scacchistici, dimostrando precocità e intraprendenza negli anni '50 e
           '60 con incontri e tornei innovativi.
-        image: /wp-content/uploads/2024/08/new.jpg
+        image: /media/images/2024/new.jpg
         alt: Ritratto d'epoca di un uomo in giacca e cravatta
       - title: Gli anni ’70
         body: Negli anni '70, il Circolo Scacchistico Rodigino si distingue per
@@ -48,7 +49,7 @@ sections:
           afflusso e la mancanza di risorse portano alla dispersione di molti
           partecipanti. Anche il Circolo di Badia Polesine emerge come
           importante centro per il gioco per corrispondenza.
-        image: /wp-content/uploads/2024/08/Tre-salami-1.jpg
+        image: /media/images/2024/Tre-salami-1.jpg
         alt: Fotografia storica di una premiazione del circolo
       - title: Gli anni ’80
         body: Alla fine degli anni '70, la scomparsa del CM Roberto Schiesari e la
@@ -59,7 +60,7 @@ sections:
           di scacchisti. Con la scomparsa del parroco, il circolo DLF mantiene
           la sua vitalità, raggiungendo la serie B del campionato italiano a
           squadre nel 1999.
-        image: /wp-content/uploads/2024/08/Marina-Romea-75.jpg
+        image: /media/images/2024/Marina-Romea-75.jpg
         alt: Fotografia d'epoca di due giocatori impegnati in una partita di scacchi
       - title: Il nuovo millennio
         body: Nel nuovo millennio, il Circolo Scacchistico Rodigino si unisce con il
@@ -70,27 +71,14 @@ sections:
           tre squadre iscritte al campionato italiano a squadre nel 2008,
           mostrando una rinnovata vitalità con un mix di veterani e giovani
           promesse.
-        image: /wp-content/uploads/2024/08/Dr-Brtolozzi001.jpg
+        image: /media/images/2024/Dr-Brtolozzi001.jpg
         alt: Tre giocatori del circolo posano con i premi accanto a una scacchiera
-  - type: gallery
+  - type: recent_gallery
     heading: Il circolo in immagini
-    images:
-      - image: /wp-content/uploads/2024/09/Mardimago-11-luglio-2010-011-scaled-1.jpg
-        alt: Due giocatori di scacchi si affrontano all'aperto mentre altre partite si
-          svolgono ai tavoli vicini
-      - image: /wp-content/uploads/2024/09/IMG-20191110-WA0003-scaled-1.jpg
-        alt: Giocatori impegnati in più partite di scacchi in una sala
-      - image: /wp-content/uploads/2024/09/1-8-scaled.jpg
-        alt: Partite di scacchi all'aperto di sera davanti a un edificio in mattoni
-      - image: /wp-content/uploads/2024/09/1-9.jpg
-        alt: Torneo di scacchi in una sala affrescata, con più tavoli occupati
-      - image: /wp-content/uploads/2024/09/1-3.jpg
-        alt: Partite di scacchi in una sala con scaffali di libri alle pareti
-      - image: /wp-content/uploads/2024/11/DSC02590-1-scaled.jpg
-        alt: Vista dall'alto di una sala torneo con molte partite di scacchi in corso
     link:
       label: Vedi tutte le foto
       url: /galleria/
+    limit: 6
   - type: map
     heading: Dove giochiamo
     link:

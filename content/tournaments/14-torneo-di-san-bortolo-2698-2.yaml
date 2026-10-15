@@ -1,6 +1,7 @@
 {
   "title": "14° TORNEO DI SAN BORTOLO",
   "status": "published",
+  "added_at": "2026-09-26",
   "category": "elo",
   "date_label": "24 AGOSTO 2025",
   "legacy": {
@@ -14,7 +15,7 @@
     },
     {
       "label": "Classifica: Classifica",
-      "url": "/wp-content/uploads/2025/08/classifica-finale-scaled.jpg"
+      "url": "/media/images/2025/classifica-finale-scaled.jpg"
     }
   ]
 }

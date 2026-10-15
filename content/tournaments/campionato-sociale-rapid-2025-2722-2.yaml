@@ -1,6 +1,7 @@
 {
   "title": "Campionato Sociale Rapid 2025",
   "status": "published",
+  "added_at": "2026-09-26",
   "category": "promozionali",
   "date_label": "22/6/2025",
   "legacy": {
@@ -14,7 +15,7 @@
   "links": [
     {
       "label": "Classifica: CLASSIFICA",
-      "url": "/wp-content/uploads/2025/06/classifica-finale.jpg"
+      "url": "/media/images/2025/classifica-finale.jpg"
     }
   ]
 }
