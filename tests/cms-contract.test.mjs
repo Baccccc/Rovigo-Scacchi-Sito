@@ -120,5 +120,5 @@ test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>
 test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso spazio URL',()=>{
   assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));
   assert.throws(()=>publicUrl('pages','home.yaml'),/riservato/);
-  for(const c of config.content.filter(c=>c.type==='collection')) assert.equal(c.operations.rename,false);
+  for(const name of ['pages','pages_club','pages_activities','pages_legal']) { const c=config.content.find(entry=>entry.name===name); assert.equal(c.operations.rename,true); assert.equal(c.operations.delete,true); }
 });
