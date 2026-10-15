@@ -4,6 +4,10 @@ on:
   pull_request:
   # Avviato anche dal pulsante "Controlla il sito" in Pages CMS.
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Dati inviati da Pages CMS (non usati dal controllo)
+        required: false
 permissions:
   contents: read
 jobs:
