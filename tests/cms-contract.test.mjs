@@ -56,6 +56,18 @@ test('Campi obbligatori, date, tipi e copertine verificati',()=>{
   assert.throws(()=>validateRecord('news',{...news,cover:{image:'/wp-content/uploads/foto.jpg'}}),/copertina/);
   assert.throws(()=>validateRecord('pages',{title:'P',status:'draft',sections:[{type:'news_list',limit:0}]}),/intervallo/);
 });
+test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>{
+  const file='/wp-content/uploads/classifica.pdf';
+  const tournament={title:'Torneo prova',status:'draft',category:'elo',inline_pdfs:[{title:'Classifica finale',file,pages:'1,3-5'}]};
+  validateRecord('tournaments',tournament);
+  validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica finale',file}]});
+  assert.deepEqual(parse(stringify(tournament)).inline_pdfs,tournament.inline_pdfs);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file,pages:'0,2'}]}),/Intervallo/);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file,pages:'5-3'}]}),/Intervallo/);
+  assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file:'/wp-content/uploads/classifica.jpg'}]}),/Estensione non consentita|PDF/);
+  validateRecord('documents',{title:'Classifica',status:'draft',file,kind:'classifica',show_pdf_inline:true,pages:'2'});
+  assert.throws(()=>validateRecord('documents',{title:'Classifica',status:'draft',file:'/wp-content/uploads/foto.jpg',show_pdf_inline:true}),/Estensione non consentita|richiede un PDF/);
+});
 test('Nome file stabile; collisioni di pagine e articoli visibili nello stesso spazio URL',()=>{
   assert.equal(publicUrl('pages','esempio.yaml'),publicUrl('news','esempio.yaml'));
   assert.throws(()=>publicUrl('pages','home.yaml'),/riservato/);

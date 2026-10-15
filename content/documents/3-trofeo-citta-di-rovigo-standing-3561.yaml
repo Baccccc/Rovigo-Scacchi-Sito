@@ -1,8 +1,9 @@
 {
-  "title": "3°-Trofeo-Città-di-Rovigo_standing",
+  "title": "Classifica finale · 3° Trofeo Città di Rovigo",
   "status": "published",
   "file": "/wp-content/uploads/2024/11/3°-Trofeo-Citta-di-Rovigo_standing.pdf",
-  "kind": "altro",
+  "kind": "classifica",
+  "show_pdf_inline": true,
   "description": "",
   "legacy": {
     "wordpress_id": 3561,

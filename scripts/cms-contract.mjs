@@ -96,6 +96,22 @@ export function validateRecord(name,data,context={}) {
   }
   if(name==='news' && isPublished(data) && (!data.date || !data.body)) fail(name,'Una notizia pubblicata richiede data e testo');
   if(name==='tournaments' && data.start && data.end && data.end<data.start) fail(name,'Fine precedente all’inizio');
+  const pageSelection = (value,at) => {
+    if(!value) return;
+    if(!/^\s*\d+(?:\s*-\s*\d+)?(?:\s*,\s*\d+(?:\s*-\s*\d+)?)*\s*$/.test(value)) fail(at,'Pagine PDF: usare numeri separati da virgole, per esempio 1,3-5');
+    for(const part of value.split(',')) {
+      const [first,last=first]=part.trim().split(/\s*-\s*/).map(Number);
+      if(first<1 || last<first || last-first>500) fail(at,'Intervallo pagine PDF non valido');
+    }
+  };
+  if(name==='documents') {
+    if((data.show_pdf_inline || data.pages) && !/\.pdf$/i.test(data.file || '')) fail(name,'La visualizzazione in pagina richiede un PDF');
+    pageSelection(data.pages,'documents.pages');
+  }
+  if(name==='tournaments') for(const [index,pdf] of (data.inline_pdfs || []).entries()) {
+    if(!/\.pdf$/i.test(pdf.file || '')) fail(`tournaments.inline_pdfs[${index}]`,'Caricare un PDF');
+    pageSelection(pdf.pages,`tournaments.inline_pdfs[${index}].pages`);
+  }
   if(data.cover?.image && !data.cover.alt) fail(name,'Inserire la descrizione della copertina');
   for(const block of data.sections || []) {
     if(block.type==='image_text' && block.image && !block.alt) fail(name,'Inserire la descrizione immagine');
