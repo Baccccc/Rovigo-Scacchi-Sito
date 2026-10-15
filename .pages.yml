@@ -685,7 +685,7 @@ content:
     items:
       - name: courses
         label: Corsi
-        description: Aggiungi titolo, testo e, se vuoi, un'immagine. I corsi pubblicati appaiono automaticamente nella pagina Corsi.
+        description: Ogni corso ha una card e una pagina dedicata. Le bozze non sono visibili sul sito; quando non ci sono corsi pubblicati, la pagina Corsi mostra un avviso e il richiamo in home si nasconde.
         type: collection
         path: content/courses
         format: yaml
@@ -728,13 +728,38 @@ content:
             options:
               format: markdown
               media: images
+          - name: excerpt
+            label: Descrizione breve per la card
+            type: text
+            required: true
+          - name: when
+            label: Quando
+            type: string
+          - name: where
+            label: Dove
+            type: string
           - name: image
-            label: Immagine
+            label: Immagine di copertina
             type: image
             options: *a1
           - name: image_alt
             label: Descrizione immagine
             type: string
+          - name: attachments
+            label: Locandine e altri allegati
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Titolo allegato
+                type: string
+                required: true
+              - name: file
+                label: File
+                type: file
+                required: true
+                options:
+                  media: documents
           - &pdfBlocks
             name: inline_pdfs
             label: PDF da mostrare in questo contenuto
