@@ -81,6 +81,7 @@ sections:
     limit: 6
   - type: map
     heading: Dove giochiamo
+    map_location: administrative
     link:
       label: Vedi gli orari
       url: /orari-del-circolo/

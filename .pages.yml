@@ -103,7 +103,7 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "Sezione {index}: {fields.heading}"
+                summary: "Sezione {index}"
             blockKey: type
             blocks:
               - name: text
@@ -143,7 +143,7 @@ content:
                     list:
                       collapsible:
                         collapsed: true
-                        summary: "Capitolo {index}: {fields.title}"
+                        summary: "Capitolo {index}"
                     fields:
                       - name: title
                         label: Titolo capitolo
@@ -220,8 +220,7 @@ content:
                   - name: heading
                     label: Titolo
                     type: string
-                  - &a8
-                    name: images
+                  - name: images
                     label: Fotografie
                     type: object
                     fields:
@@ -234,6 +233,11 @@ content:
                         label: Descrizione per accessibilità
                         type: string
                         required: true
+                      - name: added_on
+                        label: Data di aggiunta alla galleria
+                        type: date
+                        required: true
+                        description: "La home mostra prima le foto con la data più recente. Per le foto importate, il giorno 1 indica il mese di pubblicazione originario."
                       - name: caption
                         label: Didascalia
                         type: string
@@ -266,6 +270,16 @@ content:
                   - name: heading
                     label: Titolo
                     type: string
+                  - name: map_location
+                    label: Sede mostrata nella mappa
+                    type: select
+                    options:
+                      values:
+                        - label: Sede operativa
+                          value: operational
+                        - label: Sede amministrativa
+                          value: administrative
+                    default: operational
                   - name: link
                     label: Pulsante
                     type: object
@@ -816,7 +830,23 @@ content:
             options:
               format: markdown
               media: images
-          - *a8
+          - name: images
+            label: Fotografie
+            type: object
+            fields:
+              - name: image
+                label: Immagine
+                type: image
+                options: *a1
+                required: true
+              - name: alt
+                label: Descrizione per accessibilità
+                type: string
+                required: true
+              - name: caption
+                label: Didascalia
+                type: string
+            list: true
           - name: documents
             label: Allegati
             type: reference
@@ -1089,7 +1119,7 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "Scheda {index}: {fields.title}"
+                summary: "Scheda {index}"
             fields:
               - name: title
                 label: Titolo

@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -32,35 +31,13 @@ const galleryFigure = (item, eager = false) => {
   if (!src) return '';
   return `<figure><a class="gallery-open" href="${attr(src)}" data-lightbox aria-label="Ingrandisci: ${attr(item.alt || 'fotografia del circolo')}">${image(src, item.alt, '', eager ? 'loading=eager' : '')}</a>${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}</figure>`;
 };
-const recentPhotos = (context, count) => {
-  const base = path.join(root, 'public/media/images');
-  const imageTypes = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
-  const oldDates = new Map((context.settings.site.redirects || [])
-    .filter(rule => /^\/wp-content\/uploads\/20\d\d\/\d\d\//.test(rule.from) && /^\/media\/images\/20\d\d\/galleria\//.test(rule.to))
-    .map(rule => [rule.to, rule.from.match(/uploads\/(20\d\d\/\d\d)\//)[1].replace('/', '-')]));
-  const altByUrl = new Map();
-  const collectDescriptions = value => {
-    if (!value || typeof value !== 'object') return;
-    if (typeof value.image === 'string' && typeof value.alt === 'string' && value.alt.trim()) altByUrl.set(value.image, value.alt);
-    for (const child of Object.values(value)) collectDescriptions(child);
-  };
-  collectDescriptions(context.settings.home);
-  for (const page of context.collections.pages || []) collectDescriptions(page);
-  const photos = [];
-  for (const year of fs.readdirSync(base).filter(name => /^20\d\d$/.test(name))) {
-    const galleryFolder = path.join(base, year, 'galleria');
-    if (!fs.existsSync(galleryFolder)) continue;
-    for (const filename of fs.readdirSync(galleryFolder)) {
-      if (!imageTypes.has(path.extname(filename).toLowerCase())) continue;
-      const imageUrl = `/media/images/${year}/galleria/${filename}`;
-      let addedAt = '';
-      try {
-        addedAt = execFileSync('git', ['log', '-1', '--diff-filter=A', '--format=%aI', '--', `public/media/images/${year}/galleria/${filename}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-      } catch { /* A new photo may not have been committed yet. */ }
-      photos.push({ image: imageUrl, alt: altByUrl.get(imageUrl) || 'Fotografia del circolo', date: oldDates.get(imageUrl) || addedAt || `${year}-01` });
-    }
-  }
-  return photos.sort((a, b) => b.date.localeCompare(a.date) || b.image.localeCompare(a.image)).slice(0, count);
+export const galleryPhotos = context => {
+  if (context.galleryPhotos) return context.galleryPhotos;
+  const galleryPage = (context.collections.pages || []).find(page => page._url === '/galleria/' && isPublished(page));
+  const photos = (galleryPage?.sections || []).filter(section => section.type === 'gallery').flatMap(section => section.images || []);
+  context.galleryPhotos = photos.map((photo, index) => ({ ...photo, index }))
+    .sort((a, b) => b.added_on.localeCompare(a.added_on) || a.index - b.index);
+  return context.galleryPhotos;
 };
 const imageCarousel = images => {
   const validImages = (images || []).filter(item => safeUrl(item.image));
@@ -218,12 +195,14 @@ function renderBlock(block, context, options = {}) {
     case 'text': return `<section class="${sectionClass}">${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button section-cta')}</section>`;
     case 'history': return historySection(block);
     case 'image_text': return `<section class="${sectionClass} split"><div class="split-media">${imageCarousel(block.rotating_images) || image(block.image, block.alt)}</div><div>${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button')}</div>${options.homeLead ? homeActivityLinks(context) : ''}</section>`;
-    case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(block.images || []).map(galleryFigure).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
-    case 'recent_gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${recentPhotos(context, block.limit || 6).map(item => galleryFigure(item, true)).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
+    case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(options.pageUrl === '/galleria/' ? galleryPhotos(context) : block.images || []).map(galleryFigure).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
+    case 'recent_gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${galleryPhotos(context).slice(0, block.limit || 6).map(item => galleryFigure(item, true)).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
     case 'map': {
       const club = context.settings.club;
-      const embedded = safeUrl(club.map_embed_url);
-      return embedded ? `<section class="${sectionClass}">${title}${deferredEmbed(embedded, block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo', 'Google Maps')}<div class="map-actions">${link(block.link, 'button')}${safeUrl(club.map_url) ? `<a class="text-link map-directions" href="${attr(club.map_url)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
+      const administrative = block.map_location === 'administrative';
+      const embedded = safeUrl(administrative ? club.administrative_map_embed_url : club.map_embed_url);
+      const directions = safeUrl(administrative ? club.administrative_map_url : club.map_url);
+      return embedded ? `<section class="${sectionClass}">${title}${deferredEmbed(embedded, block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo', 'Google Maps')}<div class="map-actions">${link(block.link, 'button')}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
     }
     case 'documents': {
       const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
@@ -441,7 +420,7 @@ export function buildSite() {
   const clubName = settings.site.name || settings.club.name || 'Circolo Scacchistico Rodigino';
   add('/', home.title, layout({ title: home.title, url: '/', record: home, context, body: `<section class="home-intro"><div class="container hero-inner"><p class="hero-side-name">${escapeHtml(clubName)}</p><h1>${escapeHtml(home.title)}</h1>${heroActions}</div></section>${(home.sections || []).map((block, index) => renderBlock(block, context, { home: true, homeLead: index === 0 && block.type === 'image_text' })).join('')}` }), home);
   for (const page of published(collections.pages)) {
-    const body = `${pageHeader(page.title)}${(page.sections || []).map(block => renderBlock(block, context)).join('')}`;
+    const body = `${pageHeader(page.title)}${(page.sections || []).map(block => renderBlock(block, context, { pageUrl: page._url })).join('')}`;
     add(page._url, page.title, layout({ title: page.title, url: page._url, record: page, context, body }), page);
   }
   const courses = published(collections.courses);
