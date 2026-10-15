@@ -30,7 +30,7 @@ sections:
   - type: tournament_categories
   - type: games_list
     heading: L'archivio delle partite
-    limit: 5
+    limit: 3
   - type: history
     heading: Cenni storici
     chapters:
