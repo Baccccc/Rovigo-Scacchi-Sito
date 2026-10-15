@@ -536,8 +536,8 @@ content:
           - .gitkeep
         operations:
           create: true
-          rename: false
-          delete: false
+          rename: true
+          delete: true
         view:
           primary: title
           fields:
@@ -576,8 +576,8 @@ content:
           field: false
         operations:
           create: true
-          rename: false
-          delete: false
+          rename: true
+          delete: true
         view:
           primary: title
           fields: [title, status]
@@ -594,8 +594,8 @@ content:
           field: false
         operations:
           create: true
-          rename: false
-          delete: false
+          rename: true
+          delete: true
         view:
           primary: title
           fields: [title, status]
@@ -612,8 +612,8 @@ content:
           field: false
         operations:
           create: true
-          rename: false
-          delete: false
+          rename: true
+          delete: true
         view:
           primary: title
           fields: [title, status]
@@ -1241,3 +1241,4 @@ settings:
   hide: true
   content:
     merge: false
+
