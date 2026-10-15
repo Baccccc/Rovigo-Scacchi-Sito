@@ -37,9 +37,11 @@ test('Blocchi riordinabili con dati conservati; blocchi ignoti rifiutati',()=>{
 });
 test('La mappa resta editabile nel CMS e accetta solo un URL embed Google Maps',()=>{
   const embed='https://maps.google.com/maps?q=Piazza%20XX%20Settembre%203%2C%20Rovigo&output=embed';
-  validateRecord('club',{name:'Circolo di prova',map_embed_url:embed});
+  validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:embed});
+  validateRecord('pages',{title:'Orari',status:'published',sections:[{type:'contact',show_map_link:true,map_location:'administrative',hours_intro:'Il gioco libero si svolge in sede.'}]});
   validateRecord('home',{title:'Home',status:'published',sections:[{type:'map',heading:'Dove giochiamo'}]});
   assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
+  assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:'https://example.com/maps?output=embed'}),/Google Maps/);
 });
 test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
   const file='content/games/prova.yaml';

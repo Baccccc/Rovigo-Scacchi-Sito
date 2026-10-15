@@ -5,7 +5,9 @@
     {
       "type": "contact",
       "heading": "Quando ci trovi",
-      "show_map_link": true
+      "show_map_link": true,
+      "map_location": "administrative",
+      "hours_intro": "Il gioco libero si svolge presso la sede amministrativa in Piazza XX Settembre 3, 45100 Rovigo."
     }
   ],
   "legacy": {
