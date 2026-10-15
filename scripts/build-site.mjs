@@ -47,7 +47,8 @@ const imageCarousel = images => {
   return `<div class="image-carousel" data-image-carousel role="group" aria-label="Foto del circolo" aria-roledescription="carosello"><div class="image-carousel-slides">${slides}</div><button class="image-carousel-toggle" type="button" data-carousel-action="toggle" aria-label="Metti in pausa la rotazione delle immagini" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><div class="image-carousel-dots">${dots}</div></div>`;
 };
 const heading = value => value ? `<h2 class="section-heading">${escapeHtml(value)}</h2>` : '';
-const deferredEmbed = (src, title, provider, kind = 'map') => `<div class="${kind === 'map' ? 'map-frame ' : ''}external-embed" data-external-embed data-src="${attr(src)}" data-title="${attr(title)}" data-kind="${kind}"><div class="external-embed-prompt"><p>${provider} viene caricato solo quando scegli di aprirlo. Il servizio esterno può ricevere dati di navigazione.</p><button type="button" class="button" data-load-embed>Carica ${kind === 'map' ? 'la mappa' : 'il video'}</button><a href="/cookie/">Informazioni sui cookie</a></div></div>`;
+const mapEmbed = (src, title) => `<div class="map-frame"><iframe src="${attr(src)}" title="${attr(title)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+const deferredVideoEmbed = (src, title, provider) => `<div class="external-embed" data-external-embed data-src="${attr(src)}" data-title="${attr(title)}" data-kind="video"><div class="external-embed-prompt"><p>${provider} viene caricato solo quando scegli di aprirlo. Il servizio esterno può ricevere dati di navigazione.</p><button type="button" class="button" data-load-embed>Carica il video</button><a href="/cookie/">Informazioni sui cookie</a></div></div>`;
 const limit = (items, n) => items.slice(0, Number.isFinite(n) ? Math.max(0, n) : 6);
 const dateIt = (value, timezone = 'Europe/Rome') => {
   if (!value) return '';
@@ -213,7 +214,7 @@ function renderBlock(block, context, options = {}) {
       const administrative = block.map_location === 'administrative';
       const embedded = safeUrl(administrative ? club.administrative_map_embed_url : club.map_embed_url);
       const directions = safeUrl(administrative ? club.administrative_map_url : club.map_url);
-      return embedded ? `<section class="${sectionClass}">${title}${deferredEmbed(embedded, block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo', 'Google Maps')}<div class="map-actions">${link(block.link, 'button')}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
+      return embedded ? `<section class="${sectionClass}">${title}${mapEmbed(embedded, block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo')}<div class="map-actions">${link(block.link, 'button')}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
     }
     case 'documents': {
       const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
@@ -245,7 +246,7 @@ function contactDetails(club, showMap, mapLocation = 'operational', hoursIntro =
   const administrative = mapLocation === 'administrative';
   const embedded = showMap && safeUrl(administrative ? club.administrative_map_embed_url : club.map_embed_url);
   const directions = showMap && safeUrl(administrative ? club.administrative_map_url : club.map_url);
-  const map = embedded ? deferredEmbed(embedded, `Mappa della sede ${administrative ? 'amministrativa' : 'operativa'}`, 'Google Maps') : '';
+  const map = embedded ? mapEmbed(embedded, `Mappa della sede ${administrative ? 'amministrativa' : 'operativa'}`) : '';
   const mapLink = directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : '';
   const address = (kind, label, value) => value ? `<h4>${label}</h4><p>${escapeHtml(value)}</p>${(administrative ? kind === 'administrative' : kind === 'operational') ? map + mapLink : ''}` : '';
   const operationalAddress = address('operational', 'Sede operativa', club.operational_address);
@@ -272,7 +273,7 @@ function videoEmbed(url, caption) {
       if (id) embedded = `https://player.vimeo.com/video/${id}`;
     }
   } catch { /* A relative link falls back to a normal anchor. */ }
-  return embedded ? deferredEmbed(embedded, caption || 'Video del circolo', embedded.includes('youtube') ? 'YouTube' : 'Vimeo', 'video')
+  return embedded ? deferredVideoEmbed(embedded, caption || 'Video del circolo', embedded.includes('youtube') ? 'YouTube' : 'Vimeo')
     : `<a class="video-link" href="${attr(url)}" rel="noopener noreferrer">Guarda il video <span aria-hidden="true">↗</span></a>`;
 }
 
