@@ -328,6 +328,23 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .section-cta{margin-top:32px}
 @media(max-width:850px){.history-slide{grid-template-columns:1fr;gap:26px}.history-media,.history-media img{min-height:0}.history-media img{aspect-ratio:1.7}.page-home .block-news-list .home-news-featured{gap:18px}}
 @media(max-width:600px){.shared-tournament-cards .card-grid,.page-home .block-news-list .home-news-featured{grid-template-columns:1fr}.tournament-category-card{min-height:120px;padding:20px;gap:18px}.tournament-category-image{width:60px;height:60px}.history-media img{aspect-ratio:1.45}.history-copy h3{font-size:2rem}.history-navigation{margin-top:22px}.page-home .block-news-list .home-news-featured{gap:18px}}
+
+/* Four compact stories lead the homepage after the welcome. */
+.page-home .block-news-list{padding-top:clamp(56px,6vw,88px)}
+.page-home .block-news-list .home-news-featured{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.page-home .block-news-list .home-news-featured .entry-card-image{aspect-ratio:1.45}
+.page-home .block-news-list .home-news-featured .entry-card-body{padding:18px}
+.page-home .block-news-list .home-news-featured .entry-card h3{font-size:clamp(1.1rem,1.4vw,1.4rem)}
+.page-home .block-news-list .home-news-featured .entry-card p{font-size:.9rem;line-height:1.5}
+.page-home .block-text .prose{max-width:65ch}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.course-card{border-top:1px solid var(--line);padding-top:24px}
+.course-card-image{width:100%;aspect-ratio:1.6;object-fit:cover}
+.course-card-body{padding-block:20px}
+.course-card h2{margin:0 0 16px;font-size:clamp(1.5rem,2.2vw,2.25rem)}
+.courses-coming-soon{min-height:300px}
+@media(max-width:1100px){.page-home .block-news-list .home-news-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.page-home .block-news-list .home-news-featured,.course-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tournament-category-card{transition:none}}
 
 /* Hero arancione originale attiva: le sue regole sono sopra questo commento.

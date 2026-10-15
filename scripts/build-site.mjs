@@ -149,7 +149,7 @@ function tournamentCategoryCard(item) {
 }
 
 function homeNews(block, context, sectionClass, title) {
-  const featured = limit(newest(context.collections.news), Math.min(block.limit || 2, 2));
+  const featured = limit(newest(context.collections.news), block.limit || 2);
   return `<section class="${sectionClass}">${title}<div class="home-news-featured">${featured.map(item => newsCard(item, context)).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
 }
 
@@ -170,7 +170,7 @@ function renderBlock(block, context, options = {}) {
   const title = heading(block.heading);
   const sectionClass = `content-section container block-${block.type.replace(/_/g, '-')}`;
   switch (block.type) {
-    case 'text': return `<section class="${sectionClass}">${title}<div class="prose">${markdown(block.body)}</div></section>`;
+    case 'text': return `<section class="${sectionClass}">${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button section-cta')}</section>`;
     case 'history': return historySection(block);
     case 'image_text': return `<section class="${sectionClass} split"><div class="split-media">${imageCarousel(block.rotating_images) || image(block.image, block.alt)}</div><div>${title}<div class="prose">${markdown(block.body)}</div>${link(block.link, 'button')}</div>${options.homeLead ? homeActivityLinks(context) : ''}</section>`;
     case 'gallery': return `<section class="${sectionClass}">${title}<div class="gallery">${(block.images || []).map(galleryFigure).join('')}</div>${link(block.link, 'button section-cta')}</section>`;
@@ -208,7 +208,7 @@ function renderBlock(block, context, options = {}) {
 function contactDetails(club, showMap) {
   const embedded = showMap && safeUrl(club.map_embed_url);
   const directions = showMap && safeUrl(club.map_url);
-  const location = `<section class="contact-location"><h3>Sede</h3>${club.administrative_address ? `<h4>Sede amministrativa</h4><p>${escapeHtml(club.administrative_address)}</p>` : ''}${embedded ? `<div class="map-frame"><iframe src="${attr(embedded)}" title="Mappa della sede amministrativa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ''}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : ''}${club.operational_address ? `<h4>Sede operativa</h4><p>${escapeHtml(club.operational_address)}</p>` : ''}</section>`;
+  const location = `<section class="contact-location"><h3>Sede</h3>${club.administrative_address ? `<h4>Sede amministrativa</h4><p>${escapeHtml(club.administrative_address)}</p>` : ''}${club.operational_address ? `<h4>Sede operativa</h4><p>${escapeHtml(club.operational_address)}</p>` : ''}${embedded ? `<div class="map-frame"><iframe src="${attr(embedded)}" title="Mappa della sede operativa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ''}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a>` : ''}</section>`;
   const contacts = `<section class="contact-person"><h3>Contatti</h3>${club.email ? `<p><a href="mailto:${attr(club.email)}">${escapeHtml(club.email)}</a></p>` : ''}${club.phone ? `<p><a href="tel:${attr(club.phone.replace(/[^+\d]/g, ''))}">${escapeHtml(club.phone)}</a></p>` : ''}${club.social?.length ? `<ul>${club.social.map(item => `<li>${link(item)}</li>`).join('')}</ul>` : ''}</section>`;
   const hours = club.hours?.length ? `<section class="contact-hours"><h3>Orari</h3><dl>${club.hours.map(item => `<div><dt>${escapeHtml(item.day)}</dt><dd>${escapeHtml(item.hours)}</dd></div>`).join('')}</dl>${club.hours_notice ? `<div class="prose">${markdown(club.hours_notice)}</div>` : ''}</section>` : '';
   return `<div class="contact-grid"><div class="contact-stack">${location}${contacts}</div>${hours}</div>`;
@@ -379,6 +379,10 @@ export function buildSite() {
     const body = `${pageHeader(page.title)}${(page.sections || []).map(block => renderBlock(block, context)).join('')}`;
     add(page._url, page.title, layout({ title: page.title, url: page._url, record: page, context, body }), page);
   }
+  const courses = published(collections.courses);
+  const courseCards = courses.map(course => `<article class="course-card">${image(course.image, course.image_alt || '', 'course-card-image')}<div class="course-card-body"><h2>${escapeHtml(course.title)}</h2><div class="prose">${markdown(course.body)}</div></div></article>`).join('');
+  const coursesBody = `${pageHeader('Corsi')}${courses.length ? `<section class="content-section container"><div class="course-grid">${courseCards}</div></section>` : '<section class="content-section container courses-coming-soon"><h2>Prossimamente</h2><p>Stiamo preparando le informazioni sui corsi. Torna a trovarci presto.</p></section>'}`;
+  add('/corsi/', 'Corsi', layout({ title: 'Corsi', url: '/corsi/', context, body: coursesBody }));
   for (const item of published(collections.news)) {
     const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body, type: 'article', date: item.date }), item, item.date);
@@ -418,6 +422,7 @@ export function buildSite() {
   add('/cerca/', 'Cerca nel sito', layout({ title: 'Cerca nel sito', url: '/cerca/', record: { seo: { noindex: true } }, context, body: searchBody }), { seo: { noindex: true } });
   const searchRecords = [
     { url: '/', title: home.title, description: settings.site.description, text: (home.sections || []).map(block => JSON.stringify(block)).join(' ') },
+    { url: '/corsi/', title: 'Corsi', description: 'Corsi di scacchi del Circolo Scacchistico Rodigino', text: courses.map(course => `${course.title} ${course.body}`).join(' ') },
     ...published(collections.pages).map(item => ({ url: item._url, title: item.title, description: item.seo?.description || '', text: JSON.stringify(item.sections || []) })),
     ...['news', 'tournaments', 'games', 'documents'].flatMap(name => published(collections[name]).map(item => ({ url: item._url, title: item.title, description: item.excerpt || item.seo?.description || '', text: [item.body, item.description, item.location, item.date_label].filter(Boolean).join(' ') })))
   ];

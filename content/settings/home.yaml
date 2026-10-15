@@ -11,29 +11,22 @@
   },
   "sections": [
     {
-      "type": "image_text",
-      "image": "/wp-content/uploads/2024/09/DSC00627-scaled-1-scaled.jpg",
-      "alt": "Due giocatori di scacchi al tavolo durante un torneo, con altre partite sullo sfondo",
-      "rotating_images": [
-        {
-          "image": "/wp-content/uploads/2024/09/Mardimago-11-luglio-2010-011-scaled-1.jpg",
-          "alt": "Due giocatori di scacchi si affrontano all'aperto mentre altre partite si svolgono ai tavoli vicini"
-        },
-        {
-          "image": "/wp-content/uploads/2024/09/IMG-20191110-WA0003-scaled-1.jpg",
-          "alt": "Giocatori impegnati in più partite di scacchi in una sala"
-        },
-        {
-          "image": "/wp-content/uploads/2024/09/1-8-scaled.jpg",
-          "alt": "Partite di scacchi all'aperto di sera davanti a un edificio in mattoni"
-        }
-      ],
+      "type": "news_list",
+      "heading": "Le ultime novità",
+      "limit": 4,
       "link": {
-        "label": "Chi siamo",
-        "url": "/chi-siamo/"
-      },
-      "heading": "Il circolo",
-      "body": "Il Circolo Scacchistico Rodigino riunisce gli appassionati di Rovigo dagli anni '80, con radici nel dopoguerra. Tra competizioni, corsi e gioco libero, accoglie persone di ogni età e livello e coltiva la passione per gli scacchi."
+        "label": "Vedi tutte le notizie",
+        "url": "/notizie/"
+      }
+    },
+    {
+      "type": "text",
+      "heading": "Corsi di scacchi",
+      "body": "Scopri i corsi di scacchi del Circolo. La pagina sarà presto aggiornata con tutte le informazioni.",
+      "link": {
+        "label": "Scopri i corsi",
+        "url": "/corsi/"
+      }
     },
     {
       "type": "tournament_categories"
@@ -72,15 +65,6 @@
           "alt": "Tre giocatori del circolo posano con i premi accanto a una scacchiera"
         }
       ]
-    },
-    {
-      "type": "news_list",
-      "heading": "Le ultime novità",
-      "limit": 2,
-      "link": {
-        "label": "Vedi tutte le notizie",
-        "url": "/notizie/"
-      }
     },
     {
       "type": "gallery",
