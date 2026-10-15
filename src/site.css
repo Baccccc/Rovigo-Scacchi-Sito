@@ -396,3 +396,11 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .page-home .site-header:not(.is-past-hero) nav .nav-cta:hover{background:#fff;color:#171717}
 @media(max-width:850px){.page-home .site-header nav,.page-home .site-header.is-scrolled nav{background:#242527}}
 */
+/* PDF pages shown inside tournament and document records. */
+.pdf-section{margin:48px 0;border-top:1px solid var(--line);padding-top:32px}
+.pdf-section h2{margin:0 0 18px}
+.pdf-pages{max-width:950px}
+.pdf-page{margin:24px 0 40px}
+.pdf-page canvas{display:block;max-width:100%;height:auto!important;background:#fff;box-shadow:0 4px 24px #0002}
+.pdf-page-placeholder{display:grid;place-items:center;min-height:300px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.pdf-page figcaption{margin-top:10px;font-size:.85rem;color:var(--muted)}
