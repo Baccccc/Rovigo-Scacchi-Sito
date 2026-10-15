@@ -105,6 +105,22 @@ export function validateRecord(name,data,context={}) {
   if(name==='news' && isPublished(data) && (!data.date || !data.body)) fail(name,'Una notizia pubblicata richiede data e testo');
   if(name==='courses' && data.image && !data.image_alt) fail(name,'Inserire la descrizione immagine del corso');
   if(name==='tournaments' && data.start && data.end && data.end<data.start) fail(name,'Fine precedente all’inizio');
+  const pageSelection = (value,at) => {
+    if(!value) return;
+    if(!/^\s*\d+(?:\s*-\s*\d+)?(?:\s*,\s*\d+(?:\s*-\s*\d+)?)*\s*$/.test(value)) fail(at,'Pagine PDF: usare numeri separati da virgole, per esempio 1,3-5');
+    for(const part of value.split(',')) {
+      const [first,last=first]=part.trim().split(/\s*-\s*/).map(Number);
+      if(first<1 || last<first || last-first>500) fail(at,'Intervallo pagine PDF non valido');
+    }
+  };
+  if(['courses','news','tournaments','games'].includes(name)) for(const [index,pdf] of (data.inline_pdfs || []).entries()) {
+    const at=`${name}.inline_pdfs[${index}]`;
+    if(Boolean(pdf.file)===Boolean(pdf.document)) fail(at,'Scegliere un Documento esistente oppure caricare un PDF');
+    if(pdf.file && !/\.pdf$/i.test(pdf.file)) fail(at,'Il file caricato deve essere un PDF');
+    if(pdf.file && !pdf.title) fail(at,'Il PDF caricato direttamente richiede un titolo');
+    if(pdf.document && context.records && !/\.pdf$/i.test(context.records.get(pdf.document)?.file || '')) fail(at,'Il Documento scelto deve essere un PDF');
+    pageSelection(pdf.pages,`${at}.pages`);
+  }
   if(data.cover?.image && !data.cover.alt) fail(name,'Inserire la descrizione della copertina');
   for(const block of data.sections || []) {
     if(block.type==='image_text' && block.image && !block.alt) fail(name,'Inserire la descrizione immagine');

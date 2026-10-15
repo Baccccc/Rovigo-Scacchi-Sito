@@ -701,6 +701,33 @@ content:
           - name: image_alt
             label: Descrizione immagine
             type: string
+          - &pdfBlocks
+            name: inline_pdfs
+            label: PDF da mostrare in questo contenuto
+            description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
+            type: object
+            list: true
+            fields:
+              - name: document
+                label: Scegli un Documento PDF esistente
+                type: reference
+                options:
+                  collection: documents
+                  value: "{path}"
+                  label: "{primary}"
+              - name: file
+                label: Oppure carica un PDF
+                type: file
+                options:
+                  media: documents
+              - name: title
+                label: Titolo da mostrare
+                type: string
+                description: Obbligatorio solo se carichi un PDF direttamente.
+              - name: pages
+                label: Pagine da mostrare
+                type: string
+                description: "Vuoto = tutte. Esempio: 1,3-5."
       - name: news
         label: Notizie
         description: Aggiungi una notizia senza modificare codice. Rimane in bozza finché scegli Pubblicato.
@@ -778,6 +805,7 @@ content:
               value: "{path}"
               label: "{primary}"
               multiple: true
+          - *pdfBlocks
           - name: games
             label: Partite collegate
             type: reference
@@ -868,6 +896,7 @@ content:
               value: "{path}"
               label: "{primary}"
               multiple: true
+          - *pdfBlocks
           - name: links
             label: Altri link
             type: object
@@ -954,6 +983,7 @@ content:
                 - value: black
                   label: Nero
             default: white
+          - *pdfBlocks
           - *a7
           - *a9
       - name: documents

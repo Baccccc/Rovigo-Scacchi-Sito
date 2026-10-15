@@ -131,6 +131,17 @@ function documentCard(record) {
   const file = safeUrl(record.file);
   return `<li class="document-item"><div><span class="item-kind">${escapeHtml(record.kind || 'Documento')}</span><h3>${escapeHtml(record.title)}</h3></div>${file ? `<a class="text-link" href="${attr(file)}" download>Scarica il documento <span aria-hidden="true">↗</span></a>` : ''}</li>`;
 }
+function pdfViewer(record) {
+  const file = safeUrl(record.file);
+  if (!file || !/\.pdf$/i.test(file)) return '';
+  return `<section class="pdf-section"><h2>${escapeHtml(record.title || 'Documento PDF')}</h2><div class="pdf-viewer" data-pdf-file="${attr(file)}" data-pdf-pages="${attr(record.pages || '')}"><p class="pdf-status" role="status">Caricamento delle pagine PDF…</p><div class="pdf-pages"></div></div><p><a class="text-link" href="${attr(file)}" download>Scarica il PDF</a></p></section>`;
+}
+export function contentPdfs(record, context) {
+  return (record.inline_pdfs || []).map(item => {
+    const document = item.document ? recordLink(item.document, context) : null;
+    return pdfViewer({ title: item.title || document?.title, file: item.file || document?.file, pages: item.pages });
+  }).join('');
+}
 function newsCard(record, context) {
   return `<article class="entry-card">${image(record.cover?.image, record.cover?.alt || '', 'entry-card-image')}<div class="entry-card-body"><time datetime="${attr(record.date || '')}">${dateIt(record.date, context.settings.site.timezone)}</time><h3><a href="${attr(record._url)}">${escapeHtml(record.title)}</a></h3>${record.excerpt ? `<p>${escapeHtml(record.excerpt)}</p>` : ''}<a class="text-link" href="${attr(record._url)}">Leggi la notizia <span aria-hidden="true">↗</span></a></div></article>`;
 }
@@ -350,7 +361,7 @@ ${date ? `<meta property="article:published_time" content="${attr(date)}">` : ''
 ${appearance.favicon ? `<link rel="icon" href="${attr(appearance.favicon)}">` : ''}
 <link rel="preload" href="/assets/fonts/dm-sans-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/cm-chessboard/chessboard.css">
-<script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script>
+<script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script><script src="/assets/pdf-viewer.js" type="module"></script>
 <script type="application/ld+json">${schemaJson}</script><style>:root{${colors}}</style>
 </head>
 <body class="site-page ${pageClass}">${designContract}
@@ -401,7 +412,11 @@ export function buildSite() {
   prepareDist();
   copyPublic();
   fs.mkdirSync(path.join(dist, 'assets'), { recursive: true });
-  for (const asset of ['site.css', 'site.js', 'pgn.js']) fs.copyFileSync(path.join(root, 'src', asset), path.join(dist, 'assets', asset));
+  for (const asset of ['site.css', 'site.js', 'pgn.js', 'pdf-viewer.js']) fs.copyFileSync(path.join(root, 'src', asset), path.join(dist, 'assets', asset));
+  const pdfPackage = path.join(root, 'node_modules', 'pdfjs-dist', 'build');
+  fs.mkdirSync(path.join(dist, 'assets', 'pdfjs'));
+  for (const asset of ['pdf.mjs', 'pdf.worker.mjs']) fs.copyFileSync(path.join(pdfPackage, asset), path.join(dist, 'assets', 'pdfjs', asset));
+  fs.copyFileSync(path.join(root, 'node_modules', 'pdfjs-dist', 'LICENSE'), path.join(dist, 'assets', 'pdfjs', 'LICENSE'));
   const chessboardPackage = path.join(root, 'node_modules', 'cm-chessboard');
   const chessboardAssets = path.join(dist, 'assets', 'cm-chessboard');
   fs.cpSync(path.join(chessboardPackage, 'src'), chessboardAssets, { recursive: true });
@@ -424,19 +439,20 @@ export function buildSite() {
     add(page._url, page.title, layout({ title: page.title, url: page._url, record: page, context, body }), page);
   }
   const courses = published(collections.courses);
-  const courseCards = courses.map(course => `<article class="course-card">${image(course.image, course.image_alt || '', 'course-card-image')}<div class="course-card-body"><h2>${escapeHtml(course.title)}</h2><div class="prose">${markdown(course.body)}</div></div></article>`).join('');
+  const courseCards = courses.map(course => `<article class="course-card">${image(course.image, course.image_alt || '', 'course-card-image')}<div class="course-card-body"><h2>${escapeHtml(course.title)}</h2><div class="prose">${markdown(course.body)}</div>${course.inline_pdfs?.length ? `<details class="course-pdf-details"><summary>Mostra i PDF del corso</summary>${contentPdfs(course, context)}</details>` : ''}</div></article>`).join('');
   const coursesBody = `${pageHeader('Corsi')}${courses.length ? `<section class="content-section container"><div class="course-grid">${courseCards}</div></section>` : '<section class="content-section container courses-coming-soon"><h2>Prossimamente</h2><p>Stiamo preparando le informazioni sui corsi. Torna a trovarci presto.</p></section>'}`;
   add('/corsi/', 'Corsi', layout({ title: 'Corsi', url: '/corsi/', context, body: coursesBody }));
   for (const item of published(collections.news)) {
-    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
+    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${contentPdfs(item, context)}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body, type: 'article', date: item.date }), item, item.date);
   }
   for (const item of published(collections.tournaments)) {
-    const body = `${pageHeader(item.title, 'Tornei')}<article class="container article">${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}<dl class="fact-list">${item.date_label || item.start ? `<div><dt>Quando</dt><dd>${escapeHtml(item.date_label || dateIt(item.start, settings.site.timezone))}</dd></div>` : ''}${item.location ? `<div><dt>Dove</dt><dd>${escapeHtml(item.location)}</dd></div>` : ''}</dl><div class="prose">${markdown(item.body)}</div>${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${item.links?.length ? `<h2>Collegamenti</h2><ul class="link-list">${item.links.map(value => `<li>${link(value, 'text-link')}</li>`).join('')}</ul>` : ''}</article>`;
+    const linkedDocuments = (item.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
+    const body = `${pageHeader(item.title, 'Tornei')}<article class="container article">${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}<dl class="fact-list">${item.date_label || item.start ? `<div><dt>Quando</dt><dd>${escapeHtml(item.date_label || dateIt(item.start, settings.site.timezone))}</dd></div>` : ''}${item.location ? `<div><dt>Dove</dt><dd>${escapeHtml(item.location)}</dd></div>` : ''}</dl><div class="prose">${markdown(item.body)}</div>${linkedDocuments.length ? `<h2>Documenti</h2><ul class="document-list">${linkedDocuments.map(documentCard).join('')}</ul>` : ''}${contentPdfs(item, context)}${item.links?.length ? `<h2>Collegamenti</h2><ul class="link-list">${item.links.map(value => `<li>${link(value, 'text-link')}</li>`).join('')}</ul>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body }), item, item.start);
   }
   for (const item of published(collections.games)) {
-    const body = `${pageHeader(item.title, 'Partite')}<article class="container article">${gameViewer(item)}</article>`;
+    const body = `${pageHeader(item.title, 'Partite')}<article class="container article">${gameViewer(item)}${contentPdfs(item, context)}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body }), item, item.date);
   }
   for (const item of published(collections.documents)) {
