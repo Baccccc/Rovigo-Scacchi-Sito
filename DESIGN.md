@@ -69,13 +69,13 @@ components:
 
 **Creative North Star: "Il circolo in pagina"**
 
-Il sito presenta un'associazione di scacchi con la chiarezza di una pagina editoriale: una dichiarazione iniziale forte, fotografie del circolo e poi sezioni leggibili. L'arancione occupa la testata e l'hero della home; il resto si posa su carta appena sporca, con testo antracite e linee sottili. Il tono è serio, diretto, senza effetti ornamentali.
+Il sito presenta un'associazione di scacchi con la chiarezza di una pagina editoriale: una dichiarazione iniziale forte, fotografie del circolo e poi sezioni leggibili. La testata e l'hero della home sfumano dall'arancione al nero del sito, con testo chiaro nella parte centrale; il resto si posa su carta appena sporca, con testo antracite e linee sottili. Il tono è serio e diretto.
 
 Le pagine interne mantengono la stessa famiglia tipografica e lo stesso ritmo, ma la testata torna scura. Notizie, tornei, partite e blocchi di pagina sono alimentati dai contenuti modificabili nel CMS; il sistema visivo deve funzionare anche quando cambiano titoli, fotografie e ordine delle sezioni.
 
 **Key Characteristics:**
 
-- Testata e hero della home formano una superficie arancione piatta, attraversata da guide verticali sottili.
+- Testata e hero della home riempiono il primo schermo: l'arancione sfuma gradualmente nel nero con una curvatura appena visibile verso i bordi, attraversata da guide verticali sottili.
 - Fotografie reali e titoli guidano la prima sezione e le notizie.
 - Carta chiara, filetti e spaziatura separano i contenuti senza sollevare le superfici.
 - Un solo carattere, DM Sans, costruisce tutta la gerarchia.
@@ -86,7 +86,7 @@ La palette usa un solo accento vivo e neutri caldi appena percepibili.
 
 ### Primary
 
-- **Arancione del circolo** (primary-orange): testata e hero della home, selezione e contorno di focus; fuori dalla testata resta un accento misurato.
+- **Arancione del circolo** (primary-orange): inizio della sfumatura della home, selezione e contorno di focus; fuori dalla testata resta un accento misurato.
 - **Link di accento** (link): usano lo stesso arancione pieno della hero; la sottolineatura li rende riconoscibili anche nel testo.
 
 ### Neutral

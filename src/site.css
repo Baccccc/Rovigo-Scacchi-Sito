@@ -51,8 +51,8 @@ h1,h2,h3,.footer-name,.search-results li a{font-family:inherit}h1,h2,h3{font-wei
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.site-header nav .nav-cta,.game-controls button{transition:none}}
 
 /* Contrast and desktop navigation take precedence over legacy breakpoints. */
-.page-home .site-header,.page-home .home-intro{color:var(--ink)}
-.page-home .hero-text-link{color:var(--ink)}
+.page-home .site-header{color:var(--ink)}
+.page-home .home-intro,.page-home .hero-text-link{color:var(--paper)}
 .page-home .site-header{background-color:transparent;background-image:none}
 .site-header nav li ul{color:var(--paper)}
 .page-home .home-intro{
@@ -65,11 +65,11 @@ h1,h2,h3,.footer-name,.search-results li a{font-family:inherit}h1,h2,h3{font-wei
   position:absolute;
   inset:calc(-1 * var(--home-header-height)) 0 0;
   z-index:-1;
-  background-color:var(--accent);
+  background-color:var(--brand);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0%20.20'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(to right,rgba(122,48,0,.16) 1px,transparent 1px),
-    radial-gradient(ellipse 105% 85% at 50% 112%,rgba(236,82,20,.72),transparent);
+    linear-gradient(to right,rgba(255,255,255,.13) 1px,transparent 1px),
+    radial-gradient(ellipse 210% 140% at 50% -40%,var(--accent) 0%,var(--accent) 36%,var(--brand) 91%,var(--brand) 100%);
   background-size:180px 180px,160px 160px,100% 100%;
 }
 @media(min-width:851px){.menu-toggle{display:none}.site-header nav{display:block;position:static;max-height:none;overflow:visible;padding:0;background:transparent}.site-header nav>ul{display:flex}.site-header nav li ul{display:none;position:absolute}.site-header nav li:hover>ul,.site-header nav li:focus-within>ul{display:block}}
@@ -132,11 +132,11 @@ body:not(.page-home) .site-header nav .nav-cta:hover{background:#eae9e4;color:va
 .hero-text-link{text-decoration:underline;text-underline-offset:6px}
 .hero-text-link::after{display:none}
 
-/* Let the first content section enter the initial viewport below the orange hero. */
+/* Header and hero together fill the first viewport. */
 .page-home{--home-header-height:86px}
 .page-home .header-row{min-height:var(--home-header-height)}
 .page-home .home-intro{padding:0}
-.page-home .hero-inner{min-height:calc(90vh - var(--home-header-height));min-height:calc(90svh - var(--home-header-height));padding-block:40px}
+.page-home .hero-inner{min-height:calc(100vh - var(--home-header-height));min-height:calc(100svh - var(--home-header-height));padding-block:40px}
 .page-home .hero-side-name{top:50%;transform:translateY(-50%)}
 @media(max-width:1299px){.page-home .hero-side-name{transform:none}}
 @media(max-width:850px){.page-home{--home-header-height:76px}}
@@ -183,7 +183,7 @@ body:not(.page-home) .site-header nav .nav-cta:hover{background:transparent;colo
 @media(prefers-reduced-motion:reduce){.site-header{transition:none}}
 
 /* Keep the club name on one line above the welcome, with room for the action. */
-.page-home .hero-side-name{position:static;width:auto;max-width:none;margin:0 0 22px;transform:none;color:var(--ink);font-size:clamp(.7rem,1vw,.82rem);letter-spacing:.12em;line-height:1.3;text-align:center;text-transform:none;white-space:nowrap}
+.page-home .hero-side-name{position:static;width:auto;max-width:none;margin:0 0 22px;transform:none;color:var(--paper);font-size:clamp(.7rem,1vw,.82rem);letter-spacing:.12em;line-height:1.3;text-align:center;text-transform:none;white-space:nowrap}
 .page-home .hero-actions{margin-top:clamp(28px,3.5vw,50px)}
 .page-home .block-image-text{padding-block:clamp(68px,7vw,100px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .page-home .block-image-text .button{margin-top:32px}
@@ -246,8 +246,8 @@ h1,.document-item h3{overflow-wrap:anywhere}
 
 /* The hero actions share a row; the visit link remains visually secondary. */
 .page-home .hero-actions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}
-.page-home .hero-actions .button-outline{background:transparent;color:var(--ink)}
-.page-home .hero-actions .button-outline:hover{background:var(--ink);color:var(--paper)}
+.page-home .hero-actions .button-outline{background:transparent;border-color:var(--paper);color:var(--paper)}
+.page-home .hero-actions .button-outline:hover{background:var(--paper);color:var(--ink)}
 
 /* Contact details share two equal columns, with contacts below the locations. */
 .block-contact .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,88px)}
