@@ -316,6 +316,22 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .history-count{margin:0 0 16px;color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.15em}
 .history-copy h3{margin:0 0 22px;font-size:clamp(2rem,3vw,3.3rem);letter-spacing:-.035em}
 .history-copy .prose{max-width:59ch;color:#e5e5e5;font-size:clamp(1rem,1.25vw,1.1rem)}
+
+/* Keep history contrast explicit, even when shared home-block colors change. */
+.page-home main>.block-history{background-color:var(--brand);color:var(--paper)}
+.page-home main>.block-history .section-heading,
+.page-home main>.block-history .history-copy h3{color:var(--paper)}
+.page-home main>.block-history .history-copy .prose{color:#e5e5e5}
+
+/* Home separators span the page instead of stopping at each content container. */
+.page-home main>.content-section{position:relative;border-bottom:0}
+.page-home main>.content-section::after{content:"";position:absolute;z-index:1;left:50%;bottom:0;width:100vw;height:1px;transform:translateX(-50%);background:var(--line);pointer-events:none}
+.page-home main>.block-history::after{background:rgba(255,255,255,.22)}
+.page-home main>.block-image-text{border-top:0;border-bottom:0}
+
+/* The hero surface drifts upward more slowly than the page content. */
+.page-home .home-intro::before{clip-path:inset(0 0 var(--hero-parallax-y,0px) 0);transform:translate3d(0,var(--hero-parallax-y,0px),0);will-change:transform}
+
 .history-navigation{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:28px}
 .history-navigation>button{display:grid;place-items:center;width:48px;height:48px;border:0;background:transparent;color:var(--paper);font-size:1.3rem;cursor:pointer}
 .history-navigation>button:hover,.history-navigation>button:focus-visible{color:var(--accent)}

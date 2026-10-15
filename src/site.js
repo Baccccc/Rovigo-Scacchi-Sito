@@ -6,6 +6,11 @@ if (header && hero) {
   let scheduled = false;
   const updateHeader = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const heroStart = hero.getBoundingClientRect().top + window.scrollY;
+      const distance = Math.min(Math.max(window.scrollY - heroStart, 0), hero.offsetHeight);
+      hero.style.setProperty('--hero-parallax-y', `${distance * 0.35}px`);
+    }
   };
   const scheduleHeaderUpdate = () => {
     if (scheduled) return;
