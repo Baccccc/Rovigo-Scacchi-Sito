@@ -49,10 +49,10 @@ function validateValue(f,value,at,context) {
   if(f.pattern && !new RegExp(typeof f.pattern==='string'?f.pattern:f.pattern.regex).test(value)) fail(at,'Formato non valido');
   if(f.type==='select' && !f.options.values.map(v=>typeof v==='object'?v.value:v).includes(value)) fail(at,'Valore non ammesso');
   if(f.type==='date' && (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0,10)!==value)) fail(at,'Data non valida, usare AAAA-MM-GG');
-  if(f.name==='url' || f.name==='map_url') {
+  if(f.name==='url' || f.name.endsWith('map_url')) {
     if(!/^(https:\/\/[^\s]+|\/(?!\/)[^\s]*|mailto:[^\s]+|tel:[^\s]+|#[^\s]+)$/.test(value)) fail(at,'Usare un percorso locale o un URL https, mailto, tel');
   }
-  if(f.name==='map_embed_url') {
+  if(f.name.endsWith('map_embed_url')) {
     let url;
     try { url=new URL(value); } catch { fail(at,'URL Google Maps per incorporamento non valido'); }
     if(url.protocol!=='https:' || !['www.google.com','maps.google.com'].includes(url.hostname) ||

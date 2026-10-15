@@ -438,6 +438,19 @@ content:
                     label: Mostra mappa e indicazioni
                     type: boolean
                     default: true
+                  - name: map_location
+                    label: Sede mostrata nella mappa
+                    type: select
+                    options:
+                      values:
+                        - label: Sede operativa
+                          value: operational
+                        - label: Sede amministrativa
+                          value: administrative
+                    default: operational
+                  - name: hours_intro
+                    label: Avviso prima delle note sugli orari
+                    type: text
               - name: table
                 label: Tabella generica
                 fields:
@@ -622,6 +635,13 @@ content:
             label: URL mappa incorporata
             type: string
             required: true
+            description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
+          - name: administrative_map_url
+            label: Link mappa sede amministrativa
+            type: string
+          - name: administrative_map_embed_url
+            label: URL mappa incorporata sede amministrativa
+            type: string
             description: "Incollare solo l'URL Google Maps per l'embed, non il codice iframe"
           - name: hours
             label: Orari
