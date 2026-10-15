@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { parse } from 'yaml';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
@@ -31,12 +32,34 @@ const galleryFigure = (item, eager = false) => {
   if (!src) return '';
   return `<figure><a class="gallery-open" href="${attr(src)}" data-lightbox aria-label="Ingrandisci: ${attr(item.alt || 'fotografia del circolo')}">${image(src, item.alt, '', eager ? 'loading=eager' : '')}</a>${item.caption ? `<figcaption>${escapeHtml(item.caption)}</figcaption>` : ''}</figure>`;
 };
+// The site gallery shows every image in Media > Immagini > galleria, newest first.
+// Date: a leading YYYY-MM-DD in the file name, otherwise the commit that put the file in the folder.
+export const galleryFolder = 'public/media/images/galleria';
+function galleryDates(folder) {
+  try {
+    const log = execFileSync('git', ['log', '--no-renames', '--diff-filter=A', '--format=%x00%cI', '--name-only', '--', folder], { cwd: root, encoding: 'utf8' });
+    const dates = new Map();
+    for (const chunk of log.split('\0').slice(1)) {
+      const [date, ...files] = chunk.trim().split(/\r?\n/);
+      for (const file of files) if (file && !dates.has(path.basename(file))) dates.set(path.basename(file), date.slice(0, 10));
+    }
+    return dates;
+  } catch {
+    return new Map();
+  }
+}
+export function folderPhotos(folder = galleryFolder) {
+  const dir = path.join(root, folder);
+  if (!fs.existsSync(dir)) return [];
+  const media = config.media.find(item => item.name === 'images');
+  const committed = galleryDates(folder);
+  return fs.readdirSync(dir)
+    .filter(name => media.extensions.includes(path.extname(name).slice(1).toLowerCase()))
+    .map(name => ({ image: `${media.output}/${path.relative(path.join(root, media.input), path.join(dir, name)).split(path.sep).join('/')}`, alt: '', added_on: name.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] || committed.get(name) || '', name }))
+    .sort((a, b) => b.added_on.localeCompare(a.added_on) || b.name.localeCompare(a.name));
+}
 export const galleryPhotos = context => {
-  if (context.galleryPhotos) return context.galleryPhotos;
-  const galleryPage = (context.collections.pages || []).find(page => page._url === '/galleria/' && isPublished(page));
-  const photos = (galleryPage?.sections || []).filter(section => section.type === 'gallery').flatMap(section => section.images || []);
-  context.galleryPhotos = photos.map((photo, index) => ({ ...photo, index }))
-    .sort((a, b) => b.added_on.localeCompare(a.added_on) || a.index - b.index);
+  if (!context.galleryPhotos) context.galleryPhotos = folderPhotos();
   return context.galleryPhotos;
 };
 const imageCarousel = images => {

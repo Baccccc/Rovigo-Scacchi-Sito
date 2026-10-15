@@ -3,22 +3,22 @@
   "items": [
     {
       "title": "Tornei a variazione Elo",
-      "image": "/media/images/2024/bishop.png",
+      "image": "/media/images/bishop.png",
       "url": "/tornei-a-variazione-elo/"
     },
     {
       "title": "Grand Prix",
-      "image": "/media/images/2024/knight.png",
+      "image": "/media/images/knight.png",
       "url": "/grand-prix/"
     },
     {
       "title": "Tornei Promozionali",
-      "image": "/media/images/2024/king.png",
+      "image": "/media/images/king.png",
       "url": "/tornei-promozionali/"
     },
     {
       "title": "Tornei a squadre",
-      "image": "/media/images/2024/rook.png",
+      "image": "/media/images/rook.png",
       "url": "/tornei-a-squadre/"
     }
   ]

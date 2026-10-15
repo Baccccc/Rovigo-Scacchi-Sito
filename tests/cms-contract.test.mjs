@@ -65,16 +65,13 @@ test('La mappa resta editabile nel CMS e accetta solo un URL embed Google Maps',
   assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:'https://example.com/maps?output=embed'}),/Formato non valido|Google Maps/);
   assert.throws(()=>validateRecord('club',{name:'Circolo di prova',map_embed_url:embed,administrative_map_embed_url:'https://example.com/maps?output=embed'}),/Formato non valido|Google Maps/);
 });
-test('La home usa soltanto le foto della pagina Galleria, dalla più recente',()=>{
-  const context={
-    collections:{pages:[{_url:'/galleria/',status:'published',sections:[{type:'gallery',images:[
-      {image:'/media/images/2024/galleria/vecchia.jpg',alt:'Foto vecchia',added_on:'2024-09-01'},
-      {image:'/media/images/2026/galleria/nuova.jpg',alt:'Foto nuova',added_on:'2026-07-01'}
-    ]}]}]},
-    settings:{site:{redirects:[]}}
-  };
-  assert.deepEqual(galleryPhotos(context).map(photo=>photo.alt),['Foto nuova','Foto vecchia']);
-  assert.throws(()=>validateRecord('pages',{title:'Galleria',status:'published',sections:[{type:'gallery',images:[{image:'/media/images/2026/nuova.jpg',alt:'Foto'}]}]}),/added_on/);
+test('La galleria mostra tutte le foto della cartella Immagini > galleria, dalla più recente',()=>{
+  const photos=galleryPhotos({});
+  assert.ok(photos.length>0);
+  assert.ok(photos.every(photo=>photo.image.startsWith('/media/images/galleria/')));
+  const dates=photos.map(photo=>photo.added_on);
+  assert.deepEqual(dates,[...dates].sort().reverse());
+  assert.throws(()=>validateRecord('pages',{title:'Galleria',status:'published',sections:[{type:'gallery',images:[{image:'/media/images/nuova.jpg',alt:'Foto'}]}]}),/added_on/);
 });
 test('Riferimenti mancanti o bozze collegate non pubblicabili',()=>{
   const file='content/games/prova.yaml';

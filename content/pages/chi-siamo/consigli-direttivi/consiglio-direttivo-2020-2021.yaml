@@ -8,25 +8,25 @@ sections:
     people:
       - name: Stefano Zanirato
         role: Presidente
-        image: /media/images/2024/Zani-per-sito.jpg
+        image: /media/images/Zani-per-sito.jpg
       - name: Ermanno Benà
         role: Vice Presidente
-        image: /media/images/2024/Ermanno.jpg
+        image: /media/images/Ermanno.jpg
       - name: Fabio Zerba
         role: Consigliere
-        image: /media/images/2024/zerga.jpg
+        image: /media/images/zerga.jpg
       - name: Nicola Aliberti
         role: Consigliere
-        image: /media/images/2024/Nicola.jpg
+        image: /media/images/Nicola.jpg
       - name: Andrea Martarello
         role: Consigliere
-        image: /media/images/2024/Andrea.jpg
+        image: /media/images/Andrea.jpg
       - name: Michele Rizzo
         role: Consigliere
-        image: /media/images/2024/Michele.jpg
+        image: /media/images/Michele.jpg
       - name: Graziano Rosina
         role: Tesoriere
-        image: /media/images/2024/Graziano.jpg
+        image: /media/images/Graziano.jpg
   - type: text
     body: "**[1° Consiglio 2022-2024](/consiglio-direttivo-1-consiglio/)** · **[2°
       Consiglio 2022-2024](/consiglio/)**"

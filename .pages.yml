@@ -232,6 +232,7 @@ content:
                           message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
               - name: gallery
                 label: Galleria fotografica
+                description: "Nella pagina Galleria le foto arrivano da sole dalla cartella Media > Immagini > galleria: qui non serve aggiungerle."
                 fields:
                   - name: heading
                     label: Titolo

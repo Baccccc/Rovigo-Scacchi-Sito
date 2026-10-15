@@ -37,7 +37,7 @@ sections:
           italiani vinti nel 1956 e 1966, è stata una fucina di talenti
           scacchistici, dimostrando precocità e intraprendenza negli anni '50 e
           '60 con incontri e tornei innovativi.
-        image: /media/images/2024/new.jpg
+        image: /media/images/new.jpg
         alt: Ritratto d'epoca di un uomo in giacca e cravatta
       - title: Gli anni ’70
         body: Negli anni '70, il Circolo Scacchistico Rodigino si distingue per
@@ -49,7 +49,7 @@ sections:
           afflusso e la mancanza di risorse portano alla dispersione di molti
           partecipanti. Anche il Circolo di Badia Polesine emerge come
           importante centro per il gioco per corrispondenza.
-        image: /media/images/2024/Tre-salami-1.jpg
+        image: /media/images/Tre-salami-1.jpg
         alt: Fotografia storica di una premiazione del circolo
       - title: Gli anni ’80
         body: Alla fine degli anni '70, la scomparsa del CM Roberto Schiesari e la
@@ -60,7 +60,7 @@ sections:
           di scacchisti. Con la scomparsa del parroco, il circolo DLF mantiene
           la sua vitalità, raggiungendo la serie B del campionato italiano a
           squadre nel 1999.
-        image: /media/images/2024/Marina-Romea-75.jpg
+        image: /media/images/Marina-Romea-75.jpg
         alt: Fotografia d'epoca di due giocatori impegnati in una partita di scacchi
       - title: Il nuovo millennio
         body: Nel nuovo millennio, il Circolo Scacchistico Rodigino si unisce con il
@@ -71,7 +71,7 @@ sections:
           tre squadre iscritte al campionato italiano a squadre nel 2008,
           mostrando una rinnovata vitalità con un mix di veterani e giovani
           promesse.
-        image: /media/images/2024/Dr-Brtolozzi001.jpg
+        image: /media/images/Dr-Brtolozzi001.jpg
         alt: Tre giocatori del circolo posano con i premi accanto a una scacchiera
   - type: recent_gallery
     heading: Il circolo in immagini
