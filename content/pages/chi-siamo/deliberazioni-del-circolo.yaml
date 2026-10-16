@@ -6,135 +6,195 @@ sections:
     files:
       - label: Verbale 15-07-2026
         file: /media/documents/Verbale-15-07-2026.pdf
+        highlight: false
       - label: Verbale 17-06-2026
         file: /media/documents/Verbale-17-06-2026.pdf
+        highlight: false
       - label: Verbale 27-05-2026
         file: /media/documents/Verbale-27-05-2026.pdf
+        highlight: false
       - label: Verbale Assemblea Straordnaria 10-05-2026
         file: /media/documents/Verbale-Assemblea-Straordnaria-10-05-2026.pdf
+        highlight: false
       - label: Verbale 07-05-2026
         file: /media/documents/Verbale-07-05-2026.pdf
+        highlight: false
       - label: Verbale 14-04-2026
         file: /media/documents/Verbale-14-04-2026.pdf
+        highlight: false
       - label: Verbale 30-03-2026
         file: /media/documents/Verbale-30-03-2026.pdf
+        highlight: false
       - label: Verbale 05-03-2026
         file: /media/documents/Verbale-05-03-2026.pdf
-      - label: ASSEMBLEA ORDINARIA BILANCIO 01-03-2026
+        highlight: false
+      - label: Assemblea ordinaria bilancio 01-03-2026
         file: /media/documents/ASSEMBLEA-ORDINARIA-BILANCIO-01-03-2026.pdf
+        highlight: false
       - label: Verbale 05-02-2026
         file: /media/documents/Verbale-05-02-2026.pdf
+        highlight: false
       - label: Verbale 29-01-2026
         file: /media/documents/Verbale-29-01-2026.pdf
+        highlight: false
       - label: Verbale 08-01-2026
         file: /media/documents/Verbale-08-01-2026-2.pdf
+        highlight: false
   - type: file_list
     heading: Deliberazioni 2025
     files:
       - label: Verbale 09-12-2025
         file: /media/documents/Verbale-09-12-2025.pdf
+        highlight: false
       - label: Verbale 26-11-2025
         file: /media/documents/Verbale-26-11-2025.pdf
+        highlight: false
       - label: Verbale 05-11-2025
         file: /media/documents/Verbale-05-11-2025.pdf
+        highlight: false
       - label: Verbale 08-10-2025
         file: /media/documents/Verbale-08-10-2025.pdf
+        highlight: false
       - label: Verbale 11-09-2025
         file: /media/documents/Verbale-11-09-2025.pdf
+        highlight: false
       - label: Verbale 06-08-2025
         file: /media/documents/Verbale-06-08-2025.pdf
+        highlight: false
       - label: Verbale 30-07-2025
         file: /media/documents/Verbale-30-07-2025.pdf
+        highlight: false
       - label: Verbale 09-07-2025
         file: /media/documents/Verbale-09-07-2025.pdf
+        highlight: false
       - label: Verbale di riunione del direttivo del 11 giugno 2025
         file: /media/documents/Verbale-di-riunione-del-direttivo-del-11-giugno-2025.pdf
+        highlight: false
       - label: Verbale di riunione del Direttivo del 20 maggio 2025
         file: /media/documents/Verbale-di-riunione-del-Direttivo-del-20-maggio-2025.pdf
+        highlight: false
       - label: Verbale riunione del 30 aprile 2025
         file: /media/documents/Verbale-riunione-del-30-aprile-2025.pdf
+        highlight: false
       - label: Verbale riunione del 9 aprile 2025
         file: /media/documents/Verbale-riunione-del-9-aprile-2025.pdf
+        highlight: false
       - label: Verbale del 26 marzo 2025
         file: /media/documents/Verbale-del-26-marzo-2025.pdf
+        highlight: false
       - label: Verbale del 5 marzo 2025
         file: /media/documents/Verbale-del-5-marzo-2025.pdf
+        highlight: false
       - label: Verbale di riunione del 19 febbraio
         file: /media/documents/Verbale-di-riunione-del-19-febbraio.pdf
-      - label: VERBALE ASSEMBLEA ORIDNARIA 16-02-2025 - APPROVAZ BILANCIO
+        highlight: false
+      - label: Verbale assemblea ordinaria 16-02-2025 - Approvazione bilancio
         file: /media/documents/VERBALE-ASSEMBLEA-ORIDNARIA-16-02-2025-APPROVAZ-BILANCIO.pdf
+        highlight: false
       - label: Verbale del CSR 29-01-2025
         file: /media/documents/Verbale-del-CSR-29-01-2025.pdf
+        highlight: false
       - label: Verbale del CSR 22-01-2025
         file: /media/documents/Verbale-del-CSR-22-01-2025.pdf
+        highlight: false
       - label: Verbale CSR 08-01-2025
         file: /media/documents/Verbale-CSR-08-01-2025.pdf
+        highlight: false
   - type: file_list
     heading: Deliberazioni 2024
     files:
       - label: Verbale CSR 18-12-2024
         file: /media/documents/Verbale-CSR-18-12-2024.pdf
-      - label: VERBALE ASSEMBLEA ELETTIVA 15-12-2024
+        highlight: false
+      - label: Verbale assemblea elettiva 15-12-2024
         file: /media/documents/VERBALE-ASSEMBLEA-ELETTIVA-15-12-2024.pdf
+        highlight: false
       - label: Verbale di riunione del direttivo del 09-10-2024
         file: /media/documents/Verbale-di-riunione-del-direttivo-del-09-10-2024-.pdf
+        highlight: false
       - label: Verbale di riunione del direttivo del 19-09-2024
         file: /media/documents/Verbale-di-riunione-del-direttivo-del-19-09-2024.pdf
+        highlight: false
       - label: Verbale di riunione del direttivo del 28-08-2024
         file: /media/documents/Verbale-di-riunione-del-direttivo-del-28-08-2024-.pdf
+        highlight: false
       - label: Verbale-riunione-direttivo-del-10-06-2024
         file: /media/documents/Verbale-riunione-direttivo-del-10-06-2024.pdf
+        highlight: false
       - label: Verbale di riunione del direttivo del 08-05-2024
         file: /media/documents/Verbale-di-riunione-del-direttivo-del-08-05-2024.pdf
+        highlight: false
       - label: Verbale-Assemblea-10-03-2024-e-bilancio-consult
         file: /media/documents/Verbale-Assemblea-10-03-2024-e-bilancio-consult.pdf
+        highlight: false
       - label: Verbale CSR - 06-03-2024
         file: /media/documents/Verbale-CSR-06-03-2024.pdf
+        highlight: false
       - label: Verbale CSR del 24-01-2024
         file: /media/documents/Verbale-CSR-del-24-01-2024.pdf
+        highlight: false
       - label: Verbale-CSR-17-01-2024
         file: /media/documents/Verbale-CSR-17-01-2024.pdf
+        highlight: false
   - type: file_list
     heading: Deliberazioni 2023
     files:
       - label: Verbale-CSR-29-11-2023
         file: /media/documents/Verbale-CSR-29-11-2023.pdf
+        highlight: false
       - label: Verbale-CSR-21-11-2023
         file: /media/documents/Verbale-CSR-21-11-2023.pdf
+        highlight: false
       - label: Verbale-CSR-06-09-2023
         file: /media/documents/Verbale-CSR-06-09-2023.pdf
+        highlight: false
       - label: Verbale-CSR-19-01-2023
         file: /media/documents/Verbale-CSR-19-01-2023.pdf
+        highlight: false
       - label: Verbale-CSR-12-01-2023
         file: /media/documents/Verbale-CSR-12-01-2023.pdf
+        highlight: false
   - type: file_list
     heading: Deliberazioni 2022
     files:
       - label: Verbale CSR 24-11-2022
         file: /media/documents/Verbale-CSR-24-11-2022.pdf
+        highlight: false
       - label: Verbale di assemblea 13 ottobre 2022
         file: /media/documents/Verbale-di-assemblea-13-ottobre-2022.pdf
+        highlight: false
       - label: Verbale_assemblea 11-02-2022
         file: /media/documents/Verbale_assemblea-11-02-2022.pdf
+        highlight: false
       - label: Verbale riunione 28 gennaio 2022
         file: /media/documents/Verbale-riunione-28-gennaio-2022.pdf
+        highlight: false
       - label: Verbale_riunione_13-01-2022
         file: /media/documents/Verbale_riunione_13-01-2022.pdf
+        highlight: false
   - type: file_list
     heading: Deliberazioni 2021
     files:
       - label: Verbale_assemblea_elettiva_12-12-2021
         file: /media/documents/Verbale_assemblea_elettiva_12-12-2021.pdf
+        highlight: false
       - label: Verbale riunione 22-11-2021
         file: /media/documents/Verbale-riunione-22-11-2021.pdf
+        highlight: false
       - label: Verbale_riunione del 14-10-21
         file: /media/documents/Verbale_riunione-del-14-10-21.pdf
+        highlight: false
       - label: Verbale CSR 25-06-2021
         file: /media/documents/Verbale-CSR-25-06-2021.pdf
+        highlight: false
       - label: Verbale CSR 21-06-2021
         file: /media/documents/Verbale-CSR-21-06-2021.pdf
+        highlight: false
       - label: verbale riunione 8 gennaio 2021
         file: /media/documents/verbale-riunione-8-gennaio-2021.pdf
+        highlight: false
+seo:
+  noindex: false
 legacy:
   wordpress_id: 2882
   url: https://rovigoscacchi.it/deliberazioni-del-circolo/
