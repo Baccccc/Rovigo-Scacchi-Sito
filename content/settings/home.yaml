@@ -13,12 +13,15 @@ sections:
     link:
       label: Vedi tutte le notizie
       url: /notizie/
-  - type: text
+  - type: image_text
     heading: Corsi di scacchi
-    body: Scopri il corso per principianti e gli incontri settimanali del Circolo.
-      Scrivici per conoscere il gruppo più adatto a te.
+    image: /media/images/dsc02549-1365x2048.jpg
+    alt: Foto ravvicinata di una serie di scacchiere e dietro un banner del circolo
+      di scacchi
+    body: Da oggi cominciano corsi di scacchi per tutte le età e livelli. Potete
+      trovare più informazioni nella scheda dedicata.
     link:
-      label: Scopri i corsi
+      label: Vedi tutti i corsi
       url: /corsi/
   - type: tournament_categories
     heading: Tornei e competizioni
@@ -75,10 +78,10 @@ sections:
         alt: Tre giocatori del circolo posano con i premi accanto a una scacchiera
   - type: recent_gallery
     heading: Il circolo in immagini
+    limit: 6
     link:
       label: Vedi tutte le foto
       url: /galleria/
-    limit: 6
   - type: map
     heading: Dove giochiamo
     map_location: administrative
