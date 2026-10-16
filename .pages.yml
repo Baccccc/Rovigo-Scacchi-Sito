@@ -113,211 +113,6 @@ content:
                 summary: "{index}. {heading}"
             blockKey: type
             blocks:
-              - name: text
-                label: Testo
-                fields:
-                  - name: heading
-                    label: Titolo sezione
-                    type: string
-                  - name: body
-                    label: Testo
-                    type: rich-text
-                    options:
-                      format: markdown
-                      media: images
-                  - name: link
-                    label: Pulsante
-                    type: object
-                    fields:
-                      - name: label
-                        label: Testo del link
-                        type: string
-                        required: true
-                      - name: url
-                        label: Destinazione
-                        type: string
-                        required: true
-                        pattern:
-                          regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
-                          message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
-              - name: history
-                label: Storia del circolo
-                fields:
-                  - name: heading
-                    label: Titolo sezione
-                    type: string
-                    required: true
-                  - name: chapters
-                    label: Capitoli
-                    type: object
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{index}. {title}"
-                    fields:
-                      - name: title
-                        label: Titolo capitolo
-                        type: string
-                        required: true
-                      - name: body
-                        label: Testo capitolo
-                        type: rich-text
-                        required: true
-                        options:
-                          format: markdown
-                          media: images
-                      - name: image
-                        label: Immagine illustrativa
-                        type: image
-                        options:
-                          media: images
-                      - name: alt
-                        label: Descrizione immagine
-                        type: string
-              - name: image_text
-                label: Immagine e testo
-                fields:
-                  - name: heading
-                    label: Titolo
-                    type: string
-                  - &a2
-                    name: image
-                    label: Immagine
-                    type: image
-                    options: &a1
-                      media: images
-                  - name: alt
-                    label: Descrizione immagine
-                    type: string
-                  - name: rotating_images
-                    label: Foto alternate (3)
-                    type: object
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: Foto {index}
-                    fields:
-                      - name: image
-                        label: Immagine
-                        type: image
-                        options: *a1
-                        required: true
-                      - name: alt
-                        label: Descrizione per accessibilità
-                        type: string
-                        required: true
-                  - name: body
-                    label: Testo
-                    type: rich-text
-                    options:
-                      format: markdown
-                      media: images
-                  - name: link
-                    label: Pulsante
-                    type: object
-                    fields: &a3
-                      - &a11
-                        name: label
-                        label: Testo del link
-                        type: string
-                        required: true
-                      - &a12
-                        name: url
-                        label: Destinazione
-                        type: string
-                        required: true
-                        description: "Percorso /pagina/ oppure URL https://, mailto: o tel:"
-                        pattern:
-                          regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
-                          message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
-              - name: gallery
-                label: Galleria fotografica
-                description: "Nella pagina Galleria le foto arrivano da sole dalla cartella Media > Immagini > galleria: qui non serve aggiungerle."
-                fields:
-                  - name: heading
-                    label: Titolo
-                    type: string
-                  - name: images
-                    label: Fotografie
-                    type: object
-                    fields:
-                      - name: image
-                        label: Immagine
-                        type: image
-                        options: *a1
-                        required: true
-                      - name: alt
-                        label: Descrizione per accessibilità
-                        type: string
-                        required: true
-                      - name: added_on
-                        label: Data di aggiunta alla galleria
-                        type: date
-                        required: true
-                        description: "La home mostra prima le foto con la data più recente. Per le foto importate, il giorno 1 indica il mese di pubblicazione originario."
-                      - name: caption
-                        label: Didascalia
-                        type: string
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: Foto {index}
-                  - name: link
-                    label: Pulsante sotto la galleria
-                    type: object
-                    fields: *a3
-              - name: recent_gallery
-                label: Ultime foto caricate
-                fields:
-                  - name: heading
-                    label: Titolo sezione
-                    type: string
-                    required: true
-                  - name: limit
-                    label: Numero di foto da mostrare
-                    type: number
-                    default: 6
-                    options:
-                      min: 1
-                      max: 100
-                  - name: link
-                    label: Pulsante sotto le foto
-                    type: object
-                    fields: *a3
-              - name: map
-                label: Mappa del circolo
-                fields:
-                  - name: heading
-                    label: Titolo
-                    type: string
-                  - name: map_location
-                    label: Sede mostrata nella mappa
-                    type: select
-                    options:
-                      values:
-                        - label: Sede operativa
-                          value: operational
-                        - label: Sede amministrativa
-                          value: administrative
-                    default: operational
-                  - name: link
-                    label: Pulsante
-                    type: object
-                    fields: *a3
-              - name: documents
-                label: Documenti scaricabili
-                fields:
-                  - name: heading
-                    label: Titolo
-                    type: string
-                  - name: documents
-                    label: Documenti
-                    type: reference
-                    options:
-                      collection: documents
-                      value: "{path}"
-                      label: "{primary}"
-                      multiple: true
               - name: file_list
                 label: Elenco di file
                 description: "Carica i file uno per uno. Sul sito si vede il Testo da mostrare, non il nome del file."
@@ -358,6 +153,44 @@ content:
                         label: Metti in evidenza
                         type: boolean
                         default: false
+              - name: game
+                label: Partita con scacchiera
+                fields:
+                  - name: game
+                    label: Partita
+                    type: reference
+                    options:
+                      collection: games
+                      value: "{path}"
+                      label: "{primary}"
+                      multiple: false
+              - name: text
+                label: Testo
+                fields:
+                  - name: heading
+                    label: Titolo sezione
+                    type: string
+                  - name: body
+                    label: Testo
+                    type: rich-text
+                    options:
+                      format: markdown
+                      media: images
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields:
+                      - name: label
+                        label: Testo del link
+                        type: string
+                        required: true
+                      - name: url
+                        label: Destinazione
+                        type: string
+                        required: true
+                        pattern:
+                          regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                          message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
               - name: cards
                 label: Schede con link
                 fields:
@@ -372,7 +205,12 @@ content:
                         label: Titolo
                         type: string
                         required: true
-                      - *a2
+                      - &a2
+                        name: image
+                        label: Immagine
+                        type: image
+                        options: &a1
+                          media: images
                       - name: alt
                         label: Descrizione immagine
                         type: string
@@ -385,17 +223,174 @@ content:
                       - name: link
                         label: Link
                         type: object
-                        fields: *a3
+                        fields: &a3
+                          - &a11
+                            name: label
+                            label: Testo del link
+                            type: string
+                            required: true
+                          - &a12
+                            name: url
+                            label: Destinazione
+                            type: string
+                            required: true
+                            description: "Percorso /pagina/ oppure URL https://, mailto: o tel:"
+                            pattern:
+                              regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                              message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
                     list:
                       collapsible:
                         collapsed: true
                         summary: "{index}. {title}"
-              - name: tournament_categories
-                label: Categorie tornei condivise
+              - name: table
+                label: Tabella generica
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: columns
+                    label: Intestazioni
+                    type: string
+                    list: true
+                  - name: rows
+                    label: Righe
+                    type: object
+                    fields:
+                      - name: cells
+                        label: Celle
+                        type: string
+                        list: true
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: Riga {index}
+              - name: map
+                label: Mappa del circolo
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: map_location
+                    label: Sede mostrata nella mappa
+                    type: select
+                    options:
+                      values:
+                        - label: Sede operativa
+                          value: operational
+                        - label: Sede amministrativa
+                          value: administrative
+                    default: operational
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields: *a3
+              - name: notice
+                label: Avviso e pulsante
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: body
+                    label: Testo
+                    type: rich-text
+                    options:
+                      format: markdown
+                      media: images
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields: *a3
+              - name: video
+                label: Video
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: file
+                    label: Video caricato
+                    type: file
+                    options:
+                      media: videos
+                  - name: url
+                    label: Oppure link al video esterno
+                    type: string
+                    pattern:
+                      regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                      message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
+                  - name: caption
+                    label: Didascalia
+                    type: string
+              - name: image_text
+                label: Immagine e testo
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - *a2
+                  - name: alt
+                    label: Descrizione immagine
+                    type: string
+                  - name: rotating_images
+                    label: Foto alternate (3)
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: Foto {index}
+                    fields:
+                      - name: image
+                        label: Immagine
+                        type: image
+                        options: *a1
+                        required: true
+                      - name: alt
+                        label: Descrizione per accessibilità
+                        type: string
+                        required: true
+                  - name: body
+                    label: Testo
+                    type: rich-text
+                    options:
+                      format: markdown
+                      media: images
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields: *a3
+              - name: history
+                label: Storia del circolo
                 fields:
                   - name: heading
                     label: Titolo sezione
                     type: string
+                    required: true
+                  - name: chapters
+                    label: Capitoli
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{index}. {title}"
+                    fields:
+                      - name: title
+                        label: Titolo capitolo
+                        type: string
+                        required: true
+                      - name: body
+                        label: Testo capitolo
+                        type: rich-text
+                        required: true
+                        options:
+                          format: markdown
+                          media: images
+                      - name: image
+                        label: Immagine illustrativa
+                        type: image
+                        options:
+                          media: images
+                      - name: alt
+                        label: Descrizione immagine
+                        type: string
               - name: people
                 label: Consiglio e persone
                 fields:
@@ -427,22 +422,67 @@ content:
                       collapsible:
                         collapsed: true
                         summary: "{index}. {name}"
-              - name: notice
-                label: Avviso e pulsante
+              - name: contact
+                label: Contatti e orari del circolo
                 fields:
                   - name: heading
                     label: Titolo
                     type: string
-                  - name: body
-                    label: Testo
-                    type: rich-text
+                  - name: show_map_link
+                    label: Mostra mappa e indicazioni
+                    type: boolean
+                    default: true
+                  - name: map_location
+                    label: Sede mostrata nella mappa
+                    type: select
                     options:
-                      format: markdown
-                      media: images
+                      values:
+                        - label: Sede operativa
+                          value: operational
+                        - label: Sede amministrativa
+                          value: administrative
+                    default: operational
+                  - name: hours_intro
+                    label: Avviso prima delle note sugli orari
+                    type: text
+              - name: recent_gallery
+                label: Ultime foto caricate
+                fields:
+                  - name: heading
+                    label: Titolo sezione
+                    type: string
+                    required: true
+                  - name: limit
+                    label: Numero di foto da mostrare
+                    type: number
+                    default: 6
+                    options:
+                      min: 1
+                      max: 100
                   - name: link
-                    label: Pulsante
+                    label: Pulsante sotto le foto
                     type: object
                     fields: *a3
+              - name: documents
+                label: Documenti scaricabili
+                fields:
+                  - name: heading
+                    label: Titolo
+                    type: string
+                  - name: documents
+                    label: Documenti
+                    type: reference
+                    options:
+                      collection: documents
+                      value: "{path}"
+                      label: "{primary}"
+                      multiple: true
+              - name: tournament_categories
+                label: Categorie tornei condivise
+                fields:
+                  - name: heading
+                    label: Titolo sezione
+                    type: string
               - name: news_list
                 label: Elenco automatico notizie
                 fields:
@@ -497,82 +537,42 @@ content:
                     options:
                       min: 1
                       max: 100
-              - name: game
-                label: Partita con scacchiera
-                fields:
-                  - name: game
-                    label: Partita
-                    type: reference
-                    options:
-                      collection: games
-                      value: "{path}"
-                      label: "{primary}"
-                      multiple: false
-              - name: contact
-                label: Contatti e orari del circolo
+              - name: gallery
+                label: Galleria fotografica
+                description: "Nella pagina Galleria le foto arrivano da sole dalla cartella Media > Immagini > galleria: qui non serve aggiungerle."
                 fields:
                   - name: heading
                     label: Titolo
                     type: string
-                  - name: show_map_link
-                    label: Mostra mappa e indicazioni
-                    type: boolean
-                    default: true
-                  - name: map_location
-                    label: Sede mostrata nella mappa
-                    type: select
-                    options:
-                      values:
-                        - label: Sede operativa
-                          value: operational
-                        - label: Sede amministrativa
-                          value: administrative
-                    default: operational
-                  - name: hours_intro
-                    label: Avviso prima delle note sugli orari
-                    type: text
-              - name: table
-                label: Tabella generica
-                fields:
-                  - name: heading
-                    label: Titolo
-                    type: string
-                  - name: columns
-                    label: Intestazioni
-                    type: string
-                    list: true
-                  - name: rows
-                    label: Righe
+                  - name: images
+                    label: Fotografie
                     type: object
                     fields:
-                      - name: cells
-                        label: Celle
+                      - name: image
+                        label: Immagine
+                        type: image
+                        options: *a1
+                        required: true
+                      - name: alt
+                        label: Descrizione per accessibilità
                         type: string
-                        list: true
+                        required: true
+                      - name: added_on
+                        label: Data di aggiunta alla galleria
+                        type: date
+                        required: true
+                        description: "La home mostra prima le foto con la data più recente. Per le foto importate, il giorno 1 indica il mese di pubblicazione originario."
+                      - name: caption
+                        label: Didascalia
+                        type: string
                     list:
                       collapsible:
                         collapsed: true
-                        summary: Riga {index}
-              - name: video
-                label: Video
-                fields:
-                  - name: heading
-                    label: Titolo
-                    type: string
-                  - name: file
-                    label: Video caricato
-                    type: file
-                    options:
-                      media: videos
-                  - name: url
-                    label: Oppure link al video esterno
-                    type: string
-                    pattern:
-                      regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
-                      message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
-                  - name: caption
-                    label: Didascalia
-                    type: string
+                        summary: Foto {index}
+                  - name: link
+                    label: Pulsante sotto la galleria
+                    type: object
+                    fields: *a3
           - &a7
             name: seo
             label: Anteprima nei motori di ricerca
