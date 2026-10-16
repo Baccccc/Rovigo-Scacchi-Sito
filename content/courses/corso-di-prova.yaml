@@ -1,0 +1,21 @@
+title: Corso di prova
+status: published
+added_at: 2026-10-16
+body: |+
+  # Titolo
+
+  ***Testo***
+
+  ### Sezione
+
+  ![](/media/images/1-13-600x600.jpg)
+
+excerpt: Corso di primo livello di scacchi per novizi.
+when: 10/10/2026
+where: San martino.....
+attachments:
+  - title: Locandina
+    file: /media/documents/visto-contabile.pdf
+inline_pdfs:
+  - file: /media/documents/covip-interactive-isc.pdf
+    title: prova prova pdf
