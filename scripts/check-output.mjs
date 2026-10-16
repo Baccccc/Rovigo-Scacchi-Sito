@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { adminRedirects } from './seo.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -12,6 +13,7 @@ const errors = [];
 const expected = new Set();
 
 for (const [from, to, status, ...extra] of redirectRules) {
+  if (adminRedirects.some(([adminFrom, adminTo]) => adminFrom === from && adminTo === to) && status === '302' && !extra.length) continue;
   if (!from?.startsWith('/') || !to?.startsWith('/') || status !== '301' || extra.length) errors.push(`Redirect non valido: ${[from, to, status, ...extra].join(' ')}`);
   if (to && !fs.existsSync(path.join(dist, to.replace(/^\//, ''), 'index.html')) && !fs.existsSync(path.join(dist, to.replace(/^\//, ''))) && !redirects.has(to)) errors.push(`Redirect ${from}: destinazione mancante ${to}`);
 }
