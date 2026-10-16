@@ -3,14 +3,18 @@ status: published
 sections:
   - type: file_list
     files:
-      - label: STATUTO 10-05-2026
+      - label: Statuto 10-05-2026
         file: /media/documents/STATUTO-10-05-2026.pdf
-      - label: STATUTO 13-09-2024 CIRCOLO SCACCHISTICO RODIGINO
+        highlight: false
+      - label: Statuto 13-09-2024
         file: /media/documents/STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf
-      - label: STATUTO 26-11-2023 - REGISTRATO_compressed
+        highlight: false
+      - label: Statuto 26-11-2023
         file: /media/documents/STATUTO-26-11-2023-REGISTRATO_compressed.pdf
+        highlight: false
       - label: Statuto 2006
         file: /media/documents/Statuto-2006.pdf
+        highlight: false
 seo:
   noindex: false
 legacy:
