@@ -88,6 +88,17 @@ sections:
     link:
       label: Vedi gli orari
       url: /orari-del-circolo/
+  - type: file_list
+    heading: Documenti per l'iscrizione al circolo
+    body: file per iscrizione e tesseramento
+    files:
+      - label: Richiesta di iscrizione
+        file: /media/documents/visto-contabile-2.pdf
+        note: Le iscrizioni 2026 scadono a novembre
+        highlight: true
+      - label: Richiesta di Tesseramento
+        file: /media/documents/covip-interactive-isc-1.pdf
+        highlight: false
 seo:
   title: Circolo Scacchistico Rodigino
   description: Benvenuti nel sito del Circolo scacchistico rodigino, questo è il
