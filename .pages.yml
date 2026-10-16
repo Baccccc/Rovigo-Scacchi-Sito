@@ -113,6 +113,33 @@ content:
                 summary: "{index}. {heading}"
             blockKey: type
             blocks:
+              - name: text
+                label: Testo
+                fields:
+                  - name: heading
+                    label: Titolo sezione
+                    type: string
+                  - name: body
+                    label: Testo
+                    type: rich-text
+                    options:
+                      format: markdown
+                      media: images
+                  - name: link
+                    label: Pulsante
+                    type: object
+                    fields:
+                      - name: label
+                        label: Testo del link
+                        type: string
+                        required: true
+                      - name: url
+                        label: Destinazione
+                        type: string
+                        required: true
+                        pattern:
+                          regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
+                          message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
               - name: file_list
                 label: Elenco di file
                 description: "Carica i file uno per uno. Sul sito si vede il Testo da mostrare, non il nome del file."
@@ -164,33 +191,6 @@ content:
                       value: "{path}"
                       label: "{primary}"
                       multiple: false
-              - name: text
-                label: Testo
-                fields:
-                  - name: heading
-                    label: Titolo sezione
-                    type: string
-                  - name: body
-                    label: Testo
-                    type: rich-text
-                    options:
-                      format: markdown
-                      media: images
-                  - name: link
-                    label: Pulsante
-                    type: object
-                    fields:
-                      - name: label
-                        label: Testo del link
-                        type: string
-                        required: true
-                      - name: url
-                        label: Destinazione
-                        type: string
-                        required: true
-                        pattern:
-                          regex: '^(|https://\S+|/(?!/)\S*|mailto:\S+|tel:\S+|#\S+)$'
-                          message: "Usa un percorso del sito (/pagina/) o un link https://, mailto: o tel:"
               - name: cards
                 label: Schede con link
                 fields:
@@ -757,120 +757,6 @@ content:
     label: Contenuti da aggiornare
     type: group
     items:
-      - name: courses
-        label: Corsi
-        description: Ogni corso ha una card e una pagina dedicata. Le bozze non sono visibili sul sito; quando non ci sono corsi pubblicati, la pagina Corsi mostra un avviso e il richiamo in home si nasconde.
-        type: collection
-        path: content/courses
-        format: yaml
-        filename:
-          template: "{primary}.yaml"
-          field: false
-        operations:
-          create: true
-          rename: false
-          delete: true
-        view:
-          primary: title
-          fields:
-            - title
-            - status
-            - added_at
-          search:
-            - title
-          sort:
-            - title
-            - added_at
-          default:
-            sort: added_at
-            order: desc
-        fields:
-          - *a4
-          - *a5
-          - &added_at
-            name: added_at
-            label: Aggiunto il
-            type: date
-            readonly: true
-            options:
-              format: yyyy-MM-dd
-              time: false
-          - name: body
-            label: Testo del corso
-            type: rich-text
-            options:
-              format: markdown
-              media: images
-          - name: excerpt
-            label: Descrizione breve per la card
-            type: text
-          - name: when
-            label: Quando
-            type: string
-          - name: where
-            label: Dove
-            type: string
-          - name: image
-            label: Immagine di copertina
-            type: image
-            options: *a1
-          - name: image_alt
-            label: Descrizione immagine
-            type: string
-          - name: attachments
-            label: Locandine e altri allegati
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{title}"
-            fields:
-              - name: title
-                label: Titolo allegato
-                type: string
-                required: true
-              - name: file
-                label: File
-                type: file
-                required: true
-                options:
-                  media: documents
-          - &pdfBlocks
-            name: inline_pdfs
-            label: PDF da mostrare in questo contenuto
-            description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: PDF {index} {title}
-            fields:
-              - name: document
-                label: Scegli un Documento PDF esistente
-                type: reference
-                options:
-                  collection: documents
-                  value: "{path}"
-                  label: "{primary}"
-              - name: file
-                label: Oppure carica un PDF
-                type: file
-                options:
-                  media: documents
-              - name: title
-                label: Titolo da mostrare
-                type: string
-                description: Obbligatorio solo se carichi un PDF direttamente.
-              - name: pages
-                label: Pagine da mostrare
-                type: string
-                description: "Vuoto = tutte. Esempio: 1,3-5."
-        commit:
-          templates:
-            create: "Corso · creazione: {filename} · {user}"
-            update: "Corso · modifica: {filename} · {user}"
-            delete: "Corso · eliminazione: {filename} · {user}"
-            rename: "Corso · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: news
         label: Notizie
         description: Aggiungi una notizia senza modificare codice. Rimane in bozza finché scegli Pubblicato.
@@ -905,7 +791,14 @@ content:
         fields:
           - *a4
           - *a5
-          - *added_at
+          - &added_at
+            name: added_at
+            label: Aggiunto il
+            type: date
+            readonly: true
+            options:
+              format: yyyy-MM-dd
+              time: false
           - name: date
             label: Data pubblicazione
             type: date
@@ -967,7 +860,36 @@ content:
               value: "{path}"
               label: "{primary}"
               multiple: true
-          - *pdfBlocks
+          - &pdfBlocks
+            name: inline_pdfs
+            label: PDF da mostrare in questo contenuto
+            description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: PDF {index} {title}
+            fields:
+              - name: document
+                label: Scegli un Documento PDF esistente
+                type: reference
+                options:
+                  collection: documents
+                  value: "{path}"
+                  label: "{primary}"
+              - name: file
+                label: Oppure carica un PDF
+                type: file
+                options:
+                  media: documents
+              - name: title
+                label: Titolo da mostrare
+                type: string
+                description: Obbligatorio solo se carichi un PDF direttamente.
+              - name: pages
+                label: Pagine da mostrare
+                type: string
+                description: "Vuoto = tutte. Esempio: 1,3-5."
           - name: games
             label: Partite collegate
             type: reference
@@ -1081,6 +1003,84 @@ content:
             update: "Torneo · modifica: {filename} · {user}"
             delete: "Torneo · eliminazione: {filename} · {user}"
             rename: "Torneo · nuovo nome: {oldFilename} → {newFilename} · {user}"
+      - name: courses
+        label: Corsi
+        description: Ogni corso ha una card e una pagina dedicata. Le bozze non sono visibili sul sito; quando non ci sono corsi pubblicati, la pagina Corsi mostra un avviso e il richiamo in home si nasconde.
+        type: collection
+        path: content/courses
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        operations:
+          create: true
+          rename: false
+          delete: true
+        view:
+          primary: title
+          fields:
+            - title
+            - status
+            - added_at
+          search:
+            - title
+          sort:
+            - title
+            - added_at
+          default:
+            sort: added_at
+            order: desc
+        fields:
+          - *a4
+          - *a5
+          - *added_at
+          - name: body
+            label: Testo del corso
+            type: rich-text
+            options:
+              format: markdown
+              media: images
+          - name: excerpt
+            label: Descrizione breve per la card
+            type: text
+          - name: when
+            label: Quando
+            type: string
+          - name: where
+            label: Dove
+            type: string
+          - name: image
+            label: Immagine di copertina
+            type: image
+            options: *a1
+          - name: image_alt
+            label: Descrizione immagine
+            type: string
+          - name: attachments
+            label: Locandine e altri allegati
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Titolo allegato
+                type: string
+                required: true
+              - name: file
+                label: File
+                type: file
+                required: true
+                options:
+                  media: documents
+          - *pdfBlocks
+        commit:
+          templates:
+            create: "Corso · creazione: {filename} · {user}"
+            update: "Corso · modifica: {filename} · {user}"
+            delete: "Corso · eliminazione: {filename} · {user}"
+            rename: "Corso · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: games
         label: Partite
         description: Visualizzazione delle mosse nel browser. Nessun motore scacchistico richiesto.
