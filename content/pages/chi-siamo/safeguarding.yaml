@@ -1,14 +1,16 @@
-{
-  "title": "Safeguarding",
-  "status": "published",
-  "sections": [
-    {
-      "type": "text",
-      "body": "- [CODICE DI CONDOTTA](/media/documents/Codice-di-condotta.pdf)\n\n- [MODELLO ORGANIZZATIVO](/media/documents/MOC-13032025-Corretto.pdf)"
-    }
-  ],
-  "legacy": {
-    "wordpress_id": 3800,
-    "url": "https://rovigoscacchi.it/safeguarding/"
-  }
-}
+title: Safeguarding
+status: published
+sections:
+  - type: documents
+    heading: Codice di condotta
+    documents:
+      - content/documents/codice-di-condotta-3810.yaml
+  - type: documents
+    heading: Modello organizzativo
+    documents:
+      - content/documents/moc-13032025-corretto-3809.yaml
+seo:
+  noindex: false
+legacy:
+  wordpress_id: 3800
+  url: https://rovigoscacchi.it/safeguarding/
