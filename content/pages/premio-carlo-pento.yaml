@@ -2,6 +2,12 @@ title: Premio Carlo Pento
 status: published
 sections:
   - type: file_list
+    heading: Anno 2027
+    files:
+      - label: Comunicazione genitori
+        file: /media/documents/covip-interactive-isc-2.pdf
+        highlight: false
+  - type: file_list
     heading: Anno 2026
     files:
       - label: Comunicazione ad atleti e genitori 2026
