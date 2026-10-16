@@ -2,19 +2,10 @@ title: Premio Carlo Pento
 status: published
 sections:
   - type: file_list
-    heading: Anno 2027
-    files:
-      - label: Comunicazione genitori
-        file: /media/documents/covip-interactive-isc-2.pdf
-        highlight: false
-  - type: file_list
     heading: Anno 2026
     files:
       - label: Comunicazione ad atleti e genitori 2026
         file: /media/documents/PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf
-        highlight: false
-      - label: Classifica premio carlo pento
-        file: /media/documents/12-CLASSIFICA-FINALE.pdf
         highlight: false
   - type: file_list
     heading: Anno 2025
