@@ -1,14 +1,21 @@
-{
-  "title": "Statuto del circolo",
-  "status": "published",
-  "sections": [
-    {
-      "type": "text",
-      "body": "- [Statuto 10-05-2026](/media/documents/STATUTO-10-05-2026.pdf)\n\n- [Statuto 13-09-2024](/media/documents/STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf)\n\n- [Statuto 26-11-2023](/media/documents/STATUTO-26-11-2023-REGISTRATO_compressed.pdf)\n\n- [Statuto originario 2006](/media/documents/Statuto-2006.pdf)"
-    }
-  ],
-  "legacy": {
-    "wordpress_id": 2458,
-    "url": "https://rovigoscacchi.it/statuto-del-circolo/"
-  }
-}
+title: Statuto del circolo
+status: published
+sections:
+  - type: text
+    body: |+
+      - [Statuto 10-05-2026](/media/documents/STATUTO-10-05-2026.pdf)
+      - [Statuto 13-09-2024](/media/documents/STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf)
+      - [Statuto 26-11-2023](/media/documents/STATUTO-26-11-2023-REGISTRATO_compressed.pdf)
+      - [Statuto originario 2006](/media/documents/Statuto-2006.pdf)
+
+  - type: documents
+    documents:
+      - content/documents/statuto-10-05-2026-4575.yaml
+      - content/documents/statuto-13-09-2024-circolo-scacchistico-rodigino-2968.yaml
+      - content/documents/statuto-26-11-2023-registrato-compressed-2586.yaml
+      - content/documents/statuto-2006-2635.yaml
+seo:
+  noindex: false
+legacy:
+  wordpress_id: 2458
+  url: https://rovigoscacchi.it/statuto-del-circolo/
