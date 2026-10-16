@@ -1,12 +1,16 @@
 title: Statuto del circolo
 status: published
 sections:
-  - type: documents
-    documents:
-      - content/documents/statuto-10-05-2026-4575.yaml
-      - content/documents/statuto-13-09-2024-circolo-scacchistico-rodigino-2968.yaml
-      - content/documents/statuto-26-11-2023-registrato-compressed-2586.yaml
-      - content/documents/statuto-2006-2635.yaml
+  - type: file_list
+    files:
+      - label: STATUTO 10-05-2026
+        file: /media/documents/STATUTO-10-05-2026.pdf
+      - label: STATUTO 13-09-2024 CIRCOLO SCACCHISTICO RODIGINO
+        file: /media/documents/STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf
+      - label: STATUTO 26-11-2023 - REGISTRATO_compressed
+        file: /media/documents/STATUTO-26-11-2023-REGISTRATO_compressed.pdf
+      - label: Statuto 2006
+        file: /media/documents/Statuto-2006.pdf
 seo:
   noindex: false
 legacy:
