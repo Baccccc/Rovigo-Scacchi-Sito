@@ -1313,6 +1313,28 @@ content:
             update: "Categoria notizie · modifica: {filename} · {user}"
             delete: "Categoria notizie · eliminazione: {filename} · {user}"
             rename: "Categoria notizie · nuovo nome: {oldFilename} → {newFilename} · {user}"
+      - name: board_archive
+        label: Archivio consigli direttivi
+        description: "Consigli direttivi passati. Restano salvati qui ma non si vedono sul sito. Per cambiare il consiglio attuale apri Pagine principali > chi-siamo > Consiglio direttivo."
+        type: collection
+        path: content/archive/consigli-direttivi
+        format: yaml
+        filename:
+          template: "{primary}.yaml"
+          field: false
+        operations:
+          create: false
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields: [ title, status ]
+          search: [ title ]
+          sort: [ title ]
+        fields: [ *a4, *a5, *a6, *a7, *a9 ]
+        commit:
+          templates:
+            update: "Archivio consigli · modifica: {filename} · {user}"
       - name: navigation
         label: Menu e piè di pagina
         type: file

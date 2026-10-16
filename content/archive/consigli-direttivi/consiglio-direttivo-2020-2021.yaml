@@ -1,8 +1,8 @@
-title: 2° Consiglio Direttivo 2022-2024
-status: published
+title: Consiglio Direttivo 2020-2021
+status: archived
 sections:
   - type: text
-    body: 2° Consiglio 2022-2024
+    body: Consiglio 2020-2021
   - type: people
     heading: Il nostro consiglio direttivo
     people:
@@ -13,14 +13,14 @@ sections:
         role: Vice Presidente
         image: /media/images/Ermanno.jpg
       - name: Fabio Zerba
-        role: Segretario
+        role: Consigliere
         image: /media/images/zerga.jpg
       - name: Nicola Aliberti
         role: Consigliere
         image: /media/images/Nicola.jpg
-      - name: Riccardo Pigato
+      - name: Andrea Martarello
         role: Consigliere
-        image: /media/images/Riccardo-Pigato.jpg
+        image: /media/images/Andrea.jpg
       - name: Michele Rizzo
         role: Consigliere
         image: /media/images/Michele.jpg
@@ -28,10 +28,10 @@ sections:
         role: Tesoriere
         image: /media/images/Graziano.jpg
   - type: text
-    body: "**[1° Consiglio 2022-2024](/consiglio-direttivo-1-consiglio/)** ·
-      **[Consiglio 2020-2021](/consiglio-direttivo-2020-2021/)**"
+    body: "**[1° Consiglio 2022-2024](/consiglio-direttivo-1-consiglio/)** · **[2°
+      Consiglio 2022-2024](/consiglio/)**"
 seo:
   noindex: false
 legacy:
-  wordpress_id: 2450
-  url: https://rovigoscacchi.it/consiglio/
+  wordpress_id: 2573
+  url: https://rovigoscacchi.it/consiglio-direttivo-2020-2021/

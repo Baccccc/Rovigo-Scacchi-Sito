@@ -1,8 +1,8 @@
-title: 1° Consiglio Direttivo 2022 - 2024
-status: published
+title: 2° Consiglio Direttivo 2022-2024
+status: archived
 sections:
   - type: text
-    body: 1° Consiglio 2022 - 2024
+    body: 2° Consiglio 2022-2024
   - type: people
     heading: Il nostro consiglio direttivo
     people:
@@ -18,9 +18,9 @@ sections:
       - name: Nicola Aliberti
         role: Consigliere
         image: /media/images/Nicola.jpg
-      - name: Giovannino Landi
+      - name: Riccardo Pigato
         role: Consigliere
-        image: /media/images/Giovannino-Landi.jpg
+        image: /media/images/Riccardo-Pigato.jpg
       - name: Michele Rizzo
         role: Consigliere
         image: /media/images/Michele.jpg
@@ -28,10 +28,10 @@ sections:
         role: Tesoriere
         image: /media/images/Graziano.jpg
   - type: text
-    body: "**[2° Consiglio 2022-2024](/consiglio/)** · **[Consiglio
-      2020-2021](/consiglio-direttivo-2020-2021/)**"
+    body: "**[1° Consiglio 2022-2024](/consiglio-direttivo-1-consiglio/)** ·
+      **[Consiglio 2020-2021](/consiglio-direttivo-2020-2021/)**"
 seo:
   noindex: false
 legacy:
-  wordpress_id: 2614
-  url: https://rovigoscacchi.it/consiglio-direttivo-1-consiglio/
+  wordpress_id: 2450
+  url: https://rovigoscacchi.it/consiglio/

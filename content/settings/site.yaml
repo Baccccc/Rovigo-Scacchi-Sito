@@ -6,6 +6,22 @@
   "timezone": "Europe/Rome",
   "redirects": [
     {
+      "from": "/consiglio-direttivo-2025-2027/",
+      "to": "/consiglio-direttivo/"
+    },
+    {
+      "from": "/consiglio-direttivo-1-consiglio/",
+      "to": "/consiglio-direttivo/"
+    },
+    {
+      "from": "/consiglio-direttivo-2020-2021/",
+      "to": "/consiglio-direttivo/"
+    },
+    {
+      "from": "/consiglio/",
+      "to": "/consiglio-direttivo/"
+    },
+    {
       "from": "/partite/slug/partite-dei-nostri-giovani/",
       "to": "/partite/"
     },
