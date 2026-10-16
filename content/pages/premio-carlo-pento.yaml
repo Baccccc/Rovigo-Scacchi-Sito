@@ -6,33 +6,46 @@ sections:
     files:
       - label: Comunicazione ad atleti e genitori 2026
         file: /media/documents/PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf
+        highlight: false
+      - label: Classifica premio carlo pento
+        file: /media/documents/12-CLASSIFICA-FINALE.pdf
+        highlight: false
   - type: file_list
     heading: Anno 2025
     files:
       - label: Comunicazione ad atleti e genitori
         file: /media/documents/PREMIO-GIOVANILE-Comunicazione-2025-1.pdf
+        highlight: false
       - label: Regolamento premio Carlo Pento 2025
         file: /media/documents/REGOLAMENTO-PREMIO-PENTO-2025-Variazione-con-Delibera-del-09-07-2025.pdf
+        highlight: false
       - label: Classifica finale premio Carlo Pento 2025
         file: /media/documents/CLASSIFICA-FINALE-2025-MATRICI-UNITE.pdf
+        highlight: false
   - type: file_list
     heading: Anno 2024
     files:
       - label: Regolamento premio Carlo Pento 2024
         file: /media/documents/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-24-01-2024.pdf
+        highlight: false
       - label: Deliberazione del Consiglio del 06-03-2024
         file: /media/documents/Verbale-CSR-06-03-2024.pdf
+        highlight: false
       - label: Classifica finale premio Carlo Pento 2024
         file: /media/documents/RISULTATO-FINALE-PREMIO-CARLO-PENTO-2024-1.pdf
+        highlight: false
   - type: file_list
     heading: Anno 2023
     files:
       - label: Regolamento premio Carlo Pento 2023
         file: /media/documents/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-06-09-2023.pdf
+        highlight: false
       - label: Risultati premio Carlo Pento 2023
         file: /media/documents/MATRICI-CON-RISULTATI-PREMIO-CARLO-PENTO-2023.pdf
+        highlight: false
       - label: Punteggi Elo FIDE dei concorrenti
         file: /media/documents/PUNTEGGI-ELO-al-01-12-2023.pdf
+        highlight: false
 seo:
   noindex: false
 legacy:
