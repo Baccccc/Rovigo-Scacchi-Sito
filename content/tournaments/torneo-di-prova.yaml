@@ -1,0 +1,15 @@
+title: Torneo di prova
+status: published
+added_at: 2026-10-16
+category: promozionali
+start: 2026-01-10
+end: 2026-01-12
+date_label: 10/01/2026
+location: San Martino di Venezze
+cover:
+  image: /media/images/moodboard-video-mockup-reel-template-october-november-1.jpg
+inline_pdfs:
+  - document: content/documents/class-torneo-a-san-martino-2023-2946.yaml
+    title: Torneo di prova san martino
+seo:
+  noindex: false
