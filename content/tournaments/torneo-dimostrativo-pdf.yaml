@@ -1,13 +1,19 @@
 title: Torneo dimostrativo PDF (dati fittizi)
-status: published
+status: archived
+added_at: 2026-10-16
 category: promozionali
-date_label: Data fittizia · 15 ottobre 2026
 start: 2026-10-15
+date_label: Data fittizia · 15 ottobre 2026
 location: Luogo fittizio · Sala Demo
-body: |
-  **Questa è una pagina dimostrativa, non un torneo reale.** Nome, data e luogo sono fittizi.
+body: >-
+  **Questa è una pagina dimostrativa, non un torneo reale.** Nome, data e luogo
+  sono fittizi.
 
-  La classifica mostrata sotto è invece un PDF reale già pubblicato dal circolo per il 3° Trofeo Città di Rovigo. Qui viene visualizzata soltanto la prima pagina, per mostrare come scegliere le pagine di un documento da inserire nel torneo. Il PDF completo resta scaricabile.
+
+  La classifica mostrata sotto è invece un PDF reale già pubblicato dal circolo
+  per il 3° Trofeo Città di Rovigo. Qui viene visualizzata soltanto la prima
+  pagina, per mostrare come scegliere le pagine di un documento da inserire nel
+  torneo. Il PDF completo resta scaricabile.
 documents:
   - content/documents/3-trofeo-citta-di-rovigo-standing-3561.yaml
 inline_pdfs:
