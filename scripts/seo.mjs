@@ -5,6 +5,8 @@ import { parse } from 'yaml';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const canonicalOrigin = 'https://rovigoscacchi.it';
+// Scorciatoia fissa al pannello di Pages CMS: rovigoscacchi.it/admin apre il CMS.
+export const adminRedirects = [['/admin', 'https://app.pagescms.org/'], ['/admin/', 'https://app.pagescms.org/']];
 
 function fail(message) {
   throw new Error(`SEO: ${message}`);
@@ -118,6 +120,7 @@ export function generateSeoFiles({ dist, site, pages }) {
     if (from === to) fail(`Redirect verso se stesso: ${from}`);
     if (from === '/' || seenPages.has(from)) fail(`Il redirect nasconderebbe una pagina pubblicata: ${from}`);
     if (redirectMap.has(from)) fail(`Origine del redirect duplicata: ${from}`);
+    if (adminRedirects.some(([admin]) => admin === from)) fail(`Percorso riservato al pannello admin: ${from}`);
     redirectMap.set(from, to);
   }
   for (const from of redirectMap.keys()) {
@@ -129,7 +132,10 @@ export function generateSeoFiles({ dist, site, pages }) {
       current = redirectMap.get(current);
     }
   }
-  const redirectFile = [...redirectMap].map(([from, to]) => `${from} ${to} 301`).join('\n');
+  const redirectFile = [
+    ...adminRedirects.map(([from, to]) => `${from} ${to} 302`),
+    ...[...redirectMap].map(([from, to]) => `${from} ${to} 301`)
+  ].join('\n');
 
   fs.writeFileSync(path.join(output, 'sitemap.xml'), sitemap);
   fs.writeFileSync(path.join(output, 'robots.txt'), robots);
