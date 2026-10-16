@@ -1,14 +1,14 @@
 title: Safeguarding
 status: published
 sections:
-  - type: documents
-    heading: Codice di condotta
-    documents:
-      - content/documents/codice-di-condotta-3810.yaml
-  - type: documents
-    heading: Modello organizzativo
-    documents:
-      - content/documents/moc-13032025-corretto-3809.yaml
+  - type: file_list
+    heading: Documenti
+    files:
+      - label: Codice di condotta
+        file: /media/documents/Codice-di-condotta.pdf
+      - label: Modello organizzativo
+        file: /media/documents/MOC-13032025-Corretto.pdf
+        note: Versione corretta del 13-03-2025
 seo:
   noindex: false
 legacy:

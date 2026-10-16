@@ -130,6 +130,11 @@ function documentCard(record) {
   const file = safeUrl(record.file);
   return `<li class="document-item"><div><span class="item-kind">${escapeHtml(record.kind || 'Documento')}</span><h3>${escapeHtml(record.title)}</h3></div>${file ? `<a class="text-link" href="${attr(file)}" download>Scarica il documento <span aria-hidden="true">↗</span></a>` : ''}</li>`;
 }
+export function fileItem(item) {
+  const file = safeUrl(item.file);
+  const kind = path.extname(file).slice(1).toUpperCase() || 'File';
+  return `<li class="document-item${item.highlight ? ' is-highlighted' : ''}"><div><span class="item-kind">${escapeHtml(kind)}</span><h3><a href="${attr(file)}">${escapeHtml(item.label)}</a></h3>${item.note ? `<p class="document-note">${escapeHtml(item.note)}</p>` : ''}</div><a class="text-link" href="${attr(file)}" download>Scarica <span aria-hidden="true">↗</span></a></li>`;
+}
 function pdfViewer(record) {
   const file = safeUrl(record.file);
   if (!file || !/\.pdf$/i.test(file)) return '';
@@ -240,6 +245,10 @@ function renderBlock(block, context, options = {}) {
     case 'documents': {
       const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
       return `<section class="${sectionClass}">${title}<ul class="document-list">${items.map(documentCard).join('')}</ul></section>`;
+    }
+    case 'file_list': {
+      const files = (block.files || []).filter(item => item.label && safeUrl(item.file));
+      return `<section class="${sectionClass}">${title}${block.body ? `<div class="prose">${markdown(block.body)}</div>` : ''}<ul class="document-list">${files.map(fileItem).join('')}</ul></section>`;
     }
     case 'cards': return cardsSection(sectionClass, block);
     case 'tournament_categories': return cardsSection(sectionClass, context.settings.tournament_categories, ' shared-tournament-cards');

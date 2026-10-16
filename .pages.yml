@@ -318,6 +318,46 @@ content:
                       value: "{path}"
                       label: "{primary}"
                       multiple: true
+              - name: file_list
+                label: Elenco di file
+                description: "Carica i file uno per uno. Sul sito si vede il Testo da mostrare, non il nome del file."
+                fields:
+                  - name: heading
+                    label: Titolo sezione
+                    type: string
+                  - name: body
+                    label: Testo prima dei file
+                    type: rich-text
+                    options:
+                      format: markdown
+                      media: images
+                  - name: files
+                    label: File
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{index}. {label}"
+                    fields:
+                      - name: label
+                        label: Testo da mostrare
+                        type: string
+                        required: true
+                        description: "Il nome che vedono i visitatori. Esempio: Regolamento 2025."
+                      - name: file
+                        label: File
+                        type: file
+                        required: true
+                        options:
+                          media: documents
+                      - name: note
+                        label: Nota
+                        type: string
+                        description: "Facoltativa. Esempio: aggiornato a marzo 2026."
+                      - name: highlight
+                        label: Metti in evidenza
+                        type: boolean
+                        default: false
               - name: cards
                 label: Schede con link
                 fields:

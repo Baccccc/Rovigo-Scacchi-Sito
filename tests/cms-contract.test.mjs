@@ -4,7 +4,7 @@ import { parse,stringify } from 'yaml';
 import { config,validateRecord,publicUrl,isPublished,warnings } from '../scripts/cms-contract.mjs';
 // Editorial problems that Pages CMS cannot catch at save time only warn: they never block the deploy.
 const warns=(fn,pattern)=>{ warnings.length=0; assert.doesNotThrow(fn); assert.ok(warnings.some(w=>pattern.test(w)),`Avviso atteso: ${pattern}`); };
-import { contentPdfs, galleryPhotos, courseCard, courseAttachments } from '../scripts/build-site.mjs';
+import { contentPdfs, galleryPhotos, courseCard, courseAttachments, fileItem } from '../scripts/build-site.mjs';
 const news={title:'Notizia di prova',status:'published',date:'2026-09-26',body:'## Titolo\n\nTesto **editabile**, è così.\n\n- Una voce\n- Due voci'};
 test('Salvataggio completo: i campi svuotati non devono riapparire con il merge',()=>{
   // Regression observed on the hosted CMS: empty pgn_text was omitted and merge restored it.
@@ -131,4 +131,15 @@ test('I link controllati dal CMS al salvataggio accettano anche un campo vuoto',
   const url=patterns.find(f=>f.name==='url'); const re=new RegExp(url.pattern.regex);
   for(const ok of ['/tornei/','https://example.com','mailto:a@b.it','tel:+390425','#mappa']) assert.ok(re.test(ok),ok);
   for(const ko of ['javascript:alert(1)','//evil.com','http://x.it','www.sito.it']) assert.ok(!re.test(ko),ko);
+});
+test('Elenco di file: il sito mostra il testo scelto, mai il nome del file',()=>{
+  const page={title:'Prova',status:'published',sections:[{type:'file_list',heading:'Anno 2025',files:[{label:'Regolamento 2025',file:'/media/documents/REGOLAMENTO-2025-v2.pdf',note:'Aggiornato',highlight:true}]}]};
+  assert.doesNotThrow(()=>validateRecord('pages',page));
+  assert.throws(()=>validateRecord('pages',{...page,sections:[{type:'file_list',files:[{file:'/media/documents/a.pdf'}]}]}),/obbligatorio/);
+  assert.throws(()=>validateRecord('pages',{...page,sections:[{type:'file_list',files:[{label:'Foto',file:'/media/images/a.jpg'}]}]}),/libreria media/);
+  const html=fileItem(page.sections[0].files[0]);
+  assert.match(html,/>Regolamento 2025<\/a>/);
+  assert.match(html,/>PDF</);
+  assert.match(html,/is-highlighted/);
+  assert.doesNotMatch(html,/>REGOLAMENTO-2025-v2/);
 });
