@@ -3,5 +3,21 @@ status: draft
 added_at: 2026-11-22
 date: 2026-11-22
 excerpt: TORNEO DI NATALE - 20 DICEMBRE 2026
+categories:
+  - content/categories/il-club.yaml
+body: |-
+  Natale di scacchi a Rovigo’
+
+  8° Trofeo BVR Banca del Veneto Centrale
+
+  Rovigo 20 dicembre, 2026
+
+  Sede di gioco: Palazzo Casalini - Via Casalini, 10 - 45100 Rovigo
+
+  TORNEO OPEN
+
+  SENZA LIMITAZIONI DI PUNTEGGIO
+
+   OMOLOGATO PER LE VARIAZIONE ELO RAPID FIDE
 seo:
   noindex: false
