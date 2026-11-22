@@ -3,6 +3,8 @@ status: published
 added_at: 2026-11-22
 date: 2026-11-22
 excerpt: TORNEO DI NATALE - 20 DICEMBRE 2026
+cover:
+  image: /media/images/img20191221145926-1.jpg
 categories:
   - content/categories/il-club.yaml
 body: |-
