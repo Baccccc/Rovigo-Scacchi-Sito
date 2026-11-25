@@ -1,0 +1,15 @@
+title: Prova sintetica CMS 2026-11-25
+status: draft
+added_at: 2026-11-25
+body: "[Apri il
+  documento](https://rovigoscacchi.it/media/documents/3%C2%B0-Trofeo-Citta-di-R\
+  ovigo_standing.pdf)"
+hide_previous_documents: false
+attachments:
+  - title: Allegato sintetico di prova
+    file: /media/documents/prova-allegato-cms-20261125.txt
+inline_pdfs:
+  - file: /media/documents/prova-pdf-cms-20261125.pdf
+    title: PDF sintetico di prova
+seo:
+  noindex: false
