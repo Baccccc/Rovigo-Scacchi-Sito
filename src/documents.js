@@ -4,14 +4,6 @@ export function matchesDocumentQuery(text, query) {
   return normalizeDocumentSearch(query).trim().split(/\s+/).filter(Boolean).every(term => normalized.includes(term));
 }
 
-export async function copyDocumentLink(url, clipboard) {
-  try {
-    if (!clipboard?.writeText) return false;
-    await clipboard.writeText(url);
-    return true;
-  } catch { return false; }
-}
-
 export function initDocumentArchive(archive) {
   const field = archive.querySelector('[data-document-query]');
   const rows = [...archive.querySelectorAll('[data-document-search]')];
@@ -29,22 +21,6 @@ export function initDocumentArchive(archive) {
   field.addEventListener('input',update);
   archive.querySelector('form').addEventListener('submit',event => { event.preventDefault(); update(); });
   archive.querySelector('[data-document-filter]').hidden = false;
-  for (const button of archive.querySelectorAll('[data-copy-document]')) {
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      const row = button.closest('[data-document-search]');
-      const status = row.querySelector('[data-copy-status]');
-      const fallback = row.querySelector('[data-copy-fallback]');
-      const input = fallback.querySelector('input');
-      button.disabled = true;
-      status.textContent = '';
-      const copied = await copyDocumentLink(input.value, globalThis.navigator?.clipboard);
-      button.disabled = false;
-      fallback.hidden = copied;
-      status.textContent = copied ? 'Link copiato.' : 'Copia il link selezionato qui sotto.';
-      if (!copied) { input.focus(); input.select(); }
-    });
-  }
   update();
 }
 

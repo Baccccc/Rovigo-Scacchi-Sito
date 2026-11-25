@@ -491,16 +491,8 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .document-source a{color:inherit}
 .document-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 20px;flex:0 1 350px}
 .document-actions .text-link{font-size:.95rem}
-.copy-document-link{border:1px solid var(--ink);padding:10px 16px;background:transparent;color:var(--ink);font-weight:650;min-height:44px}
-.copy-document-link:hover{background:var(--ink);color:var(--paper)}
-.copy-document-link:disabled{opacity:.6;cursor:wait}
-.document-copy-status{flex-basis:100%;font-size:.9rem;margin:0;text-align:right}
-.document-copy-status:empty{display:none}
-.document-copy-fallback{flex-basis:100%;min-width:0}
-.document-copy-fallback label{display:block;margin-bottom:6px;font-size:.9rem}
-.document-copy-fallback input{width:100%;min-width:0;padding:10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
 /* Keep the original full logo, including its lettering, readable in the header. */
-.site-header .brand{width:240px;max-width:calc(100% - 112px)}
+.site-header .brand{width:210px;max-width:calc(100% - 112px)}
 .site-header .brand-logo{width:100%;height:auto;max-width:none}
-@media(max-width:600px){.site-header .header-row{gap:16px}.site-header .brand{width:210px}.site-header .brand-logo{width:100%;height:auto}}
-@media(max-width:700px){.document-archive .document-item{display:block}.document-actions{justify-content:flex-start;margin-top:16px}.document-copy-status{text-align:left}.document-filter-controls{flex-wrap:wrap}.document-filter-controls input{flex:1 1 190px}.document-filter-controls button{min-height:44px}.document-archive .document-item{padding-block:26px}}
+@media(max-width:600px){.site-header .header-row{gap:16px}.site-header .brand{width:185px}.site-header .brand-logo{width:100%;height:auto}}
+@media(max-width:700px){.document-archive .document-item{display:block}.document-actions{justify-content:flex-start;margin-top:16px}.document-filter-controls{flex-wrap:wrap}.document-filter-controls input{flex:1 1 190px}.document-filter-controls button{min-height:44px}.document-archive .document-item{padding-block:26px}}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collectDocumentArchive } from '../scripts/document-archive.mjs';
 import { documentArchiveView } from '../scripts/build-site.mjs';
-import { matchesDocumentQuery, copyDocumentLink } from '../src/documents.js';
+import { matchesDocumentQuery } from '../src/documents.js';
 
 const context = () => ({settings:{site:{url:'https://rovigoscacchi.it'},home:{status:'draft'}},collections:{documents:[],news:[],pages:[],courses:[],tournaments:[],games:[]},records:new Map()});
 const published = values => ({title:'Contenuto',status:'published',_url:'/contenuto/',...values});
@@ -59,19 +59,13 @@ test('URL pubblici normalizzati, nomi leggibili, filtro accenti e rifiuto di fil
   assert.equal(matchesDocumentQuery(result[0].title,'non esiste'),false);
 });
 
-test('La copia usa l’URL del file; API assente o negata richiede la selezione manuale', async () => {
-  const url='https://rovigoscacchi.it/media/documents/prova.pdf';
-  const copied=[];
-  assert.equal(await copyDocumentLink(url,{writeText:async text=>copied.push(text)}),true);
-  assert.deepEqual(copied,[url]);
-  assert.equal(await copyDocumentLink(url,undefined),false);
-  assert.equal(await copyDocumentLink(url,{writeText:async()=>{throw Error('NotAllowedError');}}),false);
+test('L’archivio mantiene ricerca e download senza controlli di copia, proteggendo i titoli HTML', () => {
   const data=context();
   data.collections.news.push(published({attachments:[{title:'Prova <script>',file:'/media/documents/prova.pdf'}]}));
   const html=documentArchiveView(collectDocumentArchive(data));
-  assert.match(html,/Copia link/);
-  assert.match(html,/readonly value="https:\/\/rovigoscacchi.it\/media\/documents\/prova.pdf"/);
+  assert.match(html,/data-document-query type="search"/);
+  assert.match(html,/href="\/media\/documents\/prova.pdf" download/);
+  assert.doesNotMatch(html,/Copia link|data-copy-|document-link-/);
   assert.match(html,/Prova &lt;script&gt;/);
   assert.doesNotMatch(html,/<script>/);
-  assert.match(html,/data-copy-status role="status"/);
 });
