@@ -75,7 +75,7 @@ Le pagine interne mantengono la stessa famiglia tipografica e lo stesso ritmo, m
 
 **Key Characteristics:**
 
-- Testata e hero della home riempiono il primo schermo: l'arancione sfuma gradualmente nel nero con una curvatura appena visibile verso i bordi, attraversata da guide verticali sottili.
+- Testata e hero della home riempiono il primo schermo: l'arancione sfuma gradualmente nel nero con una curvatura appena visibile verso i bordi, senza righe verticali decorative (richiesta del 25 novembre 2026).
 - Fotografie reali e titoli guidano la prima sezione e le notizie.
 - Carta chiara, filetti e spaziatura separano i contenuti senza sollevare le superfici.
 - Un solo carattere, DM Sans, costruisce tutta la gerarchia.
@@ -126,13 +126,13 @@ La prima sezione della home dispone fotografia, testo e un piccolo elenco di att
 
 ## Elevation & Depth
 
-Le superfici correnti sono piatte. Il CSS finale elimina le ombre nei sottomenu e usa filetti, differenze di tono e spazio per creare ordine. L'hero è un campo uniforme: le guide sono linee verticali semitrasparenti, non una sfumatura. Le transizioni di pulsanti e navigazione durano .15s; con preferenza di movimento ridotto vengono disattivate.
+Le superfici correnti sono piatte. Il CSS finale elimina le ombre nei sottomenu e usa filetti, differenze di tono e spazio per creare ordine. La hero conserva la sfumatura arancione e antracite e la grana; le righe verticali decorative sono state rimosse. Le transizioni di pulsanti e navigazione durano .15s; con preferenza di movimento ridotto vengono disattivate.
 
 **The Flat Surface Rule.** Le notizie e le schede si distinguono con immagine, tipografia e bordo superiore, senza ombre o fondi rialzati.
 
 ## Shapes
 
-La geometria è rettangolare e nitida (raggio 0px). Pulsanti, input e controlli di partita hanno angoli dritti. Le immagini conservano proporzioni definite e ritagli `object-fit: cover`; i contenuti editoriali privilegiano fotografie senza cornici decorative. Guide verticali e filetti sottili sono gli unici segni strutturali ricorrenti.
+La geometria è rettangolare e nitida (raggio 0px). Pulsanti, input e controlli di partita hanno angoli dritti. Le immagini conservano proporzioni definite e ritagli `object-fit: cover`; i contenuti editoriali privilegiano fotografie senza cornici decorative. I filetti sottili separano le sezioni; la hero non contiene righe verticali decorative.
 
 ## Components
 

@@ -71,9 +71,8 @@ h1,h2,h3,.footer-name,.search-results li a{font-family:inherit}h1,h2,h3{font-wei
   background-color:var(--brand);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0%20.20'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(to right,rgba(255,255,255,.13) 1px,transparent 1px),
     radial-gradient(ellipse 210% 140% at 50% -40%,var(--accent) 0%,var(--accent) 36%,var(--brand) 91%,var(--brand) 100%);
-  background-size:180px 180px,160px 160px,100% 100%;
+  background-size:180px 180px,100% 100%;
 }
 @media(min-width:851px){.menu-toggle{display:none}.site-header nav{display:block;position:static;max-height:none;overflow:visible;padding:0;background:transparent}.site-header nav>ul{display:flex}.site-header nav li ul{display:none;position:absolute}.site-header nav li:hover>ul,.site-header nav li:focus-within>ul{display:block}}
 @media(min-width:851px){.site-header nav>ul{gap:clamp(18px,2.4vw,36px)}.submenu-toggle{width:24px;height:44px;margin-left:-3px}}
