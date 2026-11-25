@@ -14,7 +14,7 @@ media:
       - gif
     rename: safe
   - name: documents
-    label: PDF e documenti
+    label: Tutti i documenti
     input: public/media/documents
     output: /media/documents
     extensions:
@@ -1222,8 +1222,8 @@ content:
             delete: "Partita · eliminazione: {filename} · {user}"
             rename: "Partita · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: documents
-        label: Documenti
-        description: "Gestisci qui le schede documento: titolo, tipo e file. Sul sito, la pagina Documenti include anche gli allegati dei contenuti pubblicati; puoi cercarli e usare Copia link per inserirli nelle notizie. Caricare un allegato non crea una scheda in questa raccolta."
+        label: Schede Documenti
+        description: "Lista ricercabile delle schede documento, per titolo o nome file. Questa raccolta non riunisce tutti gli upload: i file caricati direttamente negli allegati sono in Media > Tutti i documenti, ordinati per nome. La libreria media non offre vista a lista o ricerca configurabile. Caricare un allegato non crea una scheda in questa raccolta."
         type: collection
         path: content/documents
         format: yaml
