@@ -1,6 +1,7 @@
 ---
 name: Circolo Scacchistico Rodigino
 description: Identità editoriale essenziale per il sito del circolo
+logo: Marchio originale completo logo_def_idle.png con scritta, leggibile anche su mobile
 colors:
   primary-orange: "#ff7c0a"
   ink: "#242424"
