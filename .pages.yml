@@ -13,15 +13,6 @@ media:
       - avif
       - gif
     rename: safe
-    actions: &mediaUsage
-      - name: verifica-utilizzi
-        label: Verifica utilizzi prima di eliminare
-        workflow: check-usage.yml
-        ref: current
-        confirm:
-          title: Verificare gli utilizzi?
-          message: Il controllo legge i contenuti e segnala dove sono usati i file di questa cartella. Non elimina nulla.
-          button: Verifica
   - name: documents
     label: PDF e documenti
     input: public/media/documents
@@ -36,7 +27,6 @@ media:
       - csv
       - txt
     rename: safe
-    actions: *mediaUsage
   - name: pgn
     label: Partite PGN
     input: public/media/pgn
@@ -44,7 +34,6 @@ media:
     extensions:
       - pgn
     rename: safe
-    actions: *mediaUsage
   - name: videos
     label: Video
     input: public/media/videos
@@ -53,7 +42,6 @@ media:
       - mp4
       - webm
     rename: safe
-    actions: *mediaUsage
 content:
   - name: pages_and_contacts
     label: Pagine e contatti
@@ -1147,16 +1135,6 @@ content:
             rename: "Corso · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: games
         label: Partite
-        actions: &entryUsage
-          - name: verifica-utilizzi
-            label: Verifica utilizzi prima di eliminare
-            scope: entry
-            workflow: check-usage.yml
-            ref: current
-            confirm:
-              title: Verificare gli utilizzi?
-              message: Il controllo segnala quali contenuti citano questa scheda. Non elimina nulla.
-              button: Verifica
         description: Visualizzazione delle mosse nel browser. Nessun motore scacchistico richiesto.
         type: collection
         path: content/games
@@ -1245,7 +1223,6 @@ content:
             rename: "Partita · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: documents
         label: Documenti
-        actions: *entryUsage
         description: "Elenco delle schede documento, con nome, tipo e file. Dopo la pubblicazione trovi il file su rovigoscacchi.it/documenti/: usa Scarica il documento per aprirlo o copiarne il link. La libreria PDF e documenti contiene anche i file caricati direttamente negli altri contenuti."
         type: collection
         path: content/documents
@@ -1356,7 +1333,6 @@ content:
             update: Schede tornei · modifica · {user}
       - name: categories
         label: Categorie notizie
-        actions: *entryUsage
         description: Categorie selezionabili nelle notizie.
         type: collection
         path: content/categories
@@ -1395,7 +1371,6 @@ content:
             rename: "Categoria notizie · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: board_archive
         label: Archivio consigli direttivi
-        actions: *entryUsage
         description: "Consigli direttivi passati. Restano salvati qui ma non si vedono sul sito. Per cambiare il consiglio attuale apri Pagine principali > chi-siamo > Consiglio direttivo."
         type: collection
         path: content/archive/consigli-direttivi

@@ -1,6 +1,25 @@
 # Feedback CMS: bozza del 25 novembre 2026
 
-Stato: implementazione proposta, verifiche sul codice completate, collaudo nel pannello e decisione sul layout della libreria media ancora aperti. Nessun merge o deploy. Nessun contenuto, media o file esistente eliminato o modificato.
+Stato: implementazione proposta, verifiche sul codice completate, collaudo nel pannello e decisione sul layout della libreria media ancora aperti. Nessun merge. Nessun contenuto, media o file esistente eliminato o modificato.
+
+Correzione successiva alla creazione della PR #14: il push ha attivato automaticamente Cloudflare Workers Builds, che ha eseguito `npx wrangler preview` e pubblicato l'anteprima `agent/feedback-cms-ermanno` del Worker `rovigo-scacchi-sito` (ID `c254725d6a424c1a93a46481597956e3`). URL: https://agent-feedback-cms-ermanno-rovigo-scacchi-sito.rovigoscacchi.workers.dev. Il limite nessuna pubblicazione non è stato rispettato da questo effetto del push; l'automazione andava verificata prima. La produzione risulta modificata l'ultima volta il 22/11/2026 alle 17:23:57 UTC, con ultimo deployment alle 17:23:56 UTC. I controlli GitHub della PR sono tutti riusciti. Bac ha poi indicato esplicitamente di mantenere l’anteprima. La PR resta in bozza e il suo aggiornamento può rigenerare la stessa anteprima del branch; non si esegue merge verso main finché restano requisiti incompleti.
+
+## Audit dopo il chiarimento di Bac
+
+L'anteprima resta attiva per indicazione esplicita di Bac. È superata la precedente attesa di conferma per la sua rimozione. Il merge è autorizzato soltanto se tutti i punti risultano soddisfatti e verificati; al momento questa condizione non è raggiunta.
+
+| Richiesta | Esito attuale | Prova disponibile e parte mancante |
+| --- | --- | --- |
+| Upload diretto in tutti i selettori Documento | Implementato, non provato nel pannello | Schema e rendering coprono Notizie, Tornei, blocchi Documenti e PDF condivisi con Corsi/Partite. Test sulle funzioni originali del form confermano la conservazione dei riferimenti nascosti. Manca upload dal computer, salvataggio e riapertura nel CMS. |
+| Eliminazione intuitiva | Configurata, non provata nel pannello | Flag attivi per tutte le raccolte; menu e conferma presenti nel sorgente del prodotto. Eliminazioni simulate solo in memoria. Mancano prova della conferma senza cancellare dati reali e verifica del comportamento dell'account collaboratore. I media condivisi non hanno blocco automatico se ancora usati. |
+| Recuperare un URL e inserirlo nell'editor | Indagato, soluzione proposta non verificata dall'inizio alla fine | Sul sito reale `/documenti/` e un suo PDF rispondono HTTP 200, il PDF con tipo `application/pdf`. Il percorso via link Scarica esiste. Mancano copia del link, inserimento, salvataggio e riapertura nell'editor. Nessuna prova di comando nativo Copia URL nel servizio distribuito. |
+| Card Documenti in lista | Non soddisfatto per la libreria media; non configurabile dal repository | La raccolta Documenti era già una lista e ne sono migliorati i campi. La libreria media resta a card. La documentazione ufficiale limita `view.layout` alle raccolte; manca inoltre l'osservazione della schermata usata da Ermanno. |
+
+Pipeline verificata via API: il repository `Rovigo-Scacchi-Sito` ha un trigger di produzione limitato a `main`, con `npm run build` e `npx wrangler deploy`. La route `rovigoscacchi.it/*` serve il Worker `rovigo-scacchi-sito`. `/admin` risponde HTTP 302 verso `https://app.pagescms.org/`. Il sito statico e il servizio Pages CMS sono distinti: il merge aggiorna il codice e la configurazione `.pages.yml` su main, ma non modifica l'interfaccia del servizio SaaS.
+
+Blocco attuale: l'inventario degli strumenti restituisce `browsers: []`. Serve una sessione di browser collegata con il pannello Pages CMS raggiungibile sul branch di prova. Non è dimostrato che manchino credenziali: manca prima il collegamento al browser. Per l'upload occorre poter usare un file sintetico su quel branch; per l'eliminazione non si confermerà alcuna rimozione di contenuti reali.
+
+Proposta sul layout: mantenere Pages CMS ufficiale e provare la raccolta Documenti arricchita come alternativa per riconoscere i documenti. Se la richiesta resta la lista nella libreria di tutti i file caricati, occorre una modifica al prodotto Pages CMS; non è ottenibile aggiungendo `layout: list` alla configurazione media. Non sono stati creati nuovi CMS, istanze o account. La scelta non è stata assunta come accettazione di una soluzione equivalente.
 
 ## Caricamento degli allegati
 
@@ -26,7 +45,7 @@ Il sorgente ufficiale `components/file/file-options.tsx` mostra il comando Delet
 
 Comportamento: eliminare una scheda rimuove quella scheda, non i suoi file né i riferimenti negli altri contenuti. Il rendering omette i riferimenti mancanti alle schede e il controllo CMS li segnala. Eliminare un media ancora usato può invece lasciare link o immagini mancanti: la funzione nativa non impedisce l'operazione e questa bozza non dichiara il contrario.
 
-È proposta l'azione Verifica utilizzi prima di eliminare, con workflow in sola lettura: per Documenti, Partite, Categorie e Archivio cerca i riferimenti alla scheda; nella libreria media verifica i file della cartella corrente. Legge anche i link nei testi e considera la galleria automatica. Il rapporto indica schede e campi da sistemare. Non corregge o rimuove nulla; non copre link su siti esterni, CSS o JavaScript. È un aiuto prima della conferma nativa, non un blocco automatico. Il workflow non è stato avviato su GitHub e sarà utilizzabile dal CMS solo dopo l'integrazione del file sul branch predefinito.
+Lo script `scripts/check-usage.mjs` e il workflow in sola lettura cercano i riferimenti alla scheda o ai file di una cartella, anche nei testi e nella galleria automatica. Il rapporto indica schede e campi da sistemare. Non corregge o rimuove nulla; non copre link su siti esterni, CSS o JavaScript. Non è un blocco automatico. Il workflow non è stato avviato su GitHub e non è proposto come funzione per Ermanno: il componente ufficiale `repo-action-buttons.tsx` mostra il link ai risultati solo a utenti con identità GitHub, mentre il rapporto è scritto in `GITHUB_STEP_SUMMARY`. Il pulsante aggiunto nella prima bozza è stato tolto dalla configurazione, per non esporre un controllo dal risultato illeggibile al destinatario. Lo script rimane uno strumento per chi segue tecnicamente il sito.
 
 ## Link a documenti nell'editor
 
