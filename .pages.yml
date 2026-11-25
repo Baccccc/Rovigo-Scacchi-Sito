@@ -13,6 +13,15 @@ media:
       - avif
       - gif
     rename: safe
+    actions: &mediaUsage
+      - name: verifica-utilizzi
+        label: Verifica utilizzi prima di eliminare
+        workflow: check-usage.yml
+        ref: current
+        confirm:
+          title: Verificare gli utilizzi?
+          message: Il controllo legge i contenuti e segnala dove sono usati i file di questa cartella. Non elimina nulla.
+          button: Verifica
   - name: documents
     label: PDF e documenti
     input: public/media/documents
@@ -27,6 +36,7 @@ media:
       - csv
       - txt
     rename: safe
+    actions: *mediaUsage
   - name: pgn
     label: Partite PGN
     input: public/media/pgn
@@ -34,6 +44,7 @@ media:
     extensions:
       - pgn
     rename: safe
+    actions: *mediaUsage
   - name: videos
     label: Video
     input: public/media/videos
@@ -42,6 +53,7 @@ media:
       - mp4
       - webm
     rename: safe
+    actions: *mediaUsage
 content:
   - name: pages_and_contacts
     label: Pagine e contatti
@@ -470,13 +482,38 @@ content:
                     label: Titolo
                     type: string
                   - name: documents
-                    label: Documenti
+                    label: Documenti precedenti
                     type: reference
+                    hidden: true
                     options:
                       collection: documents
                       value: "{path}"
                       label: "{primary}"
                       multiple: true
+                  - name: files
+                    label: Carica documenti dal computer
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{index}. {title}"
+                    fields:
+                      - name: title
+                        label: Nome da mostrare
+                        type: string
+                        required: true
+                      - name: file
+                        label: Carica il file
+                        type: file
+                        required: true
+                        options:
+                          media: documents
+                  - &hidePreviousDocuments
+                    name: hide_previous_documents
+                    label: Nascondi gli allegati precedenti
+                    description: I file restano disponibili. Puoi caricare qui gli allegati da mostrare al loro posto.
+                    type: boolean
+                    default: false
               - name: tournament_categories
                 label: Categorie tornei condivise
                 fields:
@@ -771,7 +808,7 @@ content:
         operations:
           create: true
           rename: false
-          delete: false
+          delete: true
         view:
           primary: title
           fields:
@@ -853,17 +890,39 @@ content:
                 collapsed: true
                 summary: Foto {index}
           - name: documents
-            label: Allegati
+            label: Allegati precedenti
             type: reference
+            hidden: true
             options:
               collection: documents
               value: "{path}"
               label: "{primary}"
               multiple: true
+          - *hidePreviousDocuments
+          - &directAttachments
+            name: attachments
+            label: Allegati da scaricare
+            description: "Aggiungi un allegato, scrivi il nome da mostrare e usa Upload per scegliere il file dal computer. Gli allegati precedenti restano sul sito."
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - name: title
+                label: Nome da mostrare
+                type: string
+                required: true
+              - name: file
+                label: Carica il file dal computer
+                type: file
+                required: true
+                options:
+                  media: documents
           - &pdfBlocks
             name: inline_pdfs
             label: PDF da mostrare in questo contenuto
-            description: "Scegli un Documento già caricato oppure carica qui un PDF. Vuoto = nessun PDF visibile."
+            description: "Carica qui un PDF dal computer e scrivi il titolo da mostrare. I PDF precedenti restano visibili. Vuoto = nessun nuovo PDF."
             type: object
             list:
               collapsible:
@@ -871,21 +930,23 @@ content:
                 summary: PDF {index} {title}
             fields:
               - name: document
-                label: Scegli un Documento PDF esistente
+                label: Documento PDF precedente
                 type: reference
+                hidden: true
                 options:
                   collection: documents
                   value: "{path}"
                   label: "{primary}"
               - name: file
-                label: Oppure carica un PDF
+                label: Carica un PDF dal computer
                 type: file
                 options:
                   media: documents
+                  extensions: [pdf]
               - name: title
                 label: Titolo da mostrare
                 type: string
-                description: Obbligatorio solo se carichi un PDF direttamente.
+                description: Scrivi il nome da mostrare per il nuovo PDF.
               - name: pages
                 label: Pagine da mostrare
                 type: string
@@ -920,7 +981,7 @@ content:
         operations:
           create: true
           rename: false
-          delete: false
+          delete: true
         view:
           primary: title
           fields:
@@ -979,13 +1040,16 @@ content:
               format: markdown
               media: images
           - name: documents
-            label: Bandi, classifiche e documenti
+            label: Documenti precedenti
             type: reference
+            hidden: true
             options:
               collection: documents
               value: "{path}"
               label: "{primary}"
               multiple: true
+          - *hidePreviousDocuments
+          - *directAttachments
           - *pdfBlocks
           - name: links
             label: Altri link
@@ -1083,6 +1147,16 @@ content:
             rename: "Corso · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: games
         label: Partite
+        actions: &entryUsage
+          - name: verifica-utilizzi
+            label: Verifica utilizzi prima di eliminare
+            scope: entry
+            workflow: check-usage.yml
+            ref: current
+            confirm:
+              title: Verificare gli utilizzi?
+              message: Il controllo segnala quali contenuti citano questa scheda. Non elimina nulla.
+              button: Verifica
         description: Visualizzazione delle mosse nel browser. Nessun motore scacchistico richiesto.
         type: collection
         path: content/games
@@ -1095,7 +1169,7 @@ content:
         operations:
           create: true
           rename: false
-          delete: false
+          delete: true
         view:
           primary: title
           fields:
@@ -1171,7 +1245,8 @@ content:
             rename: "Partita · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: documents
         label: Documenti
-        description: Archivio riutilizzabile nelle pagine e nei tornei.
+        actions: *entryUsage
+        description: "Elenco delle schede documento, con nome, tipo e file. Dopo la pubblicazione trovi il file su rovigoscacchi.it/documenti/: usa Scarica il documento per aprirlo o copiarne il link. La libreria PDF e documenti contiene anche i file caricati direttamente negli altri contenuti."
         type: collection
         path: content/documents
         format: yaml
@@ -1183,23 +1258,27 @@ content:
         operations:
           create: true
           rename: false
-          delete: false
+          delete: true
         view:
+          layout: list
           primary: title
           fields:
             - title
+            - kind
+            - file
             - status
             - added_at
             - date
           search:
             - title
+            - file
           sort:
             - title
             - added_at
             - date
           default:
-            sort: date
-            order: desc
+            sort: title
+            order: asc
         fields:
           - *a4
           - *a5
@@ -1277,6 +1356,7 @@ content:
             update: Schede tornei · modifica · {user}
       - name: categories
         label: Categorie notizie
+        actions: *entryUsage
         description: Categorie selezionabili nelle notizie.
         type: collection
         path: content/categories
@@ -1289,7 +1369,7 @@ content:
         operations:
           create: true
           rename: false
-          delete: false
+          delete: true
         view:
           primary: title
           fields:
@@ -1315,6 +1395,7 @@ content:
             rename: "Categoria notizie · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: board_archive
         label: Archivio consigli direttivi
+        actions: *entryUsage
         description: "Consigli direttivi passati. Restano salvati qui ma non si vedono sul sito. Per cambiare il consiglio attuale apri Pagine principali > chi-siamo > Consiglio direttivo."
         type: collection
         path: content/archive/consigli-direttivi
@@ -1325,7 +1406,7 @@ content:
         operations:
           create: false
           rename: false
-          delete: false
+          delete: true
         view:
           primary: title
           fields: [ title, status ]

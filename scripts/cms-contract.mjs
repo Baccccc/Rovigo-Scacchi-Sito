@@ -120,10 +120,10 @@ export function validateRecord(name,data,context={}) {
   };
   if(['courses','news','tournaments','games'].includes(name)) for(const [index,pdf] of (data.inline_pdfs || []).entries()) {
     const at=`${name}.inline_pdfs[${index}]`;
-    if(Boolean(pdf.file)===Boolean(pdf.document)) warn(at,'Scegliere un Documento esistente oppure caricare un PDF');
+    if(!pdf.file && !pdf.document) warn(at,'Caricare un PDF');
     if(pdf.file && !/\.pdf$/i.test(pdf.file)) warn(at,'Il file caricato deve essere un PDF');
     if(pdf.file && !pdf.title) warn(at,'Il PDF caricato direttamente richiede un titolo');
-    if(pdf.document && context.records && !/\.pdf$/i.test(context.records.get(pdf.document)?.file || '')) warn(at,'Il Documento scelto deve essere un PDF');
+    if(!pdf.file && pdf.document && context.records && !/\.pdf$/i.test(context.records.get(pdf.document)?.file || '')) warn(at,'Il Documento scelto deve essere un PDF');
     pageSelection(pdf.pages,`${at}.pages`);
   }
   for(const block of data.sections || []) {

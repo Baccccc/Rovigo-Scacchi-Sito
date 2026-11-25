@@ -37,7 +37,7 @@ const galleryFigure = (item, eager = false) => {
 export const galleryFolder = 'public/media/images/galleria';
 function galleryDates(folder) {
   try {
-    const log = execFileSync('git', ['log', '--no-renames', '--diff-filter=A', '--format=%x00%cI', '--name-only', '--', folder], { cwd: root, encoding: 'utf8' });
+    const log = execFileSync('git', ['log', '--no-renames', '--diff-filter=A', '--format=%x00%cI', '--name-only', '--', folder], { cwd: root, encoding: 'utf8', windowsHide: true });
     const dates = new Map();
     for (const chunk of log.split('\0').slice(1)) {
       const [date, ...files] = chunk.trim().split(/\r?\n/);
@@ -130,6 +130,14 @@ function documentCard(record) {
   const file = safeUrl(record.file);
   return `<li class="document-item"><div><span class="item-kind">${escapeHtml(record.kind || 'Documento')}</span><h3>${escapeHtml(record.title)}</h3></div>${file ? `<a class="text-link" href="${attr(file)}" download>Scarica il documento <span aria-hidden="true">↗</span></a>` : ''}</li>`;
 }
+// Keep existing collection references; new attachments upload straight to media.
+// Missing or archived references disappear without cascading deletions to other content.
+export function contentDocuments(record, context) {
+  const previous = record.hide_previous_documents ? [] : (record.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
+  const direct = (record.attachments || record.files || []).filter(item => item.title && safeUrl(item.file));
+  const items = [...previous, ...direct];
+  return items.length ? `<ul class="document-list">${items.map(documentCard).join('')}</ul>` : '';
+}
 export function fileItem(item) {
   const file = safeUrl(item.file);
   const kind = path.extname(file).slice(1).toUpperCase() || 'File';
@@ -142,7 +150,7 @@ function pdfViewer(record) {
 }
 export function contentPdfs(record, context) {
   return (record.inline_pdfs || []).map(item => {
-    const document = item.document ? recordLink(item.document, context) : null;
+    const document = !item.file && item.document ? recordLink(item.document, context) : null;
     return pdfViewer({ title: item.title || document?.title, file: item.file || document?.file, pages: item.pages });
   }).join('');
 }
@@ -243,8 +251,7 @@ function renderBlock(block, context, options = {}) {
       return embedded ? `<section class="${sectionClass}">${title}${mapEmbed(embedded, block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo')}<div class="map-actions">${link(block.link, 'button')}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
     }
     case 'documents': {
-      const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
-      return `<section class="${sectionClass}">${title}<ul class="document-list">${items.map(documentCard).join('')}</ul></section>`;
+      return `<section class="${sectionClass}">${title}${contentDocuments(block, context)}</section>`;
     }
     case 'file_list': {
       const files = (block.files || []).filter(item => item.label && safeUrl(item.file));
@@ -474,12 +481,12 @@ export function buildSite() {
     add(course._url, course.title, layout({ title: course.title, url: course._url, record: course, context, body }), course);
   }
   for (const item of published(collections.news)) {
-    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${contentPdfs(item, context)}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
+    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${contentDocuments(item, context) ? `<h2>Documenti</h2>${contentDocuments(item, context)}` : ''}${contentPdfs(item, context)}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body, type: 'article', date: item.date }), item, item.date);
   }
   for (const item of published(collections.tournaments)) {
-    const linkedDocuments = (item.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
-    const body = `${pageHeader(item.title, 'Tornei')}<article class="container article">${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}<dl class="fact-list">${item.date_label || item.start ? `<div><dt>Quando</dt><dd>${escapeHtml(item.date_label || dateIt(item.start, settings.site.timezone))}</dd></div>` : ''}${item.location ? `<div><dt>Dove</dt><dd>${escapeHtml(item.location)}</dd></div>` : ''}</dl><div class="prose">${markdown(item.body)}</div>${linkedDocuments.length ? `<h2>Documenti</h2><ul class="document-list">${linkedDocuments.map(documentCard).join('')}</ul>` : ''}${contentPdfs(item, context)}${item.links?.length ? `<h2>Collegamenti</h2><ul class="link-list">${item.links.map(value => `<li>${link(value, 'text-link')}</li>`).join('')}</ul>` : ''}</article>`;
+    const documents = contentDocuments(item, context);
+    const body = `${pageHeader(item.title, 'Tornei')}<article class="container article">${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}<dl class="fact-list">${item.date_label || item.start ? `<div><dt>Quando</dt><dd>${escapeHtml(item.date_label || dateIt(item.start, settings.site.timezone))}</dd></div>` : ''}${item.location ? `<div><dt>Dove</dt><dd>${escapeHtml(item.location)}</dd></div>` : ''}</dl><div class="prose">${markdown(item.body)}</div>${documents ? `<h2>Documenti</h2>${documents}` : ''}${contentPdfs(item, context)}${item.links?.length ? `<h2>Collegamenti</h2><ul class="link-list">${item.links.map(value => `<li>${link(value, 'text-link')}</li>`).join('')}</ul>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body }), item, item.start);
   }
   for (const item of published(collections.games)) {
