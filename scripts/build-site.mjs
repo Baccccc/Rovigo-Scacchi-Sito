@@ -2,14 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
 import { Chess } from 'chess.js';
 import { checkContent, collectionFiles, config, isPublished, publicUrl, root } from './cms-contract.mjs';
 import { structuredData } from './seo.mjs';
+import { collectDocumentArchive } from './document-archive.mjs';
 
 const dist = path.join(root, 'dist');
+const styleVersion = createHash('sha256').update(fs.readFileSync(path.join(root, 'src/site.css'))).digest('hex').slice(0, 12);
 const outputMarker = '.rovigo-generated';
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const plain = value => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -37,7 +40,7 @@ const galleryFigure = (item, eager = false) => {
 export const galleryFolder = 'public/media/images/galleria';
 function galleryDates(folder) {
   try {
-    const log = execFileSync('git', ['log', '--no-renames', '--diff-filter=A', '--format=%x00%cI', '--name-only', '--', folder], { cwd: root, encoding: 'utf8' });
+    const log = execFileSync('git', ['log', '--no-renames', '--diff-filter=A', '--format=%x00%cI', '--name-only', '--', folder], { cwd: root, encoding: 'utf8', windowsHide: true });
     const dates = new Map();
     for (const chunk of log.split('\0').slice(1)) {
       const [date, ...files] = chunk.trim().split(/\r?\n/);
@@ -130,6 +133,23 @@ function documentCard(record) {
   const file = safeUrl(record.file);
   return `<li class="document-item"><div><span class="item-kind">${escapeHtml(record.kind || 'Documento')}</span><h3>${escapeHtml(record.title)}</h3></div>${file ? `<a class="text-link" href="${attr(file)}" download>Scarica il documento <span aria-hidden="true">↗</span></a>` : ''}</li>`;
 }
+export function documentArchiveView(documents) {
+  const kinds = {bando:'Bando',classifica:'Classifica',statuto:'Statuto',verbale:'Verbale',delibera:'Delibera',safeguarding:'Safeguarding',altro:'Documento',documento:'Documento'};
+  const rows = documents.map((item,index) => {
+    const kind = kinds[item.kind] || 'Documento';
+    const source = item.sources[0];
+    return `<li class="document-item" data-document-search="${attr([item.title,item.filename,kind,...item.sources.map(source=>source.title)].join(' '))}"><div class="document-info"><span class="item-kind">${escapeHtml(kind)} · ${escapeHtml(item.extension)}</span><h2>${escapeHtml(item.title)}</h2><p class="document-filename">${escapeHtml(item.filename)}</p>${source ? `<p class="document-source">Da <a href="${attr(source.url)}">${escapeHtml(source.title)}</a></p>` : ''}</div><div class="document-actions"><a class="text-link" href="${attr(item.file)}" download>Scarica il documento</a><button type="button" class="copy-document-link" data-copy-document hidden aria-label="${attr(`Copia link: ${item.title}`)}">Copia link</button><p class="document-copy-status" data-copy-status role="status"></p><div class="document-copy-fallback" data-copy-fallback hidden><label for="document-link-${index}">Link da copiare</label><input id="document-link-${index}" type="text" readonly value="${attr(item.url)}" spellcheck="false"></div></div></li>`;
+  }).join('');
+  return `<div class="document-archive" data-document-archive><form class="search-box document-filter" data-document-filter hidden role="search"><label for="document-query">Cerca nei documenti</label><div class="document-filter-controls"><input id="document-query" data-document-query type="search" placeholder="Titolo, nome del file o tipo"><button type="submit">Cerca</button></div></form><p class="document-count" data-document-count aria-live="polite">${documents.length} ${documents.length === 1 ? 'documento' : 'documenti'}</p><ul class="document-list">${rows}</ul><p data-document-empty${documents.length ? ' hidden' : ''}>Nessun documento trovato.</p></div>`;
+}
+// Keep existing collection references; new attachments upload straight to media.
+// Missing or archived references disappear without cascading deletions to other content.
+export function contentDocuments(record, context) {
+  const previous = record.hide_previous_documents ? [] : (record.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
+  const direct = (record.attachments || record.files || []).filter(item => item.title && safeUrl(item.file));
+  const items = [...previous, ...direct];
+  return items.length ? `<ul class="document-list">${items.map(documentCard).join('')}</ul>` : '';
+}
 export function fileItem(item) {
   const file = safeUrl(item.file);
   const kind = path.extname(file).slice(1).toUpperCase() || 'File';
@@ -142,7 +162,7 @@ function pdfViewer(record) {
 }
 export function contentPdfs(record, context) {
   return (record.inline_pdfs || []).map(item => {
-    const document = item.document ? recordLink(item.document, context) : null;
+    const document = !item.file && item.document ? recordLink(item.document, context) : null;
     return pdfViewer({ title: item.title || document?.title, file: item.file || document?.file, pages: item.pages });
   }).join('');
 }
@@ -243,8 +263,7 @@ function renderBlock(block, context, options = {}) {
       return embedded ? `<section class="${sectionClass}">${title}${mapEmbed(embedded, block.heading ? `Mappa: ${block.heading}` : 'Mappa del circolo')}<div class="map-actions">${link(block.link, 'button')}${directions ? `<a class="text-link map-directions" href="${attr(directions)}" rel="noopener noreferrer">Apri in Google Maps <span aria-hidden="true">↗</span></a>` : ''}</div></section>` : '';
     }
     case 'documents': {
-      const items = (block.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
-      return `<section class="${sectionClass}">${title}<ul class="document-list">${items.map(documentCard).join('')}</ul></section>`;
+      return `<section class="${sectionClass}">${title}${contentDocuments(block, context)}</section>`;
     }
     case 'file_list': {
       const files = (block.files || []).filter(item => item.label && safeUrl(item.file));
@@ -387,8 +406,8 @@ ${absoluteImage ? `<meta property="og:image" content="${attr(absoluteImage)}">` 
 ${date ? `<meta property="article:published_time" content="${attr(date)}">` : ''}
 ${appearance.favicon ? `<link rel="icon" href="${attr(appearance.favicon)}">` : ''}
 <link rel="preload" href="/assets/fonts/dm-sans-variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/cm-chessboard/chessboard.css">
-<script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script><script src="/assets/pdf-viewer.js" type="module"></script>
+<link rel="stylesheet" href="/assets/site.css?v=${styleVersion}"><link rel="stylesheet" href="/assets/cm-chessboard/chessboard.css">
+<script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script><script src="/assets/pdf-viewer.js" type="module"></script>${url === '/documenti/' ? '<script src="/assets/documents.js" type="module"></script>' : ''}
 <script type="application/ld+json">${schemaJson}</script><style>:root{${colors}}</style>
 </head>
 <body class="site-page ${pageClass}">${designContract}
@@ -434,12 +453,13 @@ export function buildSite() {
   checkContent();
   const context = loadRecords();
   const { settings, collections } = context;
+  const documentArchive = collectDocumentArchive({...context,documentExtensions:config.media.find(media=>media.name==='documents').extensions});
   if (!isPublished(settings.home)) throw new Error('La home è ancora bozza: pubblicarla nel CMS dopo la migrazione, prima del deploy');
   if (settings.site.url && settings.site.url.replace(/\/$/, '') !== canonicalBase) throw new Error(`Dominio canonico non atteso: ${settings.site.url}`);
   prepareDist();
   copyPublic();
   fs.mkdirSync(path.join(dist, 'assets'), { recursive: true });
-  for (const asset of ['site.css', 'site.js', 'pgn.js', 'pdf-viewer.js']) fs.copyFileSync(path.join(root, 'src', asset), path.join(dist, 'assets', asset));
+  for (const asset of ['site.css', 'site.js', 'pgn.js', 'pdf-viewer.js', 'documents.js']) fs.copyFileSync(path.join(root, 'src', asset), path.join(dist, 'assets', asset));
   const pdfPackage = path.join(root, 'node_modules', 'pdfjs-dist', 'build');
   fs.mkdirSync(path.join(dist, 'assets', 'pdfjs'));
   for (const asset of ['pdf.mjs', 'pdf.worker.mjs']) fs.copyFileSync(path.join(pdfPackage, asset), path.join(dist, 'assets', 'pdfjs', asset));
@@ -474,12 +494,12 @@ export function buildSite() {
     add(course._url, course.title, layout({ title: course.title, url: course._url, record: course, context, body }), course);
   }
   for (const item of published(collections.news)) {
-    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${item.documents?.length ? `<h2>Documenti</h2><ul class="document-list">${item.documents.map(ref => recordLink(ref, context)).filter(Boolean).map(documentCard).join('')}</ul>` : ''}${contentPdfs(item, context)}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
+    const body = `<article class="container article article-news"><header class="article-header"><time class="article-date" datetime="${attr(item.date)}">${dateIt(item.date, settings.site.timezone)}</time><h1>${escapeHtml(item.title)}</h1></header>${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}${item.excerpt ? `<p class="article-lead">${escapeHtml(item.excerpt)}</p>` : ''}<div class="prose">${markdown(item.body)}</div>${item.images?.length ? `<div class="gallery">${item.images.map(galleryFigure).join('')}</div>` : ''}${contentDocuments(item, context) ? `<h2>Documenti</h2>${contentDocuments(item, context)}` : ''}${contentPdfs(item, context)}${item.games?.length ? `<h2>Partite</h2><div class="card-grid">${item.games.map(ref => recordLink(ref, context)).filter(Boolean).map(game => gameCard(game, context)).join('')}</div>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body, type: 'article', date: item.date }), item, item.date);
   }
   for (const item of published(collections.tournaments)) {
-    const linkedDocuments = (item.documents || []).map(ref => recordLink(ref, context)).filter(Boolean);
-    const body = `${pageHeader(item.title, 'Tornei')}<article class="container article">${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}<dl class="fact-list">${item.date_label || item.start ? `<div><dt>Quando</dt><dd>${escapeHtml(item.date_label || dateIt(item.start, settings.site.timezone))}</dd></div>` : ''}${item.location ? `<div><dt>Dove</dt><dd>${escapeHtml(item.location)}</dd></div>` : ''}</dl><div class="prose">${markdown(item.body)}</div>${linkedDocuments.length ? `<h2>Documenti</h2><ul class="document-list">${linkedDocuments.map(documentCard).join('')}</ul>` : ''}${contentPdfs(item, context)}${item.links?.length ? `<h2>Collegamenti</h2><ul class="link-list">${item.links.map(value => `<li>${link(value, 'text-link')}</li>`).join('')}</ul>` : ''}</article>`;
+    const documents = contentDocuments(item, context);
+    const body = `${pageHeader(item.title, 'Tornei')}<article class="container article">${image(item.cover?.image, item.cover?.alt || '', 'article-cover')}<dl class="fact-list">${item.date_label || item.start ? `<div><dt>Quando</dt><dd>${escapeHtml(item.date_label || dateIt(item.start, settings.site.timezone))}</dd></div>` : ''}${item.location ? `<div><dt>Dove</dt><dd>${escapeHtml(item.location)}</dd></div>` : ''}</dl><div class="prose">${markdown(item.body)}</div>${documents ? `<h2>Documenti</h2>${documents}` : ''}${contentPdfs(item, context)}${item.links?.length ? `<h2>Collegamenti</h2><ul class="link-list">${item.links.map(value => `<li>${link(value, 'text-link')}</li>`).join('')}</ul>` : ''}</article>`;
     add(item._url, item.title, layout({ title: item.title, url: item._url, record: item, context, body }), item, item.start);
   }
   for (const item of published(collections.games)) {
@@ -505,7 +525,7 @@ export function buildSite() {
   ];
   for (const [url, title, records, card] of listings) {
     if (pages.some(page => page.url === url)) continue;
-    const list = url === '/documenti/' ? `<ul class="document-list">${records.map(card).join('')}</ul>` : `<div class="card-grid">${records.map(item => card(item, context)).join('')}</div>`;
+    const list = url === '/documenti/' ? documentArchiveView(documentArchive) : `<div class="card-grid">${records.map(item => card(item, context)).join('')}</div>`;
     const categories = url === '/tornei/' ? renderBlock({ type: 'tournament_categories' }, context) : '';
     add(url, title, layout({ title, url, context, body: `${pageHeader(title)}${categories}<section class="content-section container${url === '/notizie/' || url === '/partite/' ? ' news-index' : ''}">${list}</section>` }));
   }
@@ -516,7 +536,8 @@ export function buildSite() {
     { url: '/corsi/', title: 'Corsi', description: 'Corsi di scacchi del Circolo Scacchistico Rodigino', text: courses.map(course => `${course.title} ${course.excerpt} ${course.body}`).join(' ') },
     ...courses.map(course => ({ url: course._url, title: course.title, description: course.excerpt || '', text: [course.when, course.where, course.body].filter(Boolean).join(' ') })),
     ...published(collections.pages).map(item => ({ url: item._url, title: item.title, description: item.seo?.description || '', text: JSON.stringify(item.sections || []) })),
-    ...['news', 'tournaments', 'games', 'documents'].flatMap(name => published(collections[name]).map(item => ({ url: item._url, title: item.title, description: item.excerpt || item.seo?.description || '', text: [item.body, item.description, item.location, item.date_label].filter(Boolean).join(' ') })))
+    ...['news', 'tournaments', 'games'].flatMap(name => published(collections[name]).map(item => ({ url: item._url, title: item.title, description: item.excerpt || item.seo?.description || '', text: [item.body, item.description, item.location, item.date_label].filter(Boolean).join(' ') }))),
+    ...documentArchive.map(item => ({url:item.file,title:item.title,description:`${item.extension} · ${item.filename}`,text:[item.filename,item.kind,...item.sources.map(source=>source.title)].join(' ')}))
   ];
   fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(searchRecords).replace(/</g, '\\u003c'));
   fs.writeFileSync(path.join(dist, 'page-manifest.json'), JSON.stringify(pages, null, 2) + '\n');

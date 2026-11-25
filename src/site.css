@@ -71,9 +71,8 @@ h1,h2,h3,.footer-name,.search-results li a{font-family:inherit}h1,h2,h3{font-wei
   background-color:var(--brand);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0%20.20'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(to right,rgba(255,255,255,.13) 1px,transparent 1px),
     radial-gradient(ellipse 210% 140% at 50% -40%,var(--accent) 0%,var(--accent) 36%,var(--brand) 91%,var(--brand) 100%);
-  background-size:180px 180px,160px 160px,100% 100%;
+  background-size:180px 180px,100% 100%;
 }
 @media(min-width:851px){.menu-toggle{display:none}.site-header nav{display:block;position:static;max-height:none;overflow:visible;padding:0;background:transparent}.site-header nav>ul{display:flex}.site-header nav li ul{display:none;position:absolute}.site-header nav li:hover>ul,.site-header nav li:focus-within>ul{display:block}}
 @media(min-width:851px){.site-header nav>ul{gap:clamp(18px,2.4vw,36px)}.submenu-toggle{width:24px;height:44px;margin-left:-3px}}
@@ -477,3 +476,31 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .document-note{margin:4px 0 0;color:var(--muted);font-size:.92rem}
 .document-item.is-highlighted h3{color:#a64b00}
 .block-file-list .prose{margin-bottom:12px}
+
+/* Document archive: names wrap; file links and copy controls stay readable. */
+.document-archive [hidden]{display:none!important}
+.document-archive .document-filter{display:block;max-width:700px;margin:0 0 20px}
+.document-filter label{display:block;font-weight:650;margin-bottom:10px}
+.document-filter-controls{display:flex;gap:10px}
+.document-count,.document-filename,.document-source{color:var(--muted);font-size:.92rem}
+.document-count{margin-bottom:8px}
+.document-info{min-width:0;flex:1}
+.document-archive h2{font-size:clamp(1.2rem,1.7vw,1.55rem);line-height:1.3;margin:8px 0;overflow-wrap:anywhere}
+.document-filename{margin:0;overflow-wrap:anywhere}
+.document-source{margin:8px 0 0}
+.document-source a{color:inherit}
+.document-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 20px;flex:0 1 350px}
+.document-actions .text-link{font-size:.95rem}
+.copy-document-link{border:1px solid var(--ink);padding:10px 16px;background:transparent;color:var(--ink);font-weight:650;min-height:44px}
+.copy-document-link:hover{background:var(--ink);color:var(--paper)}
+.copy-document-link:disabled{opacity:.6;cursor:wait}
+.document-copy-status{flex-basis:100%;font-size:.9rem;margin:0;text-align:right}
+.document-copy-status:empty{display:none}
+.document-copy-fallback{flex-basis:100%;min-width:0}
+.document-copy-fallback label{display:block;margin-bottom:6px;font-size:.9rem}
+.document-copy-fallback input{width:100%;min-width:0;padding:10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+/* Keep the original full logo, including its lettering, readable in the header. */
+.site-header .brand{width:240px;max-width:calc(100% - 112px)}
+.site-header .brand-logo{width:100%;height:auto;max-width:none}
+@media(max-width:600px){.site-header .header-row{gap:16px}.site-header .brand{width:210px}.site-header .brand-logo{width:100%;height:auto}}
+@media(max-width:700px){.document-archive .document-item{display:block}.document-actions{justify-content:flex-start;margin-top:16px}.document-copy-status{text-align:left}.document-filter-controls{flex-wrap:wrap}.document-filter-controls input{flex:1 1 190px}.document-filter-controls button{min-height:44px}.document-archive .document-item{padding-block:26px}}

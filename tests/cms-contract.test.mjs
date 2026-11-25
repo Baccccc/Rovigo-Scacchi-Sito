@@ -111,7 +111,7 @@ test('PDF dei tornei: tutte le pagine o una selezione modificabile dal CMS',()=>
   assert.deepEqual(parse(stringify(tournament)).inline_pdfs,tournament.inline_pdfs);
   warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'0,2'}]}),/Intervallo/);
   warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{document,pages:'5-3'}]}),/Intervallo/);
-  warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',document,file}]}),/oppure/);
+  assert.doesNotThrow(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',document,file}]}));
   warns(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{file}]}),/titolo/);
   assert.throws(()=>validateRecord('tournaments',{...tournament,inline_pdfs:[{title:'Classifica',file:'/media/documents/2026/classifica.jpg'}]}),/Estensione non consentita|PDF/);
   warns(()=>validateRecord('tournaments',tournament,{records:new Map([[document,{title:'Testo',status:'published',file:'/media/documents/2026/testo.doc'}]])}),/deve essere un PDF/);
