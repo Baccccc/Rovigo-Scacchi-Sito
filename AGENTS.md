@@ -18,6 +18,8 @@ La configurazione `.pages.yml` è la fonte del modello dei contenuti.
 
 ## Stato e verifica
 
+Alternativa approvata il 25/11/2026: raccolta Documenti migliorata nel CMS e archivio sul sito con ricerca/Copia link, comprendente gli allegati dei soli contenuti pubblicati. Non cambiare la libreria media SaaS da card a lista. `scripts/document-archive.mjs` deduplica per percorso ed esclude bozze, archivi, noindex e file non collegati; non trasformare l'archivio in un inventario di tutto lo storage. Verificare sia copia negli appunti sia selezione manuale di riserva. Il merge/deploy è autorizzato solo dopo le verifiche essenziali; il collaudo CMS richiede ancora l'autenticazione nel browser.
+
 Bozza del 25/11/2026: eliminazione configurata per tutte le raccolte, comprese categorie e archivio consigli; foto e file restano nella libreria media nativa. Upload, conferma di eliminazione e screenshot nel pannello reale devono ancora essere verificati. Leggere `docs/feedback-cms-2026-11-25.md` prima di considerare il lavoro pronto.
 
 CMS collegato a `Baccccc/Rovigo-Scacchi-Sito`, ramo `main`. Creazione/modifica notizia, riordino blocchi, PGN incollato, upload PGN e svuotamento del campo testuale verificati nel pannello reale. Le tre prove sono archiviate. I primi upload immagini/PDF vanno verificati durante la migrazione.

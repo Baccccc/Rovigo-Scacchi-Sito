@@ -1223,7 +1223,7 @@ content:
             rename: "Partita · nuovo nome: {oldFilename} → {newFilename} · {user}"
       - name: documents
         label: Documenti
-        description: "Elenco delle schede documento, con nome, tipo e file. Dopo la pubblicazione trovi il file su rovigoscacchi.it/documenti/: usa Scarica il documento per aprirlo o copiarne il link. La libreria PDF e documenti contiene anche i file caricati direttamente negli altri contenuti."
+        description: "Gestisci qui le schede documento: titolo, tipo e file. Sul sito, la pagina Documenti include anche gli allegati dei contenuti pubblicati; puoi cercarli e usare Copia link per inserirli nelle notizie. Caricare un allegato non crea una scheda in questa raccolta."
         type: collection
         path: content/documents
         format: yaml

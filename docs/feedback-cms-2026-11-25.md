@@ -1,6 +1,20 @@
 # Feedback CMS: bozza del 25 novembre 2026
 
-Stato: implementazione proposta, verifiche sul codice completate, collaudo nel pannello e decisione sul layout della libreria media ancora aperti. Nessun merge. Nessun contenuto, media o file esistente eliminato o modificato.
+Stato attuale: alternativa con Pages CMS ufficiale approvata, nuova pagina Documenti implementata, collaudo browser e CMS in corso. Merge e produzione autorizzati al completamento delle verifiche essenziali. Nessun merge ancora eseguito. Nessun contenuto, media o file esistente eliminato o modificato.
+
+## Alternativa approvata e implementazione aggiornata
+
+La richiesta di cambiare la libreria media SaaS da card a lista è stata sostituita esplicitamente dall'alternativa approvata: raccolta Documenti più leggibile nel CMS e archivio sul sito con ricerca e Copia link. Non è più un requisito bloccante modificare il codice del servizio Pages CMS. Restano nel brief upload diretti, eliminazione nativa e conservazione degli allegati precedenti.
+
+La raccolta Documenti mostra titolo, tipo, nome file e stato, cerca per titolo/file e ordina alfabeticamente. La pagina `/documenti/` del sito contiene titolo, tipo/formato, nome file, eventuale contenuto di provenienza, Scarica il documento e Copia link. Il filtro cerca per titolo, nome file e tipo, ignorando gli accenti. Con JavaScript assente i documenti restano leggibili e scaricabili; i controlli che richiedono JavaScript non vengono mostrati.
+
+Copia link usa l'URL assoluto del file sul dominio del sito, non quello della preview o del CMS. Il successo è annunciato come Link copiato. Se l'API appunti manca o rifiuta l'operazione, compare il link in un campo di testo già selezionato, con istruzione per copiarlo manualmente.
+
+L'archivio e la ricerca del sito includono le schede Documento pubblicate e gli upload diretti in allegati di Notizie/Corsi, PDF incorporati di Notizie/Tornei/Corsi/Partite, blocchi Documenti e Elenco di file di pagine/Home pubblicate. Lo stesso percorso normalizzato appare una sola volta; il titolo della scheda Documento ha precedenza e il nome file è il ripiego. Non vengono create o riscritte schede YAML per gli allegati. File caricati ma non collegati a un contenuto pubblicato non sono inventariati. Bozze, archivi e contenuti `seo.noindex: true` sono esclusi dall'archivio per evitare di aumentarne la reperibilità. Il controllo limita i percorsi alla libreria documenti e agli upload storici, con estensioni consentite; immagini, eseguibili, URL di terzi e traversal sono esclusi.
+
+Verifiche attuali: 27 test superati, build e controllo output superati su 208 pagine; 136 documenti unici nel listato e nell'indice di ricerca. I test sintetici coprono fonti, deduplicazione, stati di pubblicazione, URL con accenti/spazi, titoli mancanti, URL estranei, copia riuscita/negata/API assente e protezione HTML. I controlli del modello verificano 217 file senza modificarli.
+
+Il browser è ora collegato. Catture autentiche del prima su desktop e mobile salvate fuori dal repository in `../.local-analysis/feedback-cms-20261125/`. La scheda Pages CMS è arrivata alla pagina login GitHub: l'accesso richiede l'azione del proprietario, a cui è stato passato il controllo. Non si assume concluso il collaudo finché non è restituito il controllo dopo l'autenticazione. Le sezioni successive descrivono anche l'audit precedente e sono superate da questo aggiornamento dove lo stato è cambiato.
 
 Correzione successiva alla creazione della PR #14: il push ha attivato automaticamente Cloudflare Workers Builds, che ha eseguito `npx wrangler preview` e pubblicato l'anteprima `agent/feedback-cms-ermanno` del Worker `rovigo-scacchi-sito` (ID `c254725d6a424c1a93a46481597956e3`). URL: https://agent-feedback-cms-ermanno-rovigo-scacchi-sito.rovigoscacchi.workers.dev. Il limite nessuna pubblicazione non è stato rispettato da questo effetto del push; l'automazione andava verificata prima. La produzione risulta modificata l'ultima volta il 22/11/2026 alle 17:23:57 UTC, con ultimo deployment alle 17:23:56 UTC. I controlli GitHub della PR sono tutti riusciti. Bac ha poi indicato esplicitamente di mantenere l’anteprima. La PR resta in bozza e il suo aggiornamento può rigenerare la stessa anteprima del branch; non si esegue merge verso main finché restano requisiti incompleti.
 
