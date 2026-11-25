@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
@@ -11,6 +12,7 @@ import { structuredData } from './seo.mjs';
 import { collectDocumentArchive } from './document-archive.mjs';
 
 const dist = path.join(root, 'dist');
+const styleVersion = createHash('sha256').update(fs.readFileSync(path.join(root, 'src/site.css'))).digest('hex').slice(0, 12);
 const outputMarker = '.rovigo-generated';
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const plain = value => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -404,7 +406,7 @@ ${absoluteImage ? `<meta property="og:image" content="${attr(absoluteImage)}">` 
 ${date ? `<meta property="article:published_time" content="${attr(date)}">` : ''}
 ${appearance.favicon ? `<link rel="icon" href="${attr(appearance.favicon)}">` : ''}
 <link rel="preload" href="/assets/fonts/dm-sans-variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/cm-chessboard/chessboard.css">
+<link rel="stylesheet" href="/assets/site.css?v=${styleVersion}"><link rel="stylesheet" href="/assets/cm-chessboard/chessboard.css">
 <script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script><script src="/assets/pdf-viewer.js" type="module"></script>${url === '/documenti/' ? '<script src="/assets/documents.js" type="module"></script>' : ''}
 <script type="application/ld+json">${schemaJson}</script><style>:root{${colors}}</style>
 </head>
