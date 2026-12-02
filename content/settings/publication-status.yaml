@@ -1,11 +1,11 @@
 # File scritto da GitHub Actions (.github/workflows/stato-pubblicazione.yml). Non modificarlo a mano.
 result: ok
 headline: "Tutto a posto: le ultime modifiche sono online."
-checked_at: "2026-12-02T15:23:26Z"
-commit: "63aaa48 · Merge pull request #20 from Baccccc/claude/cms-stato-pubblicazione-fae4ba"
+checked_at: "2026-12-02T15:39:06Z"
+commit: "2425d5d · Merge pull request #22 from Baccccc/claude/cms-apri-file-e36e21"
 reasons: ""
 what_to_do: |-
   Non devi fare niente.
 cloudflare: "Pubblicato"
-details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/46913644641"
-last_ok_at: "2026-12-02T15:23:26Z"
+details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/46916891346"
+last_ok_at: "2026-12-02T15:39:06Z"
