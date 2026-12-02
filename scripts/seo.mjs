@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { healMediaPaths, indexMedia } from './media-heal.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const canonicalOrigin = 'https://rovigoscacchi.it';
@@ -146,6 +147,7 @@ export function generateSeoFiles({ dist, site, pages }) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dist = path.resolve(projectRoot, process.argv[2] || 'dist');
   const site = parse(fs.readFileSync(path.join(projectRoot, 'content/settings/site.yaml'), 'utf8'));
+  healMediaPaths(site, indexMedia(projectRoot));
   const pages = JSON.parse(fs.readFileSync(path.join(dist, 'page-manifest.json'), 'utf8'));
   console.log(generateSeoFiles({ dist, site, pages }));
 }

@@ -10,6 +10,7 @@ import { Chess } from 'chess.js';
 import { checkContent, collectionFiles, config, isPublished, publicUrl, root } from './cms-contract.mjs';
 import { structuredData } from './seo.mjs';
 import { collectDocumentArchive } from './document-archive.mjs';
+import { healMediaPaths, indexMedia } from './media-heal.mjs';
 
 const dist = path.join(root, 'dist');
 const styleVersion = createHash('sha256').update(fs.readFileSync(path.join(root, 'src/site.css'))).digest('hex').slice(0, 12);
@@ -453,6 +454,11 @@ export function buildSite() {
   checkContent();
   const context = loadRecords();
   const { settings, collections } = context;
+  // File spostati o rinominati dal CMS: i link si aggiornano da soli e il build lo segnala.
+  const mediaIndex = indexMedia(root);
+  const moved = [];
+  for (const target of [...context.records.values(), settings]) healMediaPaths(target, mediaIndex, { onFix: (from, to) => moved.push([from, to]) });
+  for (const [from, to] of new Map(moved)) console.warn(`Avviso (non blocca la pubblicazione): il file è stato spostato, il link si aggiorna da solo: ${from} → ${to}. Per sistemarlo nel CMS, riapri e salva la scheda che lo usa.`);
   const documentArchive = collectDocumentArchive({...context,documentExtensions:config.media.find(media=>media.name==='documents').extensions});
   if (!isPublished(settings.home)) throw new Error('La home è ancora bozza: pubblicarla nel CMS dopo la migrazione, prima del deploy');
   if (settings.site.url && settings.site.url.replace(/\/$/, '') !== canonicalBase) throw new Error(`Dominio canonico non atteso: ${settings.site.url}`);
