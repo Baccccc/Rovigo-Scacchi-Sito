@@ -1,0 +1,53 @@
+name: Correggi link ai file
+# Dopo un salvataggio su main, se un file è stato spostato o rinominato nel CMS,
+# riscrive nei contenuti (content/**/*.yaml) i link che puntano al vecchio percorso.
+# Il sito si ripara già da solo durante il build: questo rende la correzione definitiva.
+# Non può bloccare il sito: ogni problema finisce in un avviso e il lavoro si chiude senza errore.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'public/media/**'
+permissions:
+  contents: write
+# Un solo giro alla volta. Un giro in attesa non annulla quello in corso.
+concurrency:
+  group: correggi-link-media
+  cancel-in-progress: false
+jobs:
+  correggi:
+    # Il commit di questo workflow ha [skip ci] e usa il token di Actions: non riavvia nulla.
+    # Questa condizione è una seconda barriera contro i cicli.
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Correggi e salva
+        run: |
+          git config user.name "Link ai file"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for prova in 1 2 3; do
+            # Sempre sull'ultima versione di main: non si sovrascrive nulla arrivato dal CMS nel frattempo.
+            git fetch origin main
+            git checkout -q --detach origin/main
+            node scripts/media-heal.mjs --write | tee "$RUNNER_TEMP/rapporto.txt"
+            # Si salvano solo file dentro content/.
+            git add content
+            if git diff --cached --quiet; then echo "Niente da correggere."; exit 0; fi
+            { echo "Link ai file spostati: percorsi aggiornati [skip ci]"; echo; grep ' → ' "$RUNNER_TEMP/rapporto.txt" | head -20; } > "$RUNNER_TEMP/messaggio.txt"
+            git commit -q -F "$RUNNER_TEMP/messaggio.txt"
+            # Se nel frattempo è arrivato un salvataggio dal CMS, il push fallisce: si rifà tutto sulla versione nuova.
+            git push origin HEAD:main && exit 0
+            echo "Push rifiutato (prova $prova): main è cambiato. Riprovo sulla versione nuova."
+          done
+          echo "::warning::Non sono riuscito a salvare la correzione dei link. Il sito non è toccato e si ripara da solo nel build."
+          exit 0
