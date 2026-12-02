@@ -1,11 +1,11 @@
 # File scritto da GitHub Actions (.github/workflows/stato-pubblicazione.yml). Non modificarlo a mano.
 result: ok
 headline: "Tutto a posto: le ultime modifiche sono online."
-checked_at: "2026-12-02T18:09:34Z"
-commit: "ca1aa20 · Toglie l'ID dell'account Cloudflare dalla documentazione"
+checked_at: "2026-12-02T18:25:44Z"
+commit: "41ac63b · Notizia · modifica: natale-di-scacchi-a-rovigo-8-trofeo-bvr-banca-del-veneto-centrale.yaml · rovigoscacchi@libero.it"
 reasons: ""
 what_to_do: |-
   Non devi fare niente.
-cloudflare: "Pubblicato"
-details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/46934199074"
-last_ok_at: "2026-12-02T18:09:34Z"
+cloudflare: "Nessuna informazione ricevuta"
+details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/46939507269"
+last_ok_at: "2026-12-02T18:25:44Z"
