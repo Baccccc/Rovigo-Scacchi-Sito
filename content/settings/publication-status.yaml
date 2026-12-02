@@ -1,0 +1,10 @@
+# File scritto da GitHub Actions (.github/workflows/stato-pubblicazione.yml). Non modificarlo a mano.
+result: unknown
+headline: "Nessun controllo registrato: appena salvi una modifica, qui compare l'esito."
+checked_at: ""
+commit: ""
+reasons: ""
+what_to_do: Salva una modifica e aspetta circa 3 minuti.
+cloudflare: ""
+details_url: ""
+last_ok_at: ""

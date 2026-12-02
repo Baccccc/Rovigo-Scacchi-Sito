@@ -43,6 +43,64 @@ media:
       - webm
     rename: false
 content:
+  - name: publication_status
+    label: Stato del sito
+    type: group
+    items:
+      - name: publication_status
+        label: "Le mie modifiche sono online?"
+        type: file
+        path: content/settings/publication-status.yaml
+        format: yaml
+        # Solo da leggere: lo scrive GitHub Actions dopo ogni salvataggio (vedi docs/stato-pubblicazione.md).
+        fields:
+          - name: headline
+            label: Com'è andata
+            type: string
+            readonly: true
+          - name: result
+            label: Esito
+            type: select
+            readonly: true
+            options:
+              values:
+                - value: unknown
+                  label: Nessun controllo ancora
+                - value: ok
+                  label: Online
+                - value: blocked
+                  label: Bloccato
+          - name: reasons
+            label: Cosa non va
+            type: text
+            readonly: true
+          - name: what_to_do
+            label: Cosa fare
+            type: text
+            readonly: true
+          - name: commit
+            label: Ultima modifica controllata
+            type: string
+            readonly: true
+          - name: checked_at
+            label: Controllo fatto il (ora UTC)
+            type: string
+            readonly: true
+          - name: last_ok_at
+            label: Ultima volta online senza problemi (ora UTC)
+            type: string
+            readonly: true
+          - name: cloudflare
+            label: Pubblicazione su Cloudflare
+            type: string
+            readonly: true
+          - name: details_url
+            label: Dettagli tecnici (link GitHub, per Bac)
+            type: string
+            readonly: true
+        commit:
+          templates:
+            update: "Stato del sito · modifica: {path} · {user}"
   - name: pages_and_contacts
     label: Pagine e contatti
     type: group
