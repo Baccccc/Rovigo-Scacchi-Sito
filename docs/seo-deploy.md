@@ -12,7 +12,7 @@ Il codice delle pagine deve stampare nel `<head>` title, meta description, canon
 
 ## Worker
 
-`wrangler.jsonc` dichiara `rovigo-scacchi-sito` con assets statici in `./dist`, 404 reale e URL con slash finale per gli `index.html` annidati. Il nome corrisponde al Worker esistente nell'account Cloudflare `Rovigoscacchi@libero.it's Account` (ID `512a66a6e2c68d48a61f619f46f0b80e`).
+`wrangler.jsonc` dichiara `rovigo-scacchi-sito` con assets statici in `./dist`, 404 reale e URL con slash finale per gli `index.html` annidati. Il nome corrisponde al Worker esistente nell'account Cloudflare `Rovigoscacchi@libero.it's Account`.
 
 Workers Builds usa Node.js 24.18.0 come default al 26 settembre 2026; `.node-version` o `NODE_VERSION` possono fissarlo esplicitamente. Wrangler deve essere una dipendenza locale bloccata da `package-lock.json`, così `npx wrangler deploy` usa la versione del progetto.
 
