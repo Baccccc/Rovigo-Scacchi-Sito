@@ -1,19 +1,27 @@
-{
-  "title": "ORARI ESTIVI DI APERTURA DEL CIRCOLO",
-  "status": "published",
-  "added_at": "2026-09-26",
-  "date": "2026-07-18",
-  "body": "![](/media/images/Aperture-estive-2026.jpg)\n\n**IL TORNEO IN PIAZZA PREVSTO PER IL GIORNO 21 AGOSTO E' A SOLO TITOLO PROMOZIONALE PER NEOFITI E PER LE PERSONE CHE SI SONO AVVICINATE AI NOSTRI TAVOLI NEL CORSO DELL'ESTATE!!**",
-  "excerpt": "Il torneo in piazza del 21 agosto è un appuntamento promozionale per i neofiti e per chi si è avvicinato agli scacchi durante l'estate.",
-  "cover": {
-    "image": "/media/images/Timbro-circolare.jpg",
-    "alt": "ORARI ESTIVI DI APERTURA DEL CIRCOLO"
-  },
-  "categories": [
-    "content/categories/il-club.yaml"
-  ],
-  "legacy": {
-    "wordpress_id": 4617,
-    "url": "https://rovigoscacchi.it/orari-estivi-di-apertura-del-circolo/"
-  }
-}
+title: ORARI ESTIVI DI APERTURA DEL CIRCOLO
+status: archived
+added_at: 2026-09-26
+date: 2026-07-18
+excerpt: >-
+  Il torneo in piazza del 21 agosto è un appuntamento promozionale per i neofiti
+  e per chi si è avvicinato agli scacchi durante l'estate.
+cover:
+  image: /media/images/Timbro-circolare.jpg
+  alt: ORARI ESTIVI DI APERTURA DEL CIRCOLO
+categories:
+  - content/categories/il-club.yaml
+body: >-
+  ![](/media/images/Aperture-estive-2026.jpg)
+
+
+  **IL TORNEO IN PIAZZA PREVSTO PER IL GIORNO 21 AGOSTO E' A SOLO TITOLO
+  PROMOZIONALE PER NEOFITI E PER LE PERSONE CHE SI SONO AVVICINATE AI NOSTRI
+  TAVOLI NEL CORSO DELL'ESTATE!!**
+hide_previous_documents: false
+seo:
+  noindex: false
+legacy:
+  wordpress_id: 4617
+  url: https://rovigoscacchi.it/orari-estivi-di-apertura-del-circolo/
+documents: []
+games: []
