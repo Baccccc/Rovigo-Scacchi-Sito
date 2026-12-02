@@ -12,7 +12,7 @@ media:
       - webp
       - avif
       - gif
-    rename: safe
+    rename: false
   - name: documents
     label: Tutti i documenti
     input: public/media/documents
@@ -26,14 +26,14 @@ media:
       - xlsx
       - csv
       - txt
-    rename: safe
+    rename: false
   - name: pgn
     label: Partite PGN
     input: public/media/pgn
     output: /media/pgn
     extensions:
       - pgn
-    rename: safe
+    rename: false
   - name: videos
     label: Video
     input: public/media/videos
@@ -41,7 +41,7 @@ media:
     extensions:
       - mp4
       - webm
-    rename: safe
+    rename: false
 content:
   - name: pages_and_contacts
     label: Pagine e contatti
