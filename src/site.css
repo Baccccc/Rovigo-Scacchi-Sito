@@ -492,7 +492,7 @@ h1,.document-item h3{overflow-wrap:anywhere}
 .document-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 20px;flex:0 1 350px}
 .document-actions .text-link{font-size:.95rem}
 /* Keep the original full logo, including its lettering, readable in the header. */
-.site-header .brand{width:210px;max-width:calc(100% - 112px)}
-.site-header .brand-logo{width:100%;height:auto;max-width:none}
-@media(max-width:600px){.site-header .header-row{gap:16px}.site-header .brand{width:185px}.site-header .brand-logo{width:100%;height:auto}}
+.site-header .brand{display:block;box-sizing:border-box;width:132px;max-width:calc(100% - 112px);padding:6px 8px;background:#fff}
+.site-header .brand-logo{display:block;width:100%;height:auto;max-width:none}
+@media(max-width:600px){.site-header .header-row{gap:16px}.site-header .brand{width:124px}.site-header .brand-logo{width:100%;height:auto}}
 @media(max-width:700px){.document-archive .document-item{display:block}.document-actions{justify-content:flex-start;margin-top:16px}.document-filter-controls{flex-wrap:wrap}.document-filter-controls input{flex:1 1 190px}.document-filter-controls button{min-height:44px}.document-archive .document-item{padding-block:26px}}
