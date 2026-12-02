@@ -16,9 +16,7 @@ sections:
         file: /media/documents/CLASSIFICA-FINALE-2025-MATRICI-UNITE.pdf
         highlight: false
       - label: Regolamento Premio Pento - Variazione 09-07-2025
-        file: >-
-          /media/documents/PREMIO CARLO PENTO
-          DOCUMENTI/2025/regolamento-premio-pento-2025-variazione-con-delibera-09-07-2025.pdf
+        file: /media/documents/regolamento-premio-pento-2025-variazione-con-delibera-09-07-2025.pdf
         highlight: false
     type: file_list
   - heading: Anno 2024
