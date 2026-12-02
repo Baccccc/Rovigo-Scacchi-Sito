@@ -1,0 +1,11 @@
+# Testo di sola lettura mostrato nel CMS. Il sito non lo legge. Spiegazione in docs/aprire-file-senza-github.md.
+page_address: https://rovigoscacchi.it/file-caricati/
+how_to: |-
+  1. Apri l'indirizzo qui sopra in una scheda del browser.
+  2. Cerca il file per nome, cartella o tipo (PDF, PGN, immagine, video).
+  3. Premi «Apri il file». Il file si apre in una nuova scheda, come per i visitatori del sito.
+  Le immagini si vedono già dentro il CMS, nell'anteprima.
+delay: |-
+  Un file appena caricato non è ancora online. Compare in quella pagina quando il sito è pubblicato, di solito circa 3 minuti dopo il salvataggio. Guarda la voce «Stato del sito»: deve dire che è online.
+limits: |-
+  Nella libreria del CMS («Tutti i documenti», «Immagini», «Partite PGN», «Video») il pulsante «View on GitHub» resta com'è: apre GitHub e chiede un account. Il CMS ufficiale non permette di cambiarlo. Usa la pagina qui sopra.

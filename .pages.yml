@@ -101,6 +101,37 @@ content:
         commit:
           templates:
             update: "Stato del sito · modifica: {path} · {user}"
+  - name: uploaded_files
+    label: Aprire i file caricati
+    type: group
+    items:
+      - name: uploaded_files
+        label: "Come aprire un file senza GitHub"
+        type: file
+        path: content/settings/file-caricati.yaml
+        format: yaml
+        # Solo da leggere: il CMS ufficiale apre i file su GitHub e non si può cambiare (vedi docs/aprire-file-senza-github.md).
+        fields:
+          - name: page_address
+            label: Indirizzo della pagina con tutti i file
+            type: string
+            readonly: true
+            description: "Copia questo indirizzo e incollalo in una scheda del browser. Salvalo tra i preferiti."
+          - name: how_to
+            label: Cosa fare
+            type: text
+            readonly: true
+          - name: delay
+            label: Quando compare un file nuovo
+            type: text
+            readonly: true
+          - name: limits
+            label: Cosa non si può fare
+            type: text
+            readonly: true
+        commit:
+          templates:
+            update: "Aprire i file: modifica: {path} · {user}"
   - name: pages_and_contacts
     label: Pagine e contatti
     type: group
@@ -1256,7 +1287,7 @@ content:
             type: file
             options:
               media: pgn
-            description: Usa questo campo oppure incolla il PGN sotto, mai entrambi.
+            description: "Usa questo campo oppure incolla il PGN sotto, mai entrambi. Per aprire un PGN già caricato senza GitHub: rovigoscacchi.it/file-caricati/."
           - name: pgn_text
             label: Oppure incolla il PGN
             type: text
@@ -1324,6 +1355,7 @@ content:
             required: true
             options:
               media: documents
+            description: "Per aprire un file già caricato senza GitHub: vai su rovigoscacchi.it/file-caricati/ (vedi «Aprire i file caricati»)."
           - name: kind
             label: Tipo
             type: select

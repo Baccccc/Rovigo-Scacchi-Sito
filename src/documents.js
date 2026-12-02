@@ -15,7 +15,7 @@ export function initDocumentArchive(archive) {
       row.hidden = !matchesDocumentQuery(row.dataset.documentSearch, field.value);
       if (!row.hidden) found++;
     }
-    count.textContent = `${found} ${found === 1 ? 'documento' : 'documenti'}`;
+    count.textContent = `${found} ${found === 1 ? (count.dataset.singular || 'documento') : (count.dataset.plural || 'documenti')}`;
     empty.hidden = found !== 0;
   };
   field.addEventListener('input',update);

@@ -1,0 +1,32 @@
+# Aprire i file caricati senza GitHub
+
+## Il problema
+
+Nella libreria del CMS («Tutti i documenti», «Immagini», «Partite PGN», «Video») e nei campi file delle schede, il link per aprire un file porta a GitHub. GitHub chiede un account. Il cliente non ce l'ha.
+
+## Cosa permette il CMS ufficiale (2.1.8)
+
+- Il link «View on GitHub» è scritto nel codice del CMS (`components/file/file-options.tsx`, `fields/core/file/edit-component.tsx`). Nessuna opzione di `.pages.yml` lo cambia. `media` accetta solo `input`, `output`, `extensions`, `rename`, ecc.
+- `output` serve per scrivere i percorsi nei contenuti. Non cambia il link di apertura.
+- Le descrizioni dei campi e i campi `string` sono solo testo: non diventano link cliccabili.
+- Nell'editor di testo i link non si aprono con un clic.
+- Le immagini hanno già l'anteprima dentro il CMS.
+
+Il sorgente locale `pages-cms` è solo riferimento. Non è stato toccato.
+
+## Soluzione scelta
+
+Pagina del sito di sola consultazione: **https://rovigoscacchi.it/file-caricati/**
+
+1. `scripts/uploaded-files.mjs` legge le cartelle `media` di `.pages.yml` (stesse estensioni ammesse) e elenca i file in `public/media`.
+2. `scripts/build-site.mjs` scrive la pagina a ogni build. Ha ricerca, link «Apri il file» in una nuova scheda, `noindex`, fuori dalla sitemap e dal menu.
+3. Nel CMS la voce **Aprire i file caricati** (sola lettura) dà l'indirizzo e le istruzioni. I campi Documento e PGN rimandano alla pagina.
+4. Non serve alcuna modifica per nuovi file: la pagina legge le cartelle da sola.
+
+## Cosa NON si può ottenere
+
+- Il pulsante «View on GitHub» nella libreria del CMS resta. Il servizio ufficiale non lo permette.
+- Il link nel CMS non è cliccabile: si copia l'indirizzo (o lo si salva tra i preferiti) una volta sola.
+- Un file nuovo compare nella pagina solo dopo la build (circa 3 minuti). «Stato del sito» dice quando è online.
+- La pagina elenca ogni file in `public/media`, anche quelli non collegati a una scheda. Sono già raggiungibili per indirizzo. Nessun file privato: il repository del sito non li contiene (regola 10 di `AGENTS.md`).
+- Non sostituisce la pagina pubblica Documenti, che resta com'è.
