@@ -1,0 +1,64 @@
+name: Stato pubblicazione
+# Dopo ogni controllo su main scrive l'esito in content/settings/publication-status.yaml,
+# che il CMS mostra nella sezione "Stato del sito". Non cambia il sito e non può bloccarlo.
+on:
+  workflow_run:
+    workflows: ["Verifica contenuti CMS"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+  actions: read
+  checks: read
+  statuses: read
+# Un solo aggiornamento alla volta, per non scrivere esiti vecchi sopra quelli nuovi.
+concurrency:
+  group: stato-pubblicazione
+  cancel-in-progress: false
+jobs:
+  stato:
+    # Salvataggi dal CMS (push) e pulsante "Controlla il sito" (workflow_dispatch). Non le pull request.
+    if: github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Salta se non è l'ultima modifica
+        id: ultima
+        run: |
+          # I commit di questo file non contano: contano le modifiche ai contenuti.
+          ultimo=$(git log -1 --format=%H origin/main -- . ':!content/settings/publication-status.yaml')
+          if [ "$ultimo" = "$SHA" ]; then echo "aggiorna=si" >> "$GITHUB_OUTPUT"; else echo "Esito vecchio: salto."; echo "aggiorna=no" >> "$GITHUB_OUTPUT"; fi
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+      - name: Scrivi lo stato
+        if: steps.ultima.outputs.aggiorna == 'si'
+        run: node scripts/publication-status.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          CHECK_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          COMMIT_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
+      - name: Salva lo stato
+        if: steps.ultima.outputs.aggiorna == 'si'
+        run: |
+          git config user.name "Stato pubblicazione"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/settings/publication-status.yaml
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          # [skip ci] e il token di Actions evitano che questo salvataggio riavvii i controlli.
+          git commit -m "Stato pubblicazione: aggiornato [skip ci]"
+          for prova in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          echo "Non sono riuscito a salvare lo stato. Il sito non è toccato." ; exit 0
