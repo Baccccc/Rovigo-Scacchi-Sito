@@ -457,8 +457,10 @@ export function buildSite() {
   // File spostati o rinominati dal CMS: i link si aggiornano da soli e il build lo segnala.
   const mediaIndex = indexMedia(root);
   const moved = [];
-  for (const target of [...context.records.values(), settings]) healMediaPaths(target, mediaIndex, { onFix: (from, to) => moved.push([from, to]) });
-  for (const [from, to] of new Map(moved)) console.warn(`Avviso (non blocca la pubblicazione): il file è stato spostato, il link si aggiorna da solo: ${from} → ${to}. Per sistemarlo nel CMS, riapri e salva la scheda che lo usa.`);
+  const unsure = new Map();
+  for (const target of [...context.records.values(), settings]) healMediaPaths(target, mediaIndex, { onFix: (from, to, via) => moved.push([from, to, via]), onAmbiguous: (link, candidates) => unsure.set(link, candidates) });
+  for (const [from, to, via] of new Map(moved.map(item => [item[0] + ' ' + item[1], item])).values()) console.warn(`Avviso (non blocca la pubblicazione): il file è stato spostato, il link si aggiorna da solo (${via === 'cronologia' ? 'trovato nella cronologia git' : 'stesso nome, un solo file'}): ${from} → ${to}. Per sistemarlo nel CMS, riapri e salva la scheda che lo usa.`);
+  for (const [link, candidates] of unsure) console.warn(`Avviso (non blocca la pubblicazione): il link ${link} punta a un file che non c'è e potrebbe essere uno di questi: ${candidates.join(', ')}. Non scelgo io: apri nel CMS la scheda che lo usa e scegli il file giusto.`);
   const documentArchive = collectDocumentArchive({...context,documentExtensions:config.media.find(media=>media.name==='documents').extensions});
   if (!isPublished(settings.home)) throw new Error('La home è ancora bozza: pubblicarla nel CMS dopo la migrazione, prima del deploy');
   if (settings.site.url && settings.site.url.replace(/\/$/, '') !== canonicalBase) throw new Error(`Dominio canonico non atteso: ${settings.site.url}`);

@@ -32,8 +32,8 @@ jobs:
       - name: Salta se non è l'ultima modifica
         id: ultima
         run: |
-          # I commit di questo file non contano: contano le modifiche ai contenuti.
-          ultimo=$(git log -1 --format=%H origin/main -- . ':!content/settings/publication-status.yaml')
+          # Non contano i commit automatici con [skip ci] (questo stato e la correzione dei link): contano le modifiche ai contenuti.
+          ultimo=$(git log -1 --format=%H --invert-grep --grep='\[skip ci\]' origin/main -- . ':!content/settings/publication-status.yaml')
           if [ "$ultimo" = "$SHA" ]; then echo "aggiorna=si" >> "$GITHUB_OUTPUT"; else echo "Esito vecchio: salto."; echo "aggiorna=no" >> "$GITHUB_OUTPUT"; fi
         env:
           SHA: ${{ github.event.workflow_run.head_sha }}
