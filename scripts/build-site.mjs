@@ -11,6 +11,7 @@ import { checkContent, collectionFiles, config, isPublished, publicUrl, root } f
 import { structuredData } from './seo.mjs';
 import { collectDocumentArchive } from './document-archive.mjs';
 import { healMediaPaths, indexMedia } from './media-heal.mjs';
+import { collectUploadedFiles, formatSize } from './uploaded-files.mjs';
 
 const dist = path.join(root, 'dist');
 const styleVersion = createHash('sha256').update(fs.readFileSync(path.join(root, 'src/site.css'))).digest('hex').slice(0, 12);
@@ -408,7 +409,7 @@ ${date ? `<meta property="article:published_time" content="${attr(date)}">` : ''
 ${appearance.favicon ? `<link rel="icon" href="${attr(appearance.favicon)}">` : ''}
 <link rel="preload" href="/assets/fonts/dm-sans-variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${styleVersion}"><link rel="stylesheet" href="/assets/cm-chessboard/chessboard.css">
-<script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script><script src="/assets/pdf-viewer.js" type="module"></script>${url === '/documenti/' ? '<script src="/assets/documents.js" type="module"></script>' : ''}
+<script src="/assets/site.js" defer></script><script src="/assets/pgn.js" type="module"></script><script src="/assets/pdf-viewer.js" type="module"></script>${url === '/documenti/' || url === '/file-caricati/' ? '<script src="/assets/documents.js" type="module"></script>' : ''}
 <script type="application/ld+json">${schemaJson}</script><style>:root{${colors}}</style>
 </head>
 <body class="site-page ${pageClass}">${designContract}
@@ -424,6 +425,15 @@ ${appearance.favicon ? `<link rel="icon" href="${attr(appearance.favicon)}">` : 
 <nav aria-label="Collegamenti nel piè di pagina"><ul>${navItems(navigation.footer_links)}</ul></nav>
 <div>${club.administrative_address ? `<p>Sede amministrativa: ${escapeHtml(club.administrative_address)}</p>` : ''}${club.operational_address ? `<p>Sede operativa: ${escapeHtml(club.operational_address)}</p>` : ''}${club.email ? `<p><a href="mailto:${attr(club.email)}">${escapeHtml(club.email)}</a></p>` : ''}</div>
 </div></footer></body></html>`;
+}
+// Pagina di sola consultazione per chi usa il CMS: apre ogni file caricato dal suo indirizzo pubblico.
+export function uploadedFilesView(groups) {
+  const total = groups.reduce((sum, group) => sum + group.files.length, 0);
+  const sections = groups.map(group => {
+    const rows = group.files.map(file => `<li class="document-item" data-document-search="${attr([file.name, file.folder, file.extension, group.label].join(' '))}"><div class="document-info"><span class="item-kind">${escapeHtml(file.extension.toUpperCase())} · ${escapeHtml(formatSize(file.size))}</span><h3>${escapeHtml(file.name)}</h3>${file.folder ? `<p class="document-filename">Cartella: ${escapeHtml(file.folder)}</p>` : ''}</div><div class="document-actions"><a class="text-link" href="${attr(file.url)}" target="_blank" rel="noopener">Apri il file</a></div></li>`).join('');
+    return `<section><h2>${escapeHtml(group.label)} (${group.files.length})</h2><ul class="document-list">${rows}</ul></section>`;
+  }).join('');
+  return `<div class="document-archive" data-document-archive><p class="article-lead">Questa pagina serve a chi gestisce il sito. Mostra i file caricati nel CMS e li apre in una nuova scheda. Un file nuovo compare qui solo dopo che il sito è stato pubblicato (di solito circa 3 minuti dopo il salvataggio).</p><form class="search-box document-filter" data-document-filter hidden role="search"><label for="document-query">Cerca tra i file</label><div class="document-filter-controls"><input id="document-query" data-document-query type="search" placeholder="Nome del file, cartella o tipo"><button type="submit">Cerca</button></div></form><p class="document-count" data-document-count data-singular="file" data-plural="file" aria-live="polite">${total} file</p>${sections}<p data-document-empty${total ? ' hidden' : ''}>Nessun file trovato.</p></div>`;
 }
 function settingsName(context) { return context.settings.site.name || context.settings.club.name || 'Home'; }
 function pageHeader(title, label = '') { return `<div class="page-intro"><div class="container">${label ? `<p class="eyebrow">${escapeHtml(label)}</p>` : ''}<h1>${escapeHtml(title)}</h1></div></div>`; }
@@ -537,6 +547,8 @@ export function buildSite() {
   }
   const searchBody = `${pageHeader('Cerca nel sito')}<section class="content-section container" id="site-search"><form class="search-box" role="search"><label class="visually-hidden" for="search-query">Termine da cercare</label><input id="search-query" name="q" type="search" placeholder="Cerca notizie, tornei, partite e pagine" required><button type="submit">Cerca</button></form><div class="search-results" aria-live="polite"></div></section>`;
   add('/cerca/', 'Cerca nel sito', layout({ title: 'Cerca nel sito', url: '/cerca/', record: { seo: { noindex: true } }, context, body: searchBody }), { seo: { noindex: true } });
+  const filesBody = `${pageHeader('File caricati', 'Per chi gestisce il sito')}<section class="content-section container">${uploadedFilesView(collectUploadedFiles(root, config.media))}</section>`;
+  add('/file-caricati/', 'File caricati', layout({ title: 'File caricati', url: '/file-caricati/', record: { seo: { noindex: true } }, context, body: filesBody }), { seo: { noindex: true } });
   const searchRecords = [
     { url: '/', title: home.title, description: settings.site.description, text: homeSections.map(block => JSON.stringify(block)).join(' ') },
     { url: '/corsi/', title: 'Corsi', description: 'Corsi di scacchi del Circolo Scacchistico Rodigino', text: courses.map(course => `${course.title} ${course.excerpt} ${course.body}`).join(' ') },
