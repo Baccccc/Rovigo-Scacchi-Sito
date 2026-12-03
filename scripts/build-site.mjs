@@ -9,6 +9,7 @@ import sanitizeHtml from 'sanitize-html';
 import { Chess } from 'chess.js';
 import { checkContent, collectionFiles, config, isPublished, publicUrl, root } from './cms-contract.mjs';
 import { structuredData } from './seo.mjs';
+import { safeUrl } from './urls.mjs';
 import { collectDocumentArchive } from './document-archive.mjs';
 import { healMediaPaths, indexMedia } from './media-heal.mjs';
 import { collectUploadedFiles, formatSize } from './uploaded-files.mjs';
@@ -19,10 +20,6 @@ const outputMarker = '.rovigo-generated';
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const plain = value => String(value ?? '').replace(/\s+/g, ' ').trim();
 const canonicalBase = 'https://rovigoscacchi.it';
-const safeUrl = value => {
-  const url = String(value ?? '').trim();
-  return /^(?:https:\/\/[^\s]+|\/(?!\/)[^\s]*|mailto:[^\s]+|tel:[^\s]+|#[^\s]+)$/i.test(url) ? url : '';
-};
 const attr = value => escapeHtml(value);
 const link = (item, className = '') => {
   if (!item?.label || !safeUrl(item.url)) return '';

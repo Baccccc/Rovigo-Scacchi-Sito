@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { healMediaPaths, indexMedia } from './media-heal.mjs';
+import { safeUrl } from './urls.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const canonicalOrigin = 'https://rovigoscacchi.it';
@@ -71,8 +72,9 @@ export function structuredData({ site = {}, club = {}, url, title, description, 
   } else {
     page.about = { '@id': organizationId };
   }
-  if (image && (/^https:\/\/[^\s]+$/.test(image) || /^\/(?!\/)[^\s]+$/.test(image))) {
-    page.image = image.startsWith('/') ? new URL(image, canonicalOrigin).href : image;
+  const imageUrl = safeUrl(image);
+  if (imageUrl && /^(?:https:\/\/|\/)/.test(imageUrl)) {
+    page.image = imageUrl.startsWith('/') ? new URL(imageUrl, canonicalOrigin).href : imageUrl;
   }
   return { '@context': 'https://schema.org', '@graph': [organization, website, page] };
 }
