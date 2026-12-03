@@ -79,3 +79,22 @@ test('il workflow non può riavviare sé stesso', () => {
   assert.match(workflow, /\[skip ci\]/);
   assert.doesNotMatch(workflow, /^\s+push:/m);
 });
+
+test('gli avvisi sui link compaiono anche quando il sito è online', async () => {
+  const { extractWarnings, buildStatus, renderStatus } = await import('../scripts/publication-status.mjs');
+  const log = [
+    '2026-12-03T10:00:00.0000000Z Avviso link nel testo: in «Assemblea» (/assemblea/) il link «Regolamento.pdf» corrisponde a più file. Scrivi uno di questi nomi: «Statuti/Regolamento.pdf» oppure «2024/Regolamento.pdf».',
+    '2026-12-03T10:00:00.0000000Z Build completata: 208 pagine',
+  ].join('\n');
+  const warnings = extractWarnings(log);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /^in «Assemblea»/);
+  const status = buildStatus({ checkConclusion: 'success', cloudflare: 'ok', sha: 'abc1234', warnings });
+  assert.equal(status.result, 'ok');
+  assert.match(status.headline, /link nel testo da sistemare/);
+  assert.match(status.what_to_do, /scrivi \/ nel testo/);
+  assert.match(renderStatus(status), /^link_warnings: \|-\n  - in «Assemblea»/m);
+  const clean = buildStatus({ checkConclusion: 'success', cloudflare: 'ok', sha: 'abc1234' });
+  assert.equal(clean.link_warnings, '');
+  assert.match(renderStatus(clean), /^link_warnings: ""$/m);
+});

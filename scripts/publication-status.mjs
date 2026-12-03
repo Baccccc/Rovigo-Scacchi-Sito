@@ -66,7 +66,25 @@ export function extractReasons(log, max = 8) {
   return out.slice(0, max);
 }
 
+// Avvisi che non bloccano la pubblicazione ma chiedono una correzione nel CMS
+// (link nel testo a un file che non c'è o che corrisponde a più file).
+export function extractWarnings(log, max = 8) {
+  const out = [];
+  for (const line of String(log ?? '').split(/\r?\n/).map(clean)) {
+    const m = line.match(/^Avviso link nel testo: (.+)/);
+    if (m && !out.includes(m[1])) out.push(m[1]);
+  }
+  return out.length > max ? [...out.slice(0, max), `E altri ${out.length - max} link da sistemare.`] : out;
+}
+
 const OK_ACTION = 'Non devi fare niente.';
+const WARNING_ACTION = [
+  'Le modifiche sono online, ma qualche link nel testo non funziona: sul sito quelle parole restano senza link.',
+  '1. Leggi qui sopra quale pagina e quale link.',
+  '2. Apri la pagina nel CMS, seleziona le parole del link e premi Link.',
+  '3. Scrivi il nome suggerito, oppure togli il link e scrivi / nel testo per scegliere il file dall\'elenco.',
+  '4. Salva. Dopo circa 3 minuti questa pagina si aggiorna da sola.',
+].join('\n');
 const BLOCKED_ACTION = [
   'Il sito online non si rovina: resta la versione di prima.',
   '1. Leggi qui sopra cosa non va.',
@@ -79,7 +97,7 @@ const quote = value => JSON.stringify(String(value ?? ''));
 const block = value => String(value ?? '').split('\n').map(line => `  ${line}`.trimEnd()).join('\n');
 
 // cloudflare: 'ok' | 'failed' | 'pending' | 'unknown'
-export function buildStatus({ checkConclusion, cloudflare = 'unknown', cloudflareUrl = '', sha, message = '', runUrl = '', reasons = [], now = new Date(), previous = {} }) {
+export function buildStatus({ checkConclusion, cloudflare = 'unknown', cloudflareUrl = '', sha, message = '', runUrl = '', reasons = [], warnings = [], now = new Date(), previous = {} }) {
   const checkOk = checkConclusion === 'success';
   const cloudflareFailed = cloudflare === 'failed';
   const ok = checkOk && !cloudflareFailed;
@@ -96,12 +114,13 @@ export function buildStatus({ checkConclusion, cloudflare = 'unknown', cloudflar
   return {
     result: ok ? 'ok' : 'blocked',
     headline: ok
-      ? 'Tutto a posto: le ultime modifiche sono online.'
+      ? (warnings.length ? 'Online, ma c\'è un link nel testo da sistemare.' : 'Tutto a posto: le ultime modifiche sono online.')
       : 'ATTENZIONE: l\'ultima modifica NON è online.',
     checked_at: when,
     commit: `${String(sha).slice(0, 7)} · ${first}`.trim(),
     reasons: ok ? '' : allReasons.map(r => `- ${r}`).join('\n'),
-    what_to_do: ok ? OK_ACTION : BLOCKED_ACTION,
+    link_warnings: warnings.map(w => `- ${w}`).join('\n'),
+    what_to_do: ok ? (warnings.length ? WARNING_ACTION : OK_ACTION) : BLOCKED_ACTION,
     cloudflare: cloudflareText,
     details_url: runUrl,
     last_ok_at: ok ? when : (previous.last_ok_at ?? ''),
@@ -116,6 +135,7 @@ export function renderStatus(status) {
     `checked_at: ${quote(status.checked_at)}`,
     `commit: ${quote(status.commit)}`,
     status.reasons ? `reasons: |-\n${block(status.reasons)}` : 'reasons: ""',
+    status.link_warnings ? `link_warnings: |-\n${block(status.link_warnings)}` : 'link_warnings: ""',
     `what_to_do: |-\n${block(status.what_to_do)}`,
     `cloudflare: ${quote(status.cloudflare)}`,
     `details_url: ${quote(status.details_url)}`,
@@ -147,10 +167,10 @@ async function github(pathname, { text = false } = {}) {
   return text ? res.text() : res.json();
 }
 
-async function failureLog(repo, runId) {
+async function runLog(repo, runId, onlyFailed) {
   const { jobs } = await github(`repos/${repo}/actions/runs/${runId}/jobs`);
   let log = '';
-  for (const job of jobs.filter(j => j.conclusion === 'failure')) log += await github(`repos/${repo}/actions/jobs/${job.id}/logs`, { text: true }).catch(() => '') + '\n';
+  for (const job of jobs.filter(j => !onlyFailed || j.conclusion === 'failure')) log += await github(`repos/${repo}/actions/jobs/${job.id}/logs`, { text: true }).catch(() => '') + '\n';
   return log;
 }
 
@@ -175,9 +195,11 @@ async function main() {
   const { REPO, SHA, RUN_ID, RUN_URL, CHECK_CONCLUSION, COMMIT_MESSAGE = '', WAIT_MINUTES = '10' } = process.env;
   for (const [k, v] of Object.entries({ GITHUB_TOKEN: process.env.GITHUB_TOKEN, REPO, SHA, RUN_ID, CHECK_CONCLUSION })) if (!v) throw new Error(`Manca ${k}`);
   const file = path.join(here, '..', STATUS_FILE);
-  const reasons = CHECK_CONCLUSION === 'success' ? [] : extractReasons(await failureLog(REPO, RUN_ID).catch(() => ''));
+  const reasons = CHECK_CONCLUSION === 'success' ? [] : extractReasons(await runLog(REPO, RUN_ID, true).catch(() => ''));
+  // Gli avvisi sui link si leggono anche quando il controllo passa.
+  const warnings = extractWarnings(await runLog(REPO, RUN_ID, false).catch(() => ''));
   const external = await waitForExternal(REPO, SHA, Number(WAIT_MINUTES)).catch(() => ({ state: 'unknown', url: '' }));
-  const status = buildStatus({ checkConclusion: CHECK_CONCLUSION, cloudflare: external.state, cloudflareUrl: external.url, sha: SHA, message: COMMIT_MESSAGE, runUrl: RUN_URL, reasons, previous: readPrevious(file) });
+  const status = buildStatus({ checkConclusion: CHECK_CONCLUSION, cloudflare: external.state, cloudflareUrl: external.url, sha: SHA, message: COMMIT_MESSAGE, runUrl: RUN_URL, reasons, warnings, previous: readPrevious(file) });
   fs.writeFileSync(file, renderStatus(status));
   console.log(`Stato scritto: ${status.result}`);
 }

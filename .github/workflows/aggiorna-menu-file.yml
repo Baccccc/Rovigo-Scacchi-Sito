@@ -1,0 +1,48 @@
+name: Aggiorna il menu / dei file
+# Dopo un caricamento, una rinomina o una cancellazione nella libreria del CMS,
+# riscrive in .pages.yml l'elenco dei file che l'editor mostra scrivendo / nel testo.
+# Non cambia il sito e non può bloccarlo: ogni problema finisce in un avviso.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/media/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aggiorna-menu-file
+  cancel-in-progress: false
+jobs:
+  aggiorna:
+    # Il commit di questo workflow ha [skip ci] e usa il token di Actions: non riavvia nulla.
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Aggiorna e salva
+        run: |
+          git config user.name "Menu file"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for prova in 1 2 3; do
+            # Sempre sull'ultima versione di main: non si sovrascrive nulla arrivato dal CMS nel frattempo.
+            git fetch origin main
+            git checkout -q --detach origin/main
+            node scripts/file-snippets.mjs --write
+            # Si salva solo .pages.yml, e solo se la configurazione resta valida.
+            if git diff --quiet -- .pages.yml; then echo "Elenco già aggiornato."; exit 0; fi
+            if ! npm run check:cms; then git checkout -- .pages.yml; echo "::warning::Elenco del menu / non salvato: la configurazione non sarebbe valida. Avvisa Bac."; exit 0; fi
+            git add .pages.yml
+            git commit -q -m "Menu / dei file: elenco aggiornato [skip ci]"
+            git push origin HEAD:main && exit 0
+            echo "Push rifiutato (prova $prova): main è cambiato. Riprovo sulla versione nuova."
+          done
+          echo "::warning::Non sono riuscito a salvare l'elenco del menu /. Il sito non è toccato."
+          exit 0

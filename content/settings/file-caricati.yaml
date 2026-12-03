@@ -5,6 +5,19 @@ how_to: |-
   2. Cerca il file per nome, cartella o tipo (PDF, PGN, immagine, video).
   3. Premi «Apri il file». Il file si apre in una nuova scheda, come per i visitatori del sito.
   Le immagini si vedono già dentro il CMS, nell'anteprima.
+link_in_text: |-
+  Non serve cercare o copiare l'indirizzo del file. Ci sono due modi.
+  Modo 1, con l'elenco:
+  1. Nel testo scrivi / seguito da una parola del nome del file, senza spazi. Esempio: /statuto
+  2. Compare l'elenco dei file che contengono quella parola. Scegli quello giusto.
+  3. Viene inserito un link già pronto con il nome del file. Puoi cambiare le parole del link come un testo normale. Salva.
+  Un file appena caricato compare nell'elenco dopo circa un minuto: ricarica la pagina del CMS.
+  Modo 2, a mano:
+  1. Nel testo seleziona le parole da collegare e premi il pulsante Link.
+  2. Scrivi solo il nome del file, come lo vedi nella libreria. Esempio: Bando torneo 2026.pdf
+  3. Conferma e salva.
+  Non importa se nel nome ci sono spazi o trattini, maiuscole o minuscole, e puoi anche non scrivere .pdf.
+  Se il nome è sbagliato o due file hanno lo stesso nome, sul sito le parole restano senza link. Dopo circa 3 minuti la voce «Stato del sito» dice quale pagina e quale nome scrivere.
 delay: |-
   Un file appena caricato non è ancora online. Compare in quella pagina quando il sito è pubblicato, di solito circa 3 minuti dopo il salvataggio. Guarda la voce «Stato del sito»: deve dire che è online.
 limits: |-
