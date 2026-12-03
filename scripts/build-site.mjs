@@ -10,6 +10,7 @@ import { Chess } from 'chess.js';
 import { checkContent, collectionFiles, config, isPublished, publicUrl, root } from './cms-contract.mjs';
 import { structuredData } from './seo.mjs';
 import { safeUrl } from './urls.mjs';
+import underlinePlugin from './markdown-underline.mjs';
 import { collectDocumentArchive } from './document-archive.mjs';
 import { healMediaPaths, indexMedia } from './media-heal.mjs';
 import { collectUploadedFiles, formatSize } from './uploaded-files.mjs';
@@ -80,11 +81,11 @@ const dateIt = (value, timezone = 'Europe/Rome') => {
   const date = new Date(`${value}T12:00:00Z`);
   return Number.isNaN(date.getTime()) ? escapeHtml(value) : new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: timezone }).format(date);
 };
-const markdownEngine = new MarkdownIt({ html: false, linkify: true, breaks: false });
+const markdownEngine = new MarkdownIt({ html: false, linkify: true, breaks: false }).use(underlinePlugin);
 markdownEngine.renderer.rules.heading_open = (tokens, index) => `<${tokens[index].tag === 'h1' ? 'h2' : tokens[index].tag}>`;
 markdownEngine.renderer.rules.heading_close = (tokens, index) => `</${tokens[index].tag === 'h1' ? 'h2' : tokens[index].tag}>`;
 const markdownConfig = {
-  allowedTags: ['p', 'br', 'strong', 'em', 's', 'blockquote', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a', 'img', 'code', 'pre', 'hr', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
+  allowedTags: ['p', 'br', 'strong', 'em', 'u', 's', 'blockquote', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a', 'img', 'code', 'pre', 'hr', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
   allowedAttributes: { a: ['href', 'title'], img: ['src', 'alt', 'title'], th: ['scope'] },
   allowedSchemes: ['http', 'https', 'mailto', 'tel'],
   allowedSchemesByTag: { img: ['https'] },
