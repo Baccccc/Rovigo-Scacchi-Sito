@@ -61,6 +61,17 @@ export function resolveFileLink(href, media) {
   return { problem: 'missing', candidates: [] };
 }
 
+// Il nome più corto da scrivere nel link per indicare proprio quel file:
+// solo il nome se basta, altrimenti anche le cartelle, dalla più vicina.
+export function suggestName(url, media) {
+  const parts = segments(decode(url).replace(/^\/media\//, ''));
+  for (let size = 1; size <= parts.length; size++) {
+    const typed = parts.slice(-size).join('/');
+    if (resolveFileLink(typed, media).url === url) return typed;
+  }
+  return parts.join('/');
+}
+
 // Link con spazi nella destinazione: [testo](percorso con spazi) o con titolo tra virgolette.
 // markdown-it accetta solo destinazioni senza spazi o tra < >. Si attiva solo dove il
 // link standard non funziona, quindi non cambia i link già validi.

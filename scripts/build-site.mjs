@@ -11,7 +11,7 @@ import { checkContent, collectionFiles, config, isPublished, publicUrl, root } f
 import { structuredData } from './seo.mjs';
 import { safeUrl } from './urls.mjs';
 import underlinePlugin from './markdown-underline.mjs';
-import fileLinksPlugin, { resolveFileLink } from './markdown-file-links.mjs';
+import fileLinksPlugin, { resolveFileLink, suggestName } from './markdown-file-links.mjs';
 import { collectDocumentArchive } from './document-archive.mjs';
 import { healMediaPaths, indexMedia } from './media-heal.mjs';
 import { collectUploadedFiles, formatSize } from './uploaded-files.mjs';
@@ -83,15 +83,33 @@ const dateIt = (value, timezone = 'Europe/Rome') => {
   return Number.isNaN(date.getTime()) ? escapeHtml(value) : new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: timezone }).format(date);
 };
 // Link nel testo scritti col solo nome del file (vedi scripts/markdown-file-links.mjs).
+// I problemi si legano alla pagina in costruzione e finiscono nel log come avvisi,
+// che «Stato del sito» mostra nel CMS (scripts/publication-status.mjs).
 let fileLinkMedia = null;
 const fileLinkProblems = new Map();
+let pendingLinkProblems = [];
+const safeDecode = value => { try { return decodeURIComponent(value); } catch { return value; } };
 const resolveTextFileLink = href => {
   if (!fileLinkMedia) return href;
   const result = resolveFileLink(href, fileLinkMedia);
   if (result.url) return safeUrl(result.url);
-  fileLinkProblems.set((() => { try { return decodeURIComponent(href); } catch { return href; } })(), result.candidates);
+  const name = safeDecode(href);
+  if (!fileLinkProblems.has(name)) fileLinkProblems.set(name, { candidates: result.candidates, pages: [] });
+  pendingLinkProblems.push(name);
   return '';
 };
+const flushLinkProblems = (url, title) => {
+  for (const name of new Set(pendingLinkProblems)) fileLinkProblems.get(name).pages.push({ url, title });
+  pendingLinkProblems = [];
+};
+export function linkProblemMessages(problems, media) {
+  return [...problems].map(([name, { candidates, pages }]) => {
+    const where = pages.length ? pages.slice(0, 3).map(page => `«${page.title}» (${page.url})`).join(', ') + (pages.length > 3 ? ` e altre ${pages.length - 3} pagine` : '') : 'un testo';
+    return candidates.length
+      ? `Avviso link nel testo: in ${where} il link «${name}» corrisponde a più file. Scrivi uno di questi nomi: ${candidates.map(url => `«${suggestName(url, media)}»`).join(' oppure ')}.`
+      : `Avviso link nel testo: in ${where} il link «${name}» non corrisponde a nessun file caricato. Controlla il nome nella libreria, oppure scrivi / nel testo e scegli il file dall'elenco.`;
+  });
+}
 const markdownEngine = new MarkdownIt({ html: false, linkify: true, breaks: false }).use(underlinePlugin).use(fileLinksPlugin, { resolve: resolveTextFileLink });
 markdownEngine.renderer.rules.heading_open = (tokens, index) => `<${tokens[index].tag === 'h1' ? 'h2' : tokens[index].tag}>`;
 markdownEngine.renderer.rules.heading_close = (tokens, index) => `</${tokens[index].tag === 'h1' ? 'h2' : tokens[index].tag}>`;
@@ -475,7 +493,7 @@ export function buildSite() {
   const { settings, collections } = context;
   // File spostati o rinominati dal CMS: i link si aggiornano da soli e il build lo segnala.
   const mediaIndex = indexMedia(root);
-  fileLinkMedia = [...mediaIndex.byUrl.values()];
+  fileLinkMedia = [...mediaIndex.byUrl.values()].filter(url => !/\/\./.test(url));
   fileLinkProblems.clear();
   const moved = [];
   const unsure = new Map();
@@ -503,6 +521,7 @@ export function buildSite() {
   const pages = [];
   const add = (url, title, html, record = {}, date = '') => {
     writePage(url, html);
+    flushLinkProblems(url, title);
     pages.push({ url, title, date, noindex: Boolean(record.seo?.noindex) });
   };
   const home = settings.home;
@@ -572,9 +591,7 @@ export function buildSite() {
   ];
   fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(searchRecords).replace(/</g, '\\u003c'));
   fs.writeFileSync(path.join(dist, 'page-manifest.json'), JSON.stringify(pages, null, 2) + '\n');
-  for (const [name, candidates] of fileLinkProblems) console.warn(candidates.length
-    ? `Avviso (non blocca la pubblicazione): nel testo il link «${name}» corrisponde a più file: ${candidates.join(', ')}. Il testo resta senza link. Nel CMS scrivi anche la cartella, per esempio «${candidates[0].replace(/^\/media\/[^/]+\//, '')}».`
-    : `Avviso (non blocca la pubblicazione): nel testo il link «${name}» non corrisponde a nessun file caricato. Il testo resta senza link. Nel CMS controlla il nome del file nella libreria.`);
+  for (const message of linkProblemMessages(fileLinkProblems, fileLinkMedia)) console.warn(message);
   console.log(`Build completata: ${pages.length} pagine in ${dist}`);
   return pages;
 }

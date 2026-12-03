@@ -45,3 +45,16 @@ Soluzione: nella finestra Link si scrive **solo il nome del file** (es. `Bando t
 - Lo stesso plugin fa leggere i link con spazi nel percorso (`[x](/media/documents/Documenti tornei/x.pdf)`), che prima comparivano come testo grezzo in 5 notizie.
 
 Le istruzioni per il cliente sono nella descrizione di ogni campo di testo e in «Aprire i file caricati». Da provare nel pannello reale: inserimento di un link con il solo nome e salvataggio.
+
+### Menu / con l'elenco dei file
+
+Pages CMS 3.0 (1° dicembre 2026) ha gli snippet nei campi rich-text: si scrive `/` e una parola, il menu filtra per etichetta (sottostringa, senza spazi) e inserisce il contenuto scelto. Non esiste un suggerimento dentro la finestra Link.
+
+- `scripts/file-snippets.mjs` genera una voce per ogni file della libreria (estensioni di `.pages.yml`, niente file nascosti): etichetta `nome · libreria / cartella`, contenuto `[nome leggibile](/media/…percorso codificato)`. Il percorso è completo, quindi non ci sono ambiguità.
+- L'elenco sta una sola volta in `.pages.yml`, tra i commenti INIZIO/FINE, con l'ancora `&file_snippets`; gli altri campi rich-text usano `*file_snippets`.
+- Il workflow `aggiorna-menu-file.yml` lo riscrive dopo ogni push su `main` che tocca `public/media/**` (commit `[skip ci]`, solo se `check:cms` passa). Un file nuovo compare nel menu dopo circa un minuto e una ricarica del CMS.
+- Pages CMS 2.1.8 ignora l'opzione: lo schema 2.1.8 accetta `options` qualsiasi. La versione del servizio ospitato non è verificabile da qui: se il menu non mostra i file, il servizio non è ancora alla 3.0.
+
+### Avvisi in «Stato del sito»
+
+Il build scrive una riga `Avviso link nel testo: …` per ogni link a nome di file non trovato o ambiguo, con pagina e nome più corto da scrivere (`suggestName`). `scripts/publication-status.mjs` legge queste righe dal log del controllo anche quando passa e le mostra nel campo «Link nel testo da sistemare». Il sito resta online.

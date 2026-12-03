@@ -63,3 +63,10 @@ test('i percorsi con spazi diventano link e non testo grezzo', () => {
   assert.equal(render('[modulo](/media/documents/Modulo_iscrizione (1).docx)'), '<a href="/media/documents/Modulo_iscrizione%20(1).docx">modulo</a>');
   assert.equal(render('[a](b c\nd)'), '[a](b c\nd)');
 });
+
+test('il nome suggerito è il più corto che indica un solo file', async () => {
+  const { suggestName } = await import('../scripts/markdown-file-links.mjs');
+  assert.equal(suggestName('/media/documents/Statuti/Regolamento.pdf', media), 'Statuti/Regolamento.pdf');
+  assert.equal(suggestName('/media/documents/Deliberazioni/2024/Regolamento.pdf', media), '2024/Regolamento.pdf');
+  assert.equal(suggestName('/media/pgn/Partita Rossi.pgn', media), 'Partita Rossi.pgn');
+});

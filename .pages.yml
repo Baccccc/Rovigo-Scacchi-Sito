@@ -74,6 +74,10 @@ content:
             label: Cosa non va
             type: text
             readonly: true
+          - name: link_warnings
+            label: Link nel testo da sistemare
+            type: text
+            readonly: true
           - name: what_to_do
             label: Cosa fare
             type: text
@@ -215,10 +219,1042 @@ content:
                   - name: body
                     label: Testo
                     type: rich-text
-                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+                    description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
+                      snippets: &file_snippets
+                        # INIZIO elenco file per il menu / (scritto da scripts/file-snippets.mjs, non modificare a mano)
+                        - label: "MATRICI-CON-RISULTATI-PREMIO-CARLO-PENTO-2023.pdf · Tutti i documenti / Carlo Pento/2023"
+                          source: "[MATRICI CON RISULTATI PREMIO CARLO PENTO 2023](/media/documents/Carlo%20Pento/2023/MATRICI-CON-RISULTATI-PREMIO-CARLO-PENTO-2023.pdf)"
+                          format: markdown
+                        - label: "PUNTEGGI-ELO-al-01-12-2023.pdf · Tutti i documenti / Carlo Pento/2023"
+                          source: "[PUNTEGGI ELO al 01 12 2023](/media/documents/Carlo%20Pento/2023/PUNTEGGI-ELO-al-01-12-2023.pdf)"
+                          format: markdown
+                        - label: "REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-06-09-2023.pdf · Tutti i documenti / Carlo Pento/2023"
+                          source: "[REGOLAMENTO PREMIO PENTO DEFINITIVO variazione con Delibera 06 09 2023](/media/documents/Carlo%20Pento/2023/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-06-09-2023.pdf)"
+                          format: markdown
+                        - label: "REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-24-01-2024.pdf · Tutti i documenti / Carlo Pento/2024"
+                          source: "[REGOLAMENTO PREMIO PENTO DEFINITIVO variazione con Delibera 24 01 2024](/media/documents/Carlo%20Pento/2024/REGOLAMENTO-PREMIO-PENTO-DEFINITIVO-variazione-con-Delibera-24-01-2024.pdf)"
+                          format: markdown
+                        - label: "RISULTATO-FINALE-PREMIO-CARLO-PENTO-2024-1.pdf · Tutti i documenti / Carlo Pento/2024"
+                          source: "[RISULTATO FINALE PREMIO CARLO PENTO 2024 1](/media/documents/Carlo%20Pento/2024/RISULTATO-FINALE-PREMIO-CARLO-PENTO-2024-1.pdf)"
+                          format: markdown
+                        - label: "CLASSIFICA-FINALE-2025-MATRICI-UNITE.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[CLASSIFICA FINALE 2025 MATRICI UNITE](/media/documents/Carlo%20Pento/2025/CLASSIFICA-FINALE-2025-MATRICI-UNITE.pdf)"
+                          format: markdown
+                        - label: "PREMIO-CARLO-PENTO-2025-MATRICE-A-Tornei-effettuati.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[PREMIO CARLO PENTO 2025 MATRICE A Tornei effettuati](/media/documents/Carlo%20Pento/2025/PREMIO-CARLO-PENTO-2025-MATRICE-A-Tornei-effettuati.pdf)"
+                          format: markdown
+                        - label: "PREMIO-CARLO-PENTO-2025-MATRICE-B1-Progress-ELO-Standard.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[PREMIO CARLO PENTO 2025 MATRICE B1 Progress ELO Standard](/media/documents/Carlo%20Pento/2025/PREMIO-CARLO-PENTO-2025-MATRICE-B1-Progress-ELO-Standard.pdf)"
+                          format: markdown
+                        - label: "PREMIO-CARLO-PENTO-2025-MATRICE-B2-Progress-ELO-Rapid.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[PREMIO CARLO PENTO 2025 MATRICE B2 Progress ELO Rapid](/media/documents/Carlo%20Pento/2025/PREMIO-CARLO-PENTO-2025-MATRICE-B2-Progress-ELO-Rapid.pdf)"
+                          format: markdown
+                        - label: "PREMIO-CARLO-PENTO-2025-MATRICE-C-Ponderaz-Risultati-Positivi.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[PREMIO CARLO PENTO 2025 MATRICE C Ponderaz Risultati Positivi](/media/documents/Carlo%20Pento/2025/PREMIO-CARLO-PENTO-2025-MATRICE-C-Ponderaz-Risultati-Positivi.pdf)"
+                          format: markdown
+                        - label: "PREMIO-GIOVANILE-Comunicazione-2025-1.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[PREMIO GIOVANILE Comunicazione 2025 1](/media/documents/Carlo%20Pento/2025/PREMIO-GIOVANILE-Comunicazione-2025-1.pdf)"
+                          format: markdown
+                        - label: "PREMIO-GIOVANILE-Comunicazione-2025.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[PREMIO GIOVANILE Comunicazione 2025](/media/documents/Carlo%20Pento/2025/PREMIO-GIOVANILE-Comunicazione-2025.pdf)"
+                          format: markdown
+                        - label: "REGOLAMENTO-PREMIO-PENTO-2025-Variazione-con-Delibera-09-04-2025.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[REGOLAMENTO PREMIO PENTO 2025 Variazione con Delibera 09 04 2025](/media/documents/Carlo%20Pento/2025/REGOLAMENTO-PREMIO-PENTO-2025-Variazione-con-Delibera-09-04-2025.pdf)"
+                          format: markdown
+                        - label: "regolamento-premio-pento-2025-variazione-con-delibera-09-07-2025.pdf · Tutti i documenti / Carlo Pento/2025"
+                          source: "[regolamento premio pento 2025 variazione con delibera 09 07 2025](/media/documents/Carlo%20Pento/2025/regolamento-premio-pento-2025-variazione-con-delibera-09-07-2025.pdf)"
+                          format: markdown
+                        - label: "PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf · Tutti i documenti / Carlo Pento/2026"
+                          source: "[PREMIO GIOVANILE CARLO PENTO 2026 C](/media/documents/Carlo%20Pento/2026/PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-21-12-2020.pdf · Tutti i documenti / Deliberazioni/2020"
+                          source: "[Verbale CSR 21 12 2020](/media/documents/Deliberazioni/2020/Verbale-CSR-21-12-2020.pdf)"
+                          format: markdown
+                        - label: "Verbale_assemblea_elettiva_12-12-2021.pdf · Tutti i documenti / Deliberazioni/2021"
+                          source: "[Verbale assemblea elettiva 12 12 2021](/media/documents/Deliberazioni/2021/Verbale_assemblea_elettiva_12-12-2021.pdf)"
+                          format: markdown
+                        - label: "Verbale_riunione-del-14-10-21.pdf · Tutti i documenti / Deliberazioni/2021"
+                          source: "[Verbale riunione del 14 10 21](/media/documents/Deliberazioni/2021/Verbale_riunione-del-14-10-21.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-21-06-2021.pdf · Tutti i documenti / Deliberazioni/2021"
+                          source: "[Verbale CSR 21 06 2021](/media/documents/Deliberazioni/2021/Verbale-CSR-21-06-2021.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-25-06-2021.pdf · Tutti i documenti / Deliberazioni/2021"
+                          source: "[Verbale CSR 25 06 2021](/media/documents/Deliberazioni/2021/Verbale-CSR-25-06-2021.pdf)"
+                          format: markdown
+                        - label: "Verbale-riunione-22-11-2021.pdf · Tutti i documenti / Deliberazioni/2021"
+                          source: "[Verbale riunione 22 11 2021](/media/documents/Deliberazioni/2021/Verbale-riunione-22-11-2021.pdf)"
+                          format: markdown
+                        - label: "verbale-riunione-8-gennaio-2021.pdf · Tutti i documenti / Deliberazioni/2021"
+                          source: "[verbale riunione 8 gennaio 2021](/media/documents/Deliberazioni/2021/verbale-riunione-8-gennaio-2021.pdf)"
+                          format: markdown
+                        - label: "Verbale_assemblea-11-02-2022.pdf · Tutti i documenti / Deliberazioni/2022"
+                          source: "[Verbale assemblea 11 02 2022](/media/documents/Deliberazioni/2022/Verbale_assemblea-11-02-2022.pdf)"
+                          format: markdown
+                        - label: "Verbale_riunione_13-01-2022.pdf · Tutti i documenti / Deliberazioni/2022"
+                          source: "[Verbale riunione 13 01 2022](/media/documents/Deliberazioni/2022/Verbale_riunione_13-01-2022.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-24-11-2022.pdf · Tutti i documenti / Deliberazioni/2022"
+                          source: "[Verbale CSR 24 11 2022](/media/documents/Deliberazioni/2022/Verbale-CSR-24-11-2022.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-assemblea-13-ottobre-2022.pdf · Tutti i documenti / Deliberazioni/2022"
+                          source: "[Verbale di assemblea 13 ottobre 2022](/media/documents/Deliberazioni/2022/Verbale-di-assemblea-13-ottobre-2022.pdf)"
+                          format: markdown
+                        - label: "Verbale-riunione-28-gennaio-2022.pdf · Tutti i documenti / Deliberazioni/2022"
+                          source: "[Verbale riunione 28 gennaio 2022](/media/documents/Deliberazioni/2022/Verbale-riunione-28-gennaio-2022.pdf)"
+                          format: markdown
+                        - label: "Assemblea-straordinaria-26-11-2023.pdf · Tutti i documenti / Deliberazioni/2023"
+                          source: "[Assemblea straordinaria 26 11 2023](/media/documents/Deliberazioni/2023/Assemblea-straordinaria-26-11-2023.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-06-09-2023.pdf · Tutti i documenti / Deliberazioni/2023"
+                          source: "[Verbale CSR 06 09 2023](/media/documents/Deliberazioni/2023/Verbale-CSR-06-09-2023.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-12-01-2023.pdf · Tutti i documenti / Deliberazioni/2023"
+                          source: "[Verbale CSR 12 01 2023](/media/documents/Deliberazioni/2023/Verbale-CSR-12-01-2023.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-19-01-2023.pdf · Tutti i documenti / Deliberazioni/2023"
+                          source: "[Verbale CSR 19 01 2023](/media/documents/Deliberazioni/2023/Verbale-CSR-19-01-2023.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-21-11-2023.pdf · Tutti i documenti / Deliberazioni/2023"
+                          source: "[Verbale CSR 21 11 2023](/media/documents/Deliberazioni/2023/Verbale-CSR-21-11-2023.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-29-11-2023.pdf · Tutti i documenti / Deliberazioni/2023"
+                          source: "[Verbale CSR 29 11 2023](/media/documents/Deliberazioni/2023/Verbale-CSR-29-11-2023.pdf)"
+                          format: markdown
+                        - label: "Assemblea-Straordinaria-8-sett-2024-per-sito.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Assemblea Straordinaria 8 sett 2024 per sito](/media/documents/Deliberazioni/2024/Assemblea-Straordinaria-8-sett-2024-per-sito.pdf)"
+                          format: markdown
+                        - label: "BILANCIO-CONSUNTIVO-ESERCIZIO-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[BILANCIO CONSUNTIVO ESERCIZIO 2024](/media/documents/Deliberazioni/2024/BILANCIO-CONSUNTIVO-ESERCIZIO-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-Assemblea-10-03-2024-e-bilancio-consult.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale Assemblea 10 03 2024 e bilancio consult](/media/documents/Deliberazioni/2024/Verbale-Assemblea-10-03-2024-e-bilancio-consult.pdf)"
+                          format: markdown
+                        - label: "VERBALE-ASSEMBLEA-ELETTIVA-15-12-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[VERBALE ASSEMBLEA ELETTIVA 15 12 2024](/media/documents/Deliberazioni/2024/VERBALE-ASSEMBLEA-ELETTIVA-15-12-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-06-03-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale CSR 06 03 2024](/media/documents/Deliberazioni/2024/Verbale-CSR-06-03-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-17-01-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale CSR 17 01 2024](/media/documents/Deliberazioni/2024/Verbale-CSR-17-01-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-18-12-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale CSR 18 12 2024](/media/documents/Deliberazioni/2024/Verbale-CSR-18-12-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-del-24-01-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale CSR del 24 01 2024](/media/documents/Deliberazioni/2024/Verbale-CSR-del-24-01-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-riunione-del-direttivo-del-08-05-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale di riunione del direttivo del 08 05 2024](/media/documents/Deliberazioni/2024/Verbale-di-riunione-del-direttivo-del-08-05-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-riunione-del-direttivo-del-09-10-2024-.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale di riunione del direttivo del 09 10 2024](/media/documents/Deliberazioni/2024/Verbale-di-riunione-del-direttivo-del-09-10-2024-.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-riunione-del-direttivo-del-19-09-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale di riunione del direttivo del 19 09 2024](/media/documents/Deliberazioni/2024/Verbale-di-riunione-del-direttivo-del-19-09-2024.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-riunione-del-direttivo-del-28-08-2024-.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale di riunione del direttivo del 28 08 2024](/media/documents/Deliberazioni/2024/Verbale-di-riunione-del-direttivo-del-28-08-2024-.pdf)"
+                          format: markdown
+                        - label: "Verbale-riunione-direttivo-del-10-06-2024.pdf · Tutti i documenti / Deliberazioni/2024"
+                          source: "[Verbale riunione direttivo del 10 06 2024](/media/documents/Deliberazioni/2024/Verbale-riunione-direttivo-del-10-06-2024.pdf)"
+                          format: markdown
+                        - label: "BILANCIO-CONSUNTIVO-2025-COMPLETO.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[BILANCIO CONSUNTIVO 2025 COMPLETO](/media/documents/Deliberazioni/2025/BILANCIO-CONSUNTIVO-2025-COMPLETO.pdf)"
+                          format: markdown
+                        - label: "BILANCIO-PREVENTIVO-ESERCIZIO-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[BILANCIO PREVENTIVO ESERCIZIO 2025](/media/documents/Deliberazioni/2025/BILANCIO-PREVENTIVO-ESERCIZIO-2025.pdf)"
+                          format: markdown
+                        - label: "Convocazione-Assemblea-Ordinaria.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Convocazione Assemblea Ordinaria](/media/documents/Deliberazioni/2025/Convocazione-Assemblea-Ordinaria.pdf)"
+                          format: markdown
+                        - label: "RELAZIONE-DI-BILANCIO-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[RELAZIONE DI BILANCIO 2025](/media/documents/Deliberazioni/2025/RELAZIONE-DI-BILANCIO-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-05-11-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 05 11 2025](/media/documents/Deliberazioni/2025/Verbale-05-11-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-06-08-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 06 08 2025](/media/documents/Deliberazioni/2025/Verbale-06-08-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-08-10-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 08 10 2025](/media/documents/Deliberazioni/2025/Verbale-08-10-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-09-07-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 09 07 2025](/media/documents/Deliberazioni/2025/Verbale-09-07-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-09-12-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 09 12 2025](/media/documents/Deliberazioni/2025/Verbale-09-12-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-11-09-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 11 09 2025](/media/documents/Deliberazioni/2025/Verbale-11-09-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-26-11-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 26 11 2025](/media/documents/Deliberazioni/2025/Verbale-26-11-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-30-07-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale 30 07 2025](/media/documents/Deliberazioni/2025/Verbale-30-07-2025.pdf)"
+                          format: markdown
+                        - label: "VERBALE-ASSEMBLEA-ORIDNARIA-16-02-2025-APPROVAZ-BILANCIO.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[VERBALE ASSEMBLEA ORIDNARIA 16 02 2025 APPROVAZ BILANCIO](/media/documents/Deliberazioni/2025/VERBALE-ASSEMBLEA-ORIDNARIA-16-02-2025-APPROVAZ-BILANCIO.pdf)"
+                          format: markdown
+                        - label: "Verbale-CSR-08-01-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale CSR 08 01 2025](/media/documents/Deliberazioni/2025/Verbale-CSR-08-01-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-del-26-marzo-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale del 26 marzo 2025](/media/documents/Deliberazioni/2025/Verbale-del-26-marzo-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-del-5-marzo-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale del 5 marzo 2025](/media/documents/Deliberazioni/2025/Verbale-del-5-marzo-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-del-CSR-22-01-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale del CSR 22 01 2025](/media/documents/Deliberazioni/2025/Verbale-del-CSR-22-01-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-del-CSR-29-01-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale del CSR 29 01 2025](/media/documents/Deliberazioni/2025/Verbale-del-CSR-29-01-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-riunione-del-19-febbraio.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale di riunione del 19 febbraio](/media/documents/Deliberazioni/2025/Verbale-di-riunione-del-19-febbraio.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-riunione-del-direttivo-del-11-giugno-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale di riunione del direttivo del 11 giugno 2025](/media/documents/Deliberazioni/2025/Verbale-di-riunione-del-direttivo-del-11-giugno-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-di-riunione-del-Direttivo-del-20-maggio-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale di riunione del Direttivo del 20 maggio 2025](/media/documents/Deliberazioni/2025/Verbale-di-riunione-del-Direttivo-del-20-maggio-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-riunione-del-30-aprile-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale riunione del 30 aprile 2025](/media/documents/Deliberazioni/2025/Verbale-riunione-del-30-aprile-2025.pdf)"
+                          format: markdown
+                        - label: "Verbale-riunione-del-9-aprile-2025.pdf · Tutti i documenti / Deliberazioni/2025"
+                          source: "[Verbale riunione del 9 aprile 2025](/media/documents/Deliberazioni/2025/Verbale-riunione-del-9-aprile-2025.pdf)"
+                          format: markdown
+                        - label: "ASSEMBLEA-ORDINARIA-BILANCIO-01-03-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[ASSEMBLEA ORDINARIA BILANCIO 01 03 2026](/media/documents/Deliberazioni/2026/ASSEMBLEA-ORDINARIA-BILANCIO-01-03-2026.pdf)"
+                          format: markdown
+                        - label: "BILANCIO-PREVENTIVO-2026-COMPLETO.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[BILANCIO PREVENTIVO 2026 COMPLETO](/media/documents/Deliberazioni/2026/BILANCIO-PREVENTIVO-2026-COMPLETO.pdf)"
+                          format: markdown
+                        - label: "Convocazione-Assemblea-Ordinaria-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Convocazione Assemblea Ordinaria 2026](/media/documents/Deliberazioni/2026/Convocazione-Assemblea-Ordinaria-2026.pdf)"
+                          format: markdown
+                        - label: "Convocazione-Assemblea-Straordinaria-10-5-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Convocazione Assemblea Straordinaria 10 5 2026](/media/documents/Deliberazioni/2026/Convocazione-Assemblea-Straordinaria-10-5-2026.pdf)"
+                          format: markdown
+                        - label: "RELAZIONE-DI-BILANCIO-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[RELAZIONE DI BILANCIO 2026](/media/documents/Deliberazioni/2026/RELAZIONE-DI-BILANCIO-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-05-02-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 05 02 2026](/media/documents/Deliberazioni/2026/Verbale-05-02-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-05-03-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 05 03 2026](/media/documents/Deliberazioni/2026/Verbale-05-03-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-07-05-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 07 05 2026](/media/documents/Deliberazioni/2026/Verbale-07-05-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-08-01-2026-1.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 08 01 2026 1](/media/documents/Deliberazioni/2026/Verbale-08-01-2026-1.pdf)"
+                          format: markdown
+                        - label: "Verbale-08-01-2026-2.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 08 01 2026 2](/media/documents/Deliberazioni/2026/Verbale-08-01-2026-2.pdf)"
+                          format: markdown
+                        - label: "Verbale-08-01-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 08 01 2026](/media/documents/Deliberazioni/2026/Verbale-08-01-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-14-04-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 14 04 2026](/media/documents/Deliberazioni/2026/Verbale-14-04-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-15-07-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 15 07 2026](/media/documents/Deliberazioni/2026/Verbale-15-07-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-17-06-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 17 06 2026](/media/documents/Deliberazioni/2026/Verbale-17-06-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-27-05-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 27 05 2026](/media/documents/Deliberazioni/2026/Verbale-27-05-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-29-01-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 29 01 2026](/media/documents/Deliberazioni/2026/Verbale-29-01-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-30-03-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale 30 03 2026](/media/documents/Deliberazioni/2026/Verbale-30-03-2026.pdf)"
+                          format: markdown
+                        - label: "Verbale-Assemblea-Straordnaria-10-05-2026.pdf · Tutti i documenti / Deliberazioni/2026"
+                          source: "[Verbale Assemblea Straordnaria 10 05 2026](/media/documents/Deliberazioni/2026/Verbale-Assemblea-Straordnaria-10-05-2026.pdf)"
+                          format: markdown
+                        - label: "Cena-Sociale-2026.pdf · Tutti i documenti / Documenti notizie"
+                          source: "[Cena Sociale 2026](/media/documents/Documenti%20notizie/Cena-Sociale-2026.pdf)"
+                          format: markdown
+                        - label: "LETTERA-DEL-PRESIDENTE.pdf · Tutti i documenti / Documenti notizie"
+                          source: "[LETTERA DEL PRESIDENTE](/media/documents/Documenti%20notizie/LETTERA-DEL-PRESIDENTE.pdf)"
+                          format: markdown
+                        - label: "12-CLASSIFICA-FINALE.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[12 CLASSIFICA FINALE](/media/documents/Documenti%20tornei/12-CLASSIFICA-FINALE.pdf)"
+                          format: markdown
+                        - label: "180-^-SAGRA-DI-SAN-BORTOLO.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[180 ^ SAGRA DI SAN BORTOLO](/media/documents/Documenti%20tornei/180-%5E-SAGRA-DI-SAN-BORTOLO.pdf)"
+                          format: markdown
+                        - label: "3°-Trofeo-Citta-di-Rovigo_standing.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[3° Trofeo Citta di Rovigo standing](/media/documents/Documenti%20tornei/3%C2%B0-Trofeo-Citta-di-Rovigo_standing.pdf)"
+                          format: markdown
+                        - label: "ALL-1-MODELLO-ISCRIZIONE-1.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[ALL 1 MODELLO ISCRIZIONE 1](/media/documents/Documenti%20tornei/ALL-1-MODELLO-ISCRIZIONE-1.pdf)"
+                          format: markdown
+                        - label: "ALL-2-LISTA-ATLETI-1.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[ALL 2 LISTA ATLETI 1](/media/documents/Documenti%20tornei/ALL-2-LISTA-ATLETI-1.pdf)"
+                          format: markdown
+                        - label: "ALL-3-PRIVACY-1.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[ALL 3 PRIVACY 1](/media/documents/Documenti%20tornei/ALL-3-PRIVACY-1.pdf)"
+                          format: markdown
+                        - label: "Bando-3°-Memorial-Landi-2025-.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Bando 3° Memorial Landi 2025](/media/documents/Documenti%20tornei/Bando-3%C2%B0-Memorial-Landi-2025-.pdf)"
+                          format: markdown
+                        - label: "BANDO-3°-TROFEO-CITTA-DI-ROVIGO-1.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[BANDO 3° TROFEO CITTA DI ROVIGO 1](/media/documents/Documenti%20tornei/BANDO-3%C2%B0-TROFEO-CITTA-DI-ROVIGO-1.pdf)"
+                          format: markdown
+                        - label: "BANDO-3°-TROFEO-CITTA-DI-ROVIGO.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[BANDO 3° TROFEO CITTA DI ROVIGO](/media/documents/Documenti%20tornei/BANDO-3%C2%B0-TROFEO-CITTA-DI-ROVIGO.pdf)"
+                          format: markdown
+                        - label: "BANDO-CAMP-REG-U-18-SQUADRE-2026-COMPLETO-COMPRESSO.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[BANDO CAMP REG U 18 SQUADRE 2026 COMPLETO COMPRESSO](/media/documents/Documenti%20tornei/BANDO-CAMP-REG-U-18-SQUADRE-2026-COMPLETO-COMPRESSO.pdf)"
+                          format: markdown
+                        - label: "bando-natale-di-scacchi-a-rovigo.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[bando natale di scacchi a rovigo](/media/documents/Documenti%20tornei/bando-natale-di-scacchi-a-rovigo.pdf)"
+                          format: markdown
+                        - label: "Bando-rapid-San-Bortolo-2025-REV-4.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Bando rapid San Bortolo 2025 REV 4](/media/documents/Documenti%20tornei/Bando-rapid-San-Bortolo-2025-REV-4.pdf)"
+                          format: markdown
+                        - label: "Bando-San-Bortolo-2025-FINALE.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Bando San Bortolo 2025 FINALE](/media/documents/Documenti%20tornei/Bando-San-Bortolo-2025-FINALE.pdf)"
+                          format: markdown
+                        - label: "BANDO-SAN-BORTOLO-2026.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[BANDO SAN BORTOLO 2026](/media/documents/Documenti%20tornei/BANDO-SAN-BORTOLO-2026.pdf)"
+                          format: markdown
+                        - label: "BVR-Natale-2024-bando-REL-1.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[BVR Natale 2024 bando REL 1](/media/documents/Documenti%20tornei/BVR-Natale-2024-bando-REL-1.pdf)"
+                          format: markdown
+                        - label: "Campionato-Regionale-Giovanile-a-squadre-2025-completo-2.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Campionato Regionale Giovanile a squadre 2025 completo 2](/media/documents/Documenti%20tornei/Campionato-Regionale-Giovanile-a-squadre-2025-completo-2.pdf)"
+                          format: markdown
+                        - label: "Campionato-Sociale-Rapid-2025-1.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Campionato Sociale Rapid 2025 1](/media/documents/Documenti%20tornei/Campionato-Sociale-Rapid-2025-1.pdf)"
+                          format: markdown
+                        - label: "Campionato-Sociale-Rapid-2025.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Campionato Sociale Rapid 2025](/media/documents/Documenti%20tornei/Campionato-Sociale-Rapid-2025.pdf)"
+                          format: markdown
+                        - label: "Campionato-Sociale-Rapid-2026.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Campionato Sociale Rapid 2026](/media/documents/Documenti%20tornei/Campionato-Sociale-Rapid-2026.pdf)"
+                          format: markdown
+                        - label: "CLASS-TORNEO-A-San-Martino-2023.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[CLASS TORNEO A San Martino 2023](/media/documents/Documenti%20tornei/CLASS-TORNEO-A-San-Martino-2023.pdf)"
+                          format: markdown
+                        - label: "CLASS-TORNEO-B-San-Martino-2023.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[CLASS TORNEO B San Martino 2023](/media/documents/Documenti%20tornei/CLASS-TORNEO-B-San-Martino-2023.pdf)"
+                          format: markdown
+                        - label: "CLASS-TORNEO-OPEN-San-Martino-2023.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[CLASS TORNEO OPEN San Martino 2023](/media/documents/Documenti%20tornei/CLASS-TORNEO-OPEN-San-Martino-2023.pdf)"
+                          format: markdown
+                        - label: "CLASSIFICA-FINALE.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[CLASSIFICA FINALE](/media/documents/Documenti%20tornei/CLASSIFICA-FINALE.pdf)"
+                          format: markdown
+                        - label: "classifica-San-Bortolo-2024.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[classifica San Bortolo 2024](/media/documents/Documenti%20tornei/classifica-San-Bortolo-2024.pdf)"
+                          format: markdown
+                        - label: "Comunicato-Organizzativo-n°-1.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Comunicato Organizzativo n° 1](/media/documents/Documenti%20tornei/Comunicato-Organizzativo-n%C2%B0-1.pdf)"
+                          format: markdown
+                        - label: "2026 - BANDO NATALE DI SCACCHI A ROVIGO - con patrocinio Comune.pdf · Tutti i documenti / Documenti tornei/NATALE DI SCACCHI 2026"
+                          source: "[2026 BANDO NATALE DI SCACCHI A ROVIGO con patrocinio Comune](/media/documents/Documenti%20tornei/NATALE%20DI%20SCACCHI%202026/2026%20-%20BANDO%20NATALE%20DI%20SCACCHI%20A%20ROVIGO%20-%20con%20patrocinio%20Comune.pdf)"
+                          format: markdown
+                        - label: "NATALE-DI-SCACCHI-A-ROVIGO-2025-REV-3-PATROCINIO.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[NATALE DI SCACCHI A ROVIGO 2025 REV 3 PATROCINIO](/media/documents/Documenti%20tornei/NATALE-DI-SCACCHI-A-ROVIGO-2025-REV-3-PATROCINIO.pdf)"
+                          format: markdown
+                        - label: "Natale-di-Scacchi-a-Rovigo-2025.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Natale di Scacchi a Rovigo 2025](/media/documents/Documenti%20tornei/Natale-di-Scacchi-a-Rovigo-2025.pdf)"
+                          format: markdown
+                        - label: "Rovigobanca-natale-2023-bando-con-patrocinio-Comune-Rovigo.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Rovigobanca natale 2023 bando con patrocinio Comune Rovigo](/media/documents/Documenti%20tornei/Rovigobanca-natale-2023-bando-con-patrocinio-Comune-Rovigo.pdf)"
+                          format: markdown
+                        - label: "Rovigobanca-natale-2023-classifiche.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[Rovigobanca natale 2023 classifiche](/media/documents/Documenti%20tornei/Rovigobanca-natale-2023-classifiche.pdf)"
+                          format: markdown
+                        - label: "u10-classifica-giocatori.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u10 classifica giocatori](/media/documents/Documenti%20tornei/u10-classifica-giocatori.pdf)"
+                          format: markdown
+                        - label: "u10-classifica.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u10 classifica](/media/documents/Documenti%20tornei/u10-classifica.pdf)"
+                          format: markdown
+                        - label: "u12-classifica-scacchiera.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u12 classifica scacchiera](/media/documents/Documenti%20tornei/u12-classifica-scacchiera.pdf)"
+                          format: markdown
+                        - label: "u12-classifica-squadra.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u12 classifica squadra](/media/documents/Documenti%20tornei/u12-classifica-squadra.pdf)"
+                          format: markdown
+                        - label: "u14-classifica-giocatori.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u14 classifica giocatori](/media/documents/Documenti%20tornei/u14-classifica-giocatori.pdf)"
+                          format: markdown
+                        - label: "u14-classifica-squadra.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u14 classifica squadra](/media/documents/Documenti%20tornei/u14-classifica-squadra.pdf)"
+                          format: markdown
+                        - label: "u18-classifica-giocatore.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u18 classifica giocatore](/media/documents/Documenti%20tornei/u18-classifica-giocatore.pdf)"
+                          format: markdown
+                        - label: "u18-classifica-squadra.pdf · Tutti i documenti / Documenti tornei"
+                          source: "[u18 classifica squadra](/media/documents/Documenti%20tornei/u18-classifica-squadra.pdf)"
+                          format: markdown
+                        - label: "Codice-di-condotta.pdf · Tutti i documenti / Safeguarding"
+                          source: "[Codice di condotta](/media/documents/Safeguarding/Codice-di-condotta.pdf)"
+                          format: markdown
+                        - label: "MOC-13032025-Corretto.pdf · Tutti i documenti / Safeguarding"
+                          source: "[MOC 13032025 Corretto](/media/documents/Safeguarding/MOC-13032025-Corretto.pdf)"
+                          format: markdown
+                        - label: "Assemblea-costituente-2006.pdf · Tutti i documenti / Statuti"
+                          source: "[Assemblea costituente 2006](/media/documents/Statuti/Assemblea-costituente-2006.pdf)"
+                          format: markdown
+                        - label: "atto-originale.pdf · Tutti i documenti / Statuti"
+                          source: "[atto originale](/media/documents/Statuti/atto-originale.pdf)"
+                          format: markdown
+                        - label: "REVISIONE-STATUTO-2026-Testo-coordinato-1.pdf · Tutti i documenti / Statuti"
+                          source: "[REVISIONE STATUTO 2026 Testo coordinato 1](/media/documents/Statuti/REVISIONE-STATUTO-2026-Testo-coordinato-1.pdf)"
+                          format: markdown
+                        - label: "Ricevuta-di-Registrazione.pdf · Tutti i documenti / Statuti"
+                          source: "[Ricevuta di Registrazione](/media/documents/Statuti/Ricevuta-di-Registrazione.pdf)"
+                          format: markdown
+                        - label: "STATUTO-10-05-2026.pdf · Tutti i documenti / Statuti"
+                          source: "[STATUTO 10 05 2026](/media/documents/Statuti/STATUTO-10-05-2026.pdf)"
+                          format: markdown
+                        - label: "STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf · Tutti i documenti / Statuti"
+                          source: "[STATUTO 13 09 2024 CIRCOLO SCACCHISTICO RODIGINO](/media/documents/Statuti/STATUTO-13-09-2024-CIRCOLO-SCACCHISTICO-RODIGINO.pdf)"
+                          format: markdown
+                        - label: "Statuto-2006.pdf · Tutti i documenti / Statuti"
+                          source: "[Statuto 2006](/media/documents/Statuti/Statuto-2006.pdf)"
+                          format: markdown
+                        - label: "STATUTO-26-11-2023-REGISTRATO_compressed.pdf · Tutti i documenti / Statuti"
+                          source: "[STATUTO 26 11 2023 REGISTRATO compressed](/media/documents/Statuti/STATUTO-26-11-2023-REGISTRATO_compressed.pdf)"
+                          format: markdown
+                        - label: "STATUTO-FINALE-13-09-2024.pdf · Tutti i documenti / Statuti"
+                          source: "[STATUTO FINALE 13 09 2024](/media/documents/Statuti/STATUTO-FINALE-13-09-2024.pdf)"
+                          format: markdown
+                        - label: "Di-Pasquale-Karol_vs_Pitacco-Mitja_____.__.__.pgn · Partite PGN"
+                          source: "[Di Pasquale Karol vs Pitacco Mitja . .](/media/pgn/Di-Pasquale-Karol_vs_Pitacco-Mitja_____.__.__.pgn)"
+                          format: markdown
+                        - label: "game1008424.pgn · Partite PGN"
+                          source: "[game1008424](/media/pgn/game1008424.pgn)"
+                          format: markdown
+                        - label: "Giulio-Bissoli_vs_Riccardo-Canossa_2024.09.15.pgn · Partite PGN"
+                          source: "[Giulio Bissoli vs Riccardo Canossa 2024.09.15](/media/pgn/Giulio-Bissoli_vs_Riccardo-Canossa_2024.09.15.pgn)"
+                          format: markdown
+                        - label: "Lazzarini-Bissoli.pgn · Partite PGN"
+                          source: "[Lazzarini Bissoli](/media/pgn/Lazzarini-Bissoli.pgn)"
+                          format: markdown
+                        - label: "lichess_pgn_2026.02.06_ENNIO__LORENZO._vs_GIURIATO__SERGIO.t20Fa762.pgn · Partite PGN"
+                          source: "[lichess pgn 2026.02.06 ENNIO LORENZO. vs GIURIATO SERGIO.t20Fa762](/media/pgn/lichess_pgn_2026.02.06_ENNIO__LORENZO._vs_GIURIATO__SERGIO.t20Fa762.pgn)"
+                          format: markdown
+                        - label: "prova-cms.pgn · Partite PGN"
+                          source: "[prova cms](/media/pgn/prova-cms.pgn)"
+                          format: markdown
+                        - label: "Scaranaro-Martone.pgn · Partite PGN"
+                          source: "[Scaranaro Martone](/media/pgn/Scaranaro-Martone.pgn)"
+                          format: markdown
+                        - label: "1-13-600x600.jpg · Immagini"
+                          source: "[1 13 600x600](/media/images/1-13-600x600.jpg)"
+                          format: markdown
+                        - label: "1-5-600x600.jpg · Immagini"
+                          source: "[1 5 600x600](/media/images/1-5-600x600.jpg)"
+                          format: markdown
+                        - label: "1-8-600x600.jpg · Immagini"
+                          source: "[1 8 600x600](/media/images/1-8-600x600.jpg)"
+                          format: markdown
+                        - label: "3-LOGHI-RAGGRUPPATI.jpg · Immagini"
+                          source: "[3 LOGHI RAGGRUPPATI](/media/images/3-LOGHI-RAGGRUPPATI.jpg)"
+                          format: markdown
+                        - label: "Andrea.jpg · Immagini"
+                          source: "[Andrea](/media/images/Andrea.jpg)"
+                          format: markdown
+                        - label: "Aperture-estive-2026.jpg · Immagini"
+                          source: "[Aperture estive 2026](/media/images/Aperture-estive-2026.jpg)"
+                          format: markdown
+                        - label: "bishop.png · Immagini"
+                          source: "[bishop](/media/images/bishop.png)"
+                          format: markdown
+                        - label: "Carlo-Pento-Ritaglio.jpg · Immagini"
+                          source: "[Carlo Pento Ritaglio](/media/images/Carlo-Pento-Ritaglio.jpg)"
+                          format: markdown
+                        - label: "CERVATI-ZERBA-2048x1365.jpg · Immagini"
+                          source: "[CERVATI ZERBA 2048x1365](/media/images/CERVATI-ZERBA-2048x1365.jpg)"
+                          format: markdown
+                        - label: "chess-pawn-games-board-game-wallpaper-preview-2.jpg · Immagini"
+                          source: "[chess pawn games board game wallpaper preview 2](/media/images/chess-pawn-games-board-game-wallpaper-preview-2.jpg)"
+                          format: markdown
+                        - label: "CLASSIFICA-6-TURNO.jpg · Immagini"
+                          source: "[CLASSIFICA 6 TURNO](/media/images/CLASSIFICA-6-TURNO.jpg)"
+                          format: markdown
+                        - label: "CLASSIFICA-FINALE-2-1448x2048.jpg · Immagini"
+                          source: "[CLASSIFICA FINALE 2 1448x2048](/media/images/CLASSIFICA-FINALE-2-1448x2048.jpg)"
+                          format: markdown
+                        - label: "CLASSIFICA-FINALE-2-scaled.jpg · Immagini"
+                          source: "[CLASSIFICA FINALE 2 scaled](/media/images/CLASSIFICA-FINALE-2-scaled.jpg)"
+                          format: markdown
+                        - label: "Classifica-finale-FIN.jpg · Immagini"
+                          source: "[Classifica finale FIN](/media/images/Classifica-finale-FIN.jpg)"
+                          format: markdown
+                        - label: "CLASSIFICA-FINALE-scaled.jpg · Immagini"
+                          source: "[CLASSIFICA FINALE scaled](/media/images/CLASSIFICA-FINALE-scaled.jpg)"
+                          format: markdown
+                        - label: "CLASSIFICA-FINALE.jpg · Immagini"
+                          source: "[CLASSIFICA FINALE](/media/images/CLASSIFICA-FINALE.jpg)"
+                          format: markdown
+                        - label: "Classifica-Inteprov-PD-RO-VI-2026-BIS-scaled.jpg · Immagini"
+                          source: "[Classifica Inteprov PD RO VI 2026 BIS scaled](/media/images/Classifica-Inteprov-PD-RO-VI-2026-BIS-scaled.jpg)"
+                          format: markdown
+                        - label: "Classifica-Serie-B8.jpg · Immagini"
+                          source: "[Classifica Serie B8](/media/images/Classifica-Serie-B8.jpg)"
+                          format: markdown
+                        - label: "Classifica-Veneto-4.jpg · Immagini"
+                          source: "[Classifica Veneto 4](/media/images/Classifica-Veneto-4.jpg)"
+                          format: markdown
+                        - label: "Classifica-Veneto-5.jpg · Immagini"
+                          source: "[Classifica Veneto 5](/media/images/Classifica-Veneto-5.jpg)"
+                          format: markdown
+                        - label: "Consorzio-Bonifica.jpg · Immagini"
+                          source: "[Consorzio Bonifica](/media/images/Consorzio-Bonifica.jpg)"
+                          format: markdown
+                        - label: "Dr-Brtolozzi001.jpg · Immagini"
+                          source: "[Dr Brtolozzi001](/media/images/Dr-Brtolozzi001.jpg)"
+                          format: markdown
+                        - label: "DSC00627-scaled-1-2048x1365.jpg · Immagini"
+                          source: "[DSC00627 scaled 1 2048x1365](/media/images/DSC00627-scaled-1-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC00627-scaled-1-scaled.jpg · Immagini"
+                          source: "[DSC00627 scaled 1 scaled](/media/images/DSC00627-scaled-1-scaled.jpg)"
+                          format: markdown
+                        - label: "DSC01704-600x600.jpg · Immagini"
+                          source: "[DSC01704 600x600](/media/images/DSC01704-600x600.jpg)"
+                          format: markdown
+                        - label: "DSC01756-2048x1365.jpg · Immagini"
+                          source: "[DSC01756 2048x1365](/media/images/DSC01756-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC01756-scaled.jpg · Immagini"
+                          source: "[DSC01756 scaled](/media/images/DSC01756-scaled.jpg)"
+                          format: markdown
+                        - label: "dsc02549-1365x2048.jpg · Immagini"
+                          source: "[dsc02549 1365x2048](/media/images/dsc02549-1365x2048.jpg)"
+                          format: markdown
+                        - label: "DSC02549-1365x2048.jpg · Immagini"
+                          source: "[DSC02549 1365x2048](/media/images/DSC02549-1365x2048.jpg)"
+                          format: markdown
+                        - label: "DSC02549-scaled.jpg · Immagini"
+                          source: "[DSC02549 scaled](/media/images/DSC02549-scaled.jpg)"
+                          format: markdown
+                        - label: "DSC02584-2048x1365.jpg · Immagini"
+                          source: "[DSC02584 2048x1365](/media/images/DSC02584-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02590-1-600x600.jpg · Immagini"
+                          source: "[DSC02590 1 600x600](/media/images/DSC02590-1-600x600.jpg)"
+                          format: markdown
+                        - label: "DSC02590-2048x1365.jpg · Immagini"
+                          source: "[DSC02590 2048x1365](/media/images/DSC02590-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02594-2048x1365.jpg · Immagini"
+                          source: "[DSC02594 2048x1365](/media/images/DSC02594-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02596-2048x1365.jpg · Immagini"
+                          source: "[DSC02596 2048x1365](/media/images/DSC02596-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02598-2048x1365.jpg · Immagini"
+                          source: "[DSC02598 2048x1365](/media/images/DSC02598-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02600-2048x1365.jpg · Immagini"
+                          source: "[DSC02600 2048x1365](/media/images/DSC02600-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02612-1365x2048.jpg · Immagini"
+                          source: "[DSC02612 1365x2048](/media/images/DSC02612-1365x2048.jpg)"
+                          format: markdown
+                        - label: "DSC02612-scaled.jpg · Immagini"
+                          source: "[DSC02612 scaled](/media/images/DSC02612-scaled.jpg)"
+                          format: markdown
+                        - label: "DSC02613-1365x2048.jpg · Immagini"
+                          source: "[DSC02613 1365x2048](/media/images/DSC02613-1365x2048.jpg)"
+                          format: markdown
+                        - label: "DSC02613-scaled.jpg · Immagini"
+                          source: "[DSC02613 scaled](/media/images/DSC02613-scaled.jpg)"
+                          format: markdown
+                        - label: "DSC02622-2048x1365.jpg · Immagini"
+                          source: "[DSC02622 2048x1365](/media/images/DSC02622-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02626-2048x1365.jpg · Immagini"
+                          source: "[DSC02626 2048x1365](/media/images/DSC02626-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02627-2048x1365.jpg · Immagini"
+                          source: "[DSC02627 2048x1365](/media/images/DSC02627-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02629-2048x1365.jpg · Immagini"
+                          source: "[DSC02629 2048x1365](/media/images/DSC02629-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02668-2048x1365.jpg · Immagini"
+                          source: "[DSC02668 2048x1365](/media/images/DSC02668-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC02677-2048x1365.jpg · Immagini"
+                          source: "[DSC02677 2048x1365](/media/images/DSC02677-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03275-2048x1365.jpg · Immagini"
+                          source: "[DSC03275 2048x1365](/media/images/DSC03275-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03276-2048x1365.jpg · Immagini"
+                          source: "[DSC03276 2048x1365](/media/images/DSC03276-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03277-2048x1365.jpg · Immagini"
+                          source: "[DSC03277 2048x1365](/media/images/DSC03277-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03278-2048x1365.jpg · Immagini"
+                          source: "[DSC03278 2048x1365](/media/images/DSC03278-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03280-2048x1365.jpg · Immagini"
+                          source: "[DSC03280 2048x1365](/media/images/DSC03280-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03282-2048x1365.jpg · Immagini"
+                          source: "[DSC03282 2048x1365](/media/images/DSC03282-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03283-2048x1365.jpg · Immagini"
+                          source: "[DSC03283 2048x1365](/media/images/DSC03283-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03284-2048x1365.jpg · Immagini"
+                          source: "[DSC03284 2048x1365](/media/images/DSC03284-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03286-2048x1365.jpg · Immagini"
+                          source: "[DSC03286 2048x1365](/media/images/DSC03286-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03288-2048x1365.jpg · Immagini"
+                          source: "[DSC03288 2048x1365](/media/images/DSC03288-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03289-2048x1365.jpg · Immagini"
+                          source: "[DSC03289 2048x1365](/media/images/DSC03289-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03291-2048x1365.jpg · Immagini"
+                          source: "[DSC03291 2048x1365](/media/images/DSC03291-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03296-2048x1365.jpg · Immagini"
+                          source: "[DSC03296 2048x1365](/media/images/DSC03296-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03345-2048x1365.jpg · Immagini"
+                          source: "[DSC03345 2048x1365](/media/images/DSC03345-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03348-2048x1365.jpg · Immagini"
+                          source: "[DSC03348 2048x1365](/media/images/DSC03348-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03352-2048x1365.jpg · Immagini"
+                          source: "[DSC03352 2048x1365](/media/images/DSC03352-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03354-2048x1365.jpg · Immagini"
+                          source: "[DSC03354 2048x1365](/media/images/DSC03354-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03358-2048x1365.jpg · Immagini"
+                          source: "[DSC03358 2048x1365](/media/images/DSC03358-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03363-2048x1365.jpg · Immagini"
+                          source: "[DSC03363 2048x1365](/media/images/DSC03363-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03370-2048x1365.jpg · Immagini"
+                          source: "[DSC03370 2048x1365](/media/images/DSC03370-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03386-2048x1365.jpg · Immagini"
+                          source: "[DSC03386 2048x1365](/media/images/DSC03386-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03395-2048x1365.jpg · Immagini"
+                          source: "[DSC03395 2048x1365](/media/images/DSC03395-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03399-2048x1365.jpg · Immagini"
+                          source: "[DSC03399 2048x1365](/media/images/DSC03399-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03407-2048x1365.jpg · Immagini"
+                          source: "[DSC03407 2048x1365](/media/images/DSC03407-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03416-2048x1365.jpg · Immagini"
+                          source: "[DSC03416 2048x1365](/media/images/DSC03416-2048x1365.jpg)"
+                          format: markdown
+                        - label: "DSC03416-scaled.jpg · Immagini"
+                          source: "[DSC03416 scaled](/media/images/DSC03416-scaled.jpg)"
+                          format: markdown
+                        - label: "ENNIO-GIURIATO-2.jpg · Immagini"
+                          source: "[ENNIO GIURIATO 2](/media/images/ENNIO-GIURIATO-2.jpg)"
+                          format: markdown
+                        - label: "Ermanno.jpg · Immagini"
+                          source: "[Ermanno](/media/images/Ermanno.jpg)"
+                          format: markdown
+                        - label: "ex-synoptic-1600rev-1.png · Immagini"
+                          source: "[ex synoptic 1600rev 1](/media/images/ex-synoptic-1600rev-1.png)"
+                          format: markdown
+                        - label: "ex-synoptic-1600rev.png · Immagini"
+                          source: "[ex synoptic 1600rev](/media/images/ex-synoptic-1600rev.png)"
+                          format: markdown
+                        - label: "favicon.png · Immagini"
+                          source: "[favicon](/media/images/favicon.png)"
+                          format: markdown
+                        - label: "FOTO-1-2048x1365.jpg · Immagini"
+                          source: "[FOTO 1 2048x1365](/media/images/FOTO-1-2048x1365.jpg)"
+                          format: markdown
+                        - label: "FOTO-2-2048x1365.jpg · Immagini"
+                          source: "[FOTO 2 2048x1365](/media/images/FOTO-2-2048x1365.jpg)"
+                          format: markdown
+                        - label: "FOTO-3-2048x1365.jpg · Immagini"
+                          source: "[FOTO 3 2048x1365](/media/images/FOTO-3-2048x1365.jpg)"
+                          format: markdown
+                        - label: "FOTO-4-1-2048x1365.jpg · Immagini"
+                          source: "[FOTO 4 1 2048x1365](/media/images/FOTO-4-1-2048x1365.jpg)"
+                          format: markdown
+                        - label: "Foto-Dario-150x150.jpg · Immagini"
+                          source: "[Foto Dario 150x150](/media/images/Foto-Dario-150x150.jpg)"
+                          format: markdown
+                        - label: "FOTO-PIXELLATA-2.jpg · Immagini"
+                          source: "[FOTO PIXELLATA 2](/media/images/FOTO-PIXELLATA-2.jpg)"
+                          format: markdown
+                        - label: "FOTO-PIXELLATA.jpg · Immagini"
+                          source: "[FOTO PIXELLATA](/media/images/FOTO-PIXELLATA.jpg)"
+                          format: markdown
+                        - label: "FOTO-SCARANARO-2048x1365.jpg · Immagini"
+                          source: "[FOTO SCARANARO 2048x1365](/media/images/FOTO-SCARANARO-2048x1365.jpg)"
+                          format: markdown
+                        - label: "fsi_logo_piccolo-e1726581827276.jpg · Immagini"
+                          source: "[fsi logo piccolo e1726581827276](/media/images/fsi_logo_piccolo-e1726581827276.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-1.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 1](/media/images/galleria/2024-09-01-1-1.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-11.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 11](/media/images/galleria/2024-09-01-1-11.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-12.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 12](/media/images/galleria/2024-09-01-1-12.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-13-scaled.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 13 scaled](/media/images/galleria/2024-09-01-1-13-scaled.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-2.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 2](/media/images/galleria/2024-09-01-1-2.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-3.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 3](/media/images/galleria/2024-09-01-1-3.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-5-scaled.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 5 scaled](/media/images/galleria/2024-09-01-1-5-scaled.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-6.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 6](/media/images/galleria/2024-09-01-1-6.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-7.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 7](/media/images/galleria/2024-09-01-1-7.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-8-scaled.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 8 scaled](/media/images/galleria/2024-09-01-1-8-scaled.jpg)"
+                          format: markdown
+                        - label: "2024-09-01-1-9.jpg · Immagini / galleria"
+                          source: "[2024 09 01 1 9](/media/images/galleria/2024-09-01-1-9.jpg)"
+                          format: markdown
+                        - label: "2024-11-01-DSC01704-scaled.jpg · Immagini / galleria"
+                          source: "[2024 11 01 DSC01704 scaled](/media/images/galleria/2024-11-01-DSC01704-scaled.jpg)"
+                          format: markdown
+                        - label: "2024-11-01-DSC02590-1-scaled.jpg · Immagini / galleria"
+                          source: "[2024 11 01 DSC02590 1 scaled](/media/images/galleria/2024-11-01-DSC02590-1-scaled.jpg)"
+                          format: markdown
+                        - label: "2024-11-01-DSC02600-scaled.jpg · Immagini / galleria"
+                          source: "[2024 11 01 DSC02600 scaled](/media/images/galleria/2024-11-01-DSC02600-scaled.jpg)"
+                          format: markdown
+                        - label: "2024-11-01-IMG_20241102_120245-1-scaled.jpg · Immagini / galleria"
+                          source: "[2024 11 01 IMG 20241102 120245 1 scaled](/media/images/galleria/2024-11-01-IMG_20241102_120245-1-scaled.jpg)"
+                          format: markdown
+                        - label: "2026-03-01-IMG-20260314-WA0007.jpg · Immagini / galleria"
+                          source: "[2026 03 01 IMG 20260314 WA0007](/media/images/galleria/2026-03-01-IMG-20260314-WA0007.jpg)"
+                          format: markdown
+                        - label: "2026-03-01-Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg · Immagini / galleria"
+                          source: "[2026 03 01 Immagine WhatsApp 2025 06 22 ore 20.38.22 10326b82](/media/images/galleria/2026-03-01-Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg)"
+                          format: markdown
+                        - label: "2026-04-01-DSC04435-1-1024x683.jpg · Immagini / galleria"
+                          source: "[2026 04 01 DSC04435 1 1024x683](/media/images/galleria/2026-04-01-DSC04435-1-1024x683.jpg)"
+                          format: markdown
+                        - label: "2026-04-01-Torneo-1.jpeg · Immagini / galleria"
+                          source: "[2026 04 01 Torneo 1](/media/images/galleria/2026-04-01-Torneo-1.jpeg)"
+                          format: markdown
+                        - label: "2026-05-01-IMG_20250614_183352-scaled.jpg · Immagini / galleria"
+                          source: "[2026 05 01 IMG 20250614 183352 scaled](/media/images/galleria/2026-05-01-IMG_20250614_183352-scaled.jpg)"
+                          format: markdown
+                        - label: "2026-07-01-DSC00093-scaled.jpg · Immagini / galleria"
+                          source: "[2026 07 01 DSC00093 scaled](/media/images/galleria/2026-07-01-DSC00093-scaled.jpg)"
+                          format: markdown
+                        - label: "Giovannino-Landi.jpg · Immagini"
+                          source: "[Giovannino Landi](/media/images/Giovannino-Landi.jpg)"
+                          format: markdown
+                        - label: "Graziano.jpg · Immagini"
+                          source: "[Graziano](/media/images/Graziano.jpg)"
+                          format: markdown
+                        - label: "hf20260722102716a65458f1-6d6d-48e0-b057-4ce46bdfd6be.png · Immagini"
+                          source: "[hf20260722102716a65458f1 6d6d 48e0 b057 4ce46bdfd6be](/media/images/hf20260722102716a65458f1-6d6d-48e0-b057-4ce46bdfd6be.png)"
+                          format: markdown
+                        - label: "Il-vincitore-2024-Alberto-Celadon.jpg · Immagini"
+                          source: "[Il vincitore 2024 Alberto Celadon](/media/images/Il-vincitore-2024-Alberto-Celadon.jpg)"
+                          format: markdown
+                        - label: "IL-VINCITORE.jpg · Immagini"
+                          source: "[IL VINCITORE](/media/images/IL-VINCITORE.jpg)"
+                          format: markdown
+                        - label: "image.png · Immagini"
+                          source: "[image](/media/images/image.png)"
+                          format: markdown
+                        - label: "IMG_20241102_112007-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 112007 2048x1536](/media/images/IMG_20241102_112007-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_112428-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 112428 2048x1536](/media/images/IMG_20241102_112428-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_112436-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 112436 2048x1536](/media/images/IMG_20241102_112436-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_112555-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 112555 2048x1536](/media/images/IMG_20241102_112555-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_113931-1536x2048.jpg · Immagini"
+                          source: "[IMG 20241102 113931 1536x2048](/media/images/IMG_20241102_113931-1536x2048.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_113931-scaled.jpg · Immagini"
+                          source: "[IMG 20241102 113931 scaled](/media/images/IMG_20241102_113931-scaled.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_120245-1-600x600.jpg · Immagini"
+                          source: "[IMG 20241102 120245 1 600x600](/media/images/IMG_20241102_120245-1-600x600.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_120245-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 120245 2048x1536](/media/images/IMG_20241102_120245-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_144346-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 144346 2048x1536](/media/images/IMG_20241102_144346-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_144437-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 144437 2048x1536](/media/images/IMG_20241102_144437-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_144456-1536x2048.jpg · Immagini"
+                          source: "[IMG 20241102 144456 1536x2048](/media/images/IMG_20241102_144456-1536x2048.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_144456-scaled.jpg · Immagini"
+                          source: "[IMG 20241102 144456 scaled](/media/images/IMG_20241102_144456-scaled.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_144523-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 144523 2048x1536](/media/images/IMG_20241102_144523-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20241102_144554-2048x1536.jpg · Immagini"
+                          source: "[IMG 20241102 144554 2048x1536](/media/images/IMG_20241102_144554-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG_20250614_183352-2048x1536.jpg · Immagini"
+                          source: "[IMG 20250614 183352 2048x1536](/media/images/IMG_20250614_183352-2048x1536.jpg)"
+                          format: markdown
+                        - label: "IMG-20191110-WA0003-scaled-1.jpg · Immagini"
+                          source: "[IMG 20191110 WA0003 scaled 1](/media/images/IMG-20191110-WA0003-scaled-1.jpg)"
+                          format: markdown
+                        - label: "IMG-20191225-WA0056.jpg · Immagini"
+                          source: "[IMG 20191225 WA0056](/media/images/IMG-20191225-WA0056.jpg)"
+                          format: markdown
+                        - label: "IMG-20250627-WA0016.jpg · Immagini"
+                          source: "[IMG 20250627 WA0016](/media/images/IMG-20250627-WA0016.jpg)"
+                          format: markdown
+                        - label: "IMG-20250627-WA0018.jpg · Immagini"
+                          source: "[IMG 20250627 WA0018](/media/images/IMG-20250627-WA0018.jpg)"
+                          format: markdown
+                        - label: "IMG-20251111-WA0007.jpg · Immagini"
+                          source: "[IMG 20251111 WA0007](/media/images/IMG-20251111-WA0007.jpg)"
+                          format: markdown
+                        - label: "IMG-20251223-WA0021.jpg · Immagini"
+                          source: "[IMG 20251223 WA0021](/media/images/IMG-20251223-WA0021.jpg)"
+                          format: markdown
+                        - label: "IMG-20251223-WA0033.jpg · Immagini"
+                          source: "[IMG 20251223 WA0033](/media/images/IMG-20251223-WA0033.jpg)"
+                          format: markdown
+                        - label: "IMG-20251223-WA0034.jpg · Immagini"
+                          source: "[IMG 20251223 WA0034](/media/images/IMG-20251223-WA0034.jpg)"
+                          format: markdown
+                        - label: "IMG-20251223-WA0035.jpg · Immagini"
+                          source: "[IMG 20251223 WA0035](/media/images/IMG-20251223-WA0035.jpg)"
+                          format: markdown
+                        - label: "img20191221145926-1.jpg · Immagini"
+                          source: "[img20191221145926 1](/media/images/img20191221145926-1.jpg)"
+                          format: markdown
+                        - label: "imgbin_chess-png.png · Immagini"
+                          source: "[imgbin chess png](/media/images/imgbin_chess-png.png)"
+                          format: markdown
+                        - label: "Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg · Immagini"
+                          source: "[Immagine WhatsApp 2025 06 22 ore 20.38.22 10326b82](/media/images/Immagine-WhatsApp-2025-06-22-ore-20.38.22_10326b82.jpg)"
+                          format: markdown
+                        - label: "Immagine-WhatsApp-2025-11-09-ore-15.57.28_c523f658.jpg · Immagini"
+                          source: "[Immagine WhatsApp 2025 11 09 ore 15.57.28 c523f658](/media/images/Immagine-WhatsApp-2025-11-09-ore-15.57.28_c523f658.jpg)"
+                          format: markdown
+                        - label: "king_alt.png · Immagini"
+                          source: "[king alt](/media/images/king_alt.png)"
+                          format: markdown
+                        - label: "king.png · Immagini"
+                          source: "[king](/media/images/king.png)"
+                          format: markdown
+                        - label: "knight_alt.png · Immagini"
+                          source: "[knight alt](/media/images/knight_alt.png)"
+                          format: markdown
+                        - label: "knight.png · Immagini"
+                          source: "[knight](/media/images/knight.png)"
+                          format: markdown
+                        - label: "Loghi-in-formato-stretto_page-0001.jpg · Immagini"
+                          source: "[Loghi in formato stretto page 0001](/media/images/Loghi-in-formato-stretto_page-0001.jpg)"
+                          format: markdown
+                        - label: "Loghi-in-formato-stretto-2048x335.jpg · Immagini"
+                          source: "[Loghi in formato stretto 2048x335](/media/images/Loghi-in-formato-stretto-2048x335.jpg)"
+                          format: markdown
+                        - label: "Loghi-in-formato-verticale_page-0001-360x320.jpg · Immagini"
+                          source: "[Loghi in formato verticale page 0001 360x320](/media/images/Loghi-in-formato-verticale_page-0001-360x320.jpg)"
+                          format: markdown
+                        - label: "Loghi-in-formato-verticale_page-0001-e1727866901823.jpg · Immagini"
+                          source: "[Loghi in formato verticale page 0001 e1727866901823](/media/images/Loghi-in-formato-verticale_page-0001-e1727866901823.jpg)"
+                          format: markdown
+                        - label: "logo_def_idle.png · Immagini"
+                          source: "[logo def idle](/media/images/logo_def_idle.png)"
+                          format: markdown
+                        - label: "Logo-300x185-1.png · Immagini"
+                          source: "[Logo 300x185 1](/media/images/Logo-300x185-1.png)"
+                          format: markdown
+                        - label: "Logo-300x185-2.png · Immagini"
+                          source: "[Logo 300x185 2](/media/images/Logo-300x185-2.png)"
+                          format: markdown
+                        - label: "Logo-a-colori-in-formato-jpg-dimensioni-1140x1730-pixel.jpg.jpeg · Immagini"
+                          source: "[Logo a colori in formato jpg dimensioni 1140x1730 pixel.jpg](/media/images/Logo-a-colori-in-formato-jpg-dimensioni-1140x1730-pixel.jpg.jpeg)"
+                          format: markdown
+                        - label: "Logo-a-colori-su-sfondo-trasparente-in-formato-gif-medio.gif · Immagini"
+                          source: "[Logo a colori su sfondo trasparente in formato gif medio](/media/images/Logo-a-colori-su-sfondo-trasparente-in-formato-gif-medio.gif)"
+                          format: markdown
+                        - label: "logo-banca.jpg · Immagini"
+                          source: "[logo banca](/media/images/logo-banca.jpg)"
+                          format: markdown
+                        - label: "LOGO-FSI.jpg · Immagini"
+                          source: "[LOGO FSI](/media/images/LOGO-FSI.jpg)"
+                          format: markdown
+                        - label: "Mardimago-11-luglio-2010-011-scaled-1.jpg · Immagini"
+                          source: "[Mardimago 11 luglio 2010 011 scaled 1](/media/images/Mardimago-11-luglio-2010-011-scaled-1.jpg)"
+                          format: markdown
+                        - label: "Marina-Romea-75.jpg · Immagini"
+                          source: "[Marina Romea 75](/media/images/Marina-Romea-75.jpg)"
+                          format: markdown
+                        - label: "Michele.jpg · Immagini"
+                          source: "[Michele](/media/images/Michele.jpg)"
+                          format: markdown
+                        - label: "Mitja-resized.jpg · Immagini"
+                          source: "[Mitja resized](/media/images/Mitja-resized.jpg)"
+                          format: markdown
+                        - label: "Mitjia-ritaglio.jpg · Immagini"
+                          source: "[Mitjia ritaglio](/media/images/Mitjia-ritaglio.jpg)"
+                          format: markdown
+                        - label: "moodboard-video-mockup-reel-template-october-november-1.jpg · Immagini"
+                          source: "[moodboard video mockup reel template october november 1](/media/images/moodboard-video-mockup-reel-template-october-november-1.jpg)"
+                          format: markdown
+                        - label: "moodboard-video-mockup-reel-template-october-november.jpg · Immagini"
+                          source: "[moodboard video mockup reel template october november](/media/images/moodboard-video-mockup-reel-template-october-november.jpg)"
+                          format: markdown
+                        - label: "new.jpg · Immagini"
+                          source: "[new](/media/images/new.jpg)"
+                          format: markdown
+                        - label: "Nicola.jpg · Immagini"
+                          source: "[Nicola](/media/images/Nicola.jpg)"
+                          format: markdown
+                        - label: "Nuova-sede-1.jpg · Immagini"
+                          source: "[Nuova sede 1](/media/images/Nuova-sede-1.jpg)"
+                          format: markdown
+                        - label: "Nuovo-sito-2.jpg · Immagini"
+                          source: "[Nuovo sito 2](/media/images/Nuovo-sito-2.jpg)"
+                          format: markdown
+                        - label: "peakpx-a-scaled.jpg · Immagini"
+                          source: "[peakpx a scaled](/media/images/peakpx-a-scaled.jpg)"
+                          format: markdown
+                        - label: "photo_2025-01-17_15-00-39.jpg · Immagini"
+                          source: "[photo 2025 01 17 15 00 39](/media/images/photo_2025-01-17_15-00-39.jpg)"
+                          format: markdown
+                        - label: "PITACCO-CELADON-1.jpg · Immagini"
+                          source: "[PITACCO CELADON 1](/media/images/PITACCO-CELADON-1.jpg)"
+                          format: markdown
+                        - label: "positivo-quadrato-e1733239917288.jpg · Immagini"
+                          source: "[positivo quadrato e1733239917288](/media/images/positivo-quadrato-e1733239917288.jpg)"
+                          format: markdown
+                        - label: "Rhodigium.jpg · Immagini"
+                          source: "[Rhodigium](/media/images/Rhodigium.jpg)"
+                          format: markdown
+                        - label: "Riccardo-Pigato.jpg · Immagini"
+                          source: "[Riccardo Pigato](/media/images/Riccardo-Pigato.jpg)"
+                          format: markdown
+                        - label: "rock_alt.png · Immagini"
+                          source: "[rock alt](/media/images/rock_alt.png)"
+                          format: markdown
+                        - label: "Roditorri.jpg · Immagini"
+                          source: "[Roditorri](/media/images/Roditorri.jpg)"
+                          format: markdown
+                        - label: "rook_alt.png · Immagini"
+                          source: "[rook alt](/media/images/rook_alt.png)"
+                          format: markdown
+                        - label: "rook.png · Immagini"
+                          source: "[rook](/media/images/rook.png)"
+                          format: markdown
+                        - label: "Rosino.jpg · Immagini"
+                          source: "[Rosino](/media/images/Rosino.jpg)"
+                          format: markdown
+                        - label: "Rovigoscacchi.jpg · Immagini"
+                          source: "[Rovigoscacchi](/media/images/Rovigoscacchi.jpg)"
+                          format: markdown
+                        - label: "scacchi.avif · Immagini"
+                          source: "[scacchi](/media/images/scacchi.avif)"
+                          format: markdown
+                        - label: "Scacchiera.png · Immagini"
+                          source: "[Scacchiera](/media/images/Scacchiera.png)"
+                          format: markdown
+                        - label: "Solo-prima-pagina-bando-1-scaled.jpg · Immagini"
+                          source: "[Solo prima pagina bando 1 scaled](/media/images/Solo-prima-pagina-bando-1-scaled.jpg)"
+                          format: markdown
+                        - label: "Sportivamente_logo_RGB-2.png · Immagini"
+                          source: "[Sportivamente logo RGB 2](/media/images/Sportivamente_logo_RGB-2.png)"
+                          format: markdown
+                        - label: "Sportivamente_logo_RGB.png · Immagini"
+                          source: "[Sportivamente logo RGB](/media/images/Sportivamente_logo_RGB.png)"
+                          format: markdown
+                        - label: "Stemma_comune ridotto per sito.jpg · Immagini"
+                          source: "[Stemma comune ridotto per sito](/media/images/Stemma_comune%20ridotto%20per%20sito.jpg)"
+                          format: markdown
+                        - label: "Stemma_comune.jpg · Immagini"
+                          source: "[Stemma comune](/media/images/Stemma_comune.jpg)"
+                          format: markdown
+                        - label: "Taglio-1.jpg · Immagini"
+                          source: "[Taglio 1](/media/images/Taglio-1.jpg)"
+                          format: markdown
+                        - label: "Timbro-circolare.jpg · Immagini"
+                          source: "[Timbro circolare](/media/images/Timbro-circolare.jpg)"
+                          format: markdown
+                        - label: "Tre-salami-1.jpg · Immagini"
+                          source: "[Tre salami 1](/media/images/Tre-salami-1.jpg)"
+                          format: markdown
+                        - label: "UNDER-10.jpg · Immagini"
+                          source: "[UNDER 10](/media/images/UNDER-10.jpg)"
+                          format: markdown
+                        - label: "UNDER-12.jpg · Immagini"
+                          source: "[UNDER 12](/media/images/UNDER-12.jpg)"
+                          format: markdown
+                        - label: "UNDER-14.jpg · Immagini"
+                          source: "[UNDER 14](/media/images/UNDER-14.jpg)"
+                          format: markdown
+                        - label: "UNDER-16.jpg · Immagini"
+                          source: "[UNDER 16](/media/images/UNDER-16.jpg)"
+                          format: markdown
+                        - label: "UNDER-18.jpg · Immagini"
+                          source: "[UNDER 18](/media/images/UNDER-18.jpg)"
+                          format: markdown
+                        - label: "VOLANTINO-SCACCHI-SAN-MARTINO.jpg · Immagini"
+                          source: "[VOLANTINO SCACCHI SAN MARTINO](/media/images/VOLANTINO-SCACCHI-SAN-MARTINO.jpg)"
+                          format: markdown
+                        - label: "Zani-per-sito.jpg · Immagini"
+                          source: "[Zani per sito](/media/images/Zani-per-sito.jpg)"
+                          format: markdown
+                        - label: "zerga.jpg · Immagini"
+                          source: "[zerga](/media/images/zerga.jpg)"
+                          format: markdown
+                        # FINE elenco file per il menu /
                   - name: link
                     label: Pulsante
                     type: object
@@ -244,10 +1280,11 @@ content:
                   - name: body
                     label: Testo prima dei file
                     type: rich-text
-                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+                    description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
+                      snippets: *file_snippets
                   - name: files
                     label: File
                     type: object
@@ -312,10 +1349,11 @@ content:
                       - name: body
                         label: Testo
                         type: rich-text
-                        description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+                        description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
                         options:
                           format: markdown
                           media: images
+                          snippets: *file_snippets
                       - name: link
                         label: Link
                         type: object
@@ -389,10 +1427,11 @@ content:
                   - name: body
                     label: Testo
                     type: rich-text
-                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+                    description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
+                      snippets: *file_snippets
                   - name: link
                     label: Pulsante
                     type: object
@@ -447,10 +1486,11 @@ content:
                   - name: body
                     label: Testo
                     type: rich-text
-                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+                    description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
+                      snippets: *file_snippets
                   - name: link
                     label: Pulsante
                     type: object
@@ -477,11 +1517,12 @@ content:
                       - name: body
                         label: Testo capitolo
                         type: rich-text
-                        description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+                        description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
                         required: true
                         options:
                           format: markdown
                           media: images
+                          snippets: *file_snippets
                       - name: image
                         label: Immagine illustrativa
                         type: image
@@ -514,10 +1555,11 @@ content:
                       - name: bio
                         label: Presentazione
                         type: rich-text
-                        description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+                        description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
                         options:
                           format: markdown
                           media: images
+                          snippets: *file_snippets
                     list:
                       collapsible:
                         collapsed: true
@@ -864,10 +1906,11 @@ content:
           - name: hours_notice
             label: Avviso sugli orari
             type: rich-text
-            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+            description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
+              snippets: *file_snippets
           - name: social
             label: Link social
             type: object
@@ -955,10 +1998,11 @@ content:
           - name: body
             label: Testo
             type: rich-text
-            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+            description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
+              snippets: *file_snippets
           - name: images
             label: Fotografie
             type: object
@@ -1126,10 +2170,11 @@ content:
           - name: body
             label: Testo
             type: rich-text
-            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+            description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
+              snippets: *file_snippets
           - name: documents
             label: Documenti precedenti
             type: reference
@@ -1192,10 +2237,11 @@ content:
           - name: body
             label: Testo del corso
             type: rich-text
-            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+            description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
+              snippets: *file_snippets
           - name: excerpt
             label: Descrizione breve per la card
             type: text
@@ -1523,10 +2569,11 @@ content:
           - name: footer
             label: Testo piè di pagina
             type: rich-text
-            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
+            description: "Per collegare un file: scrivi / e una parola del nome (es. /statuto) e scegli il file dall'elenco. Oppure seleziona le parole, premi Link e scrivi il nome del file (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
+              snippets: *file_snippets
           - name: footer_links
             label: Link nel piè di pagina
             type: object
