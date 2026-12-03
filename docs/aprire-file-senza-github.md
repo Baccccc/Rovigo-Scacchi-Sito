@@ -30,3 +30,18 @@ Pagina del sito di sola consultazione: **https://rovigoscacchi.it/file-caricati/
 - Un file nuovo compare nella pagina solo dopo la build (circa 3 minuti). «Stato del sito» dice quando è online.
 - La pagina elenca ogni file in `public/media`, anche quelli non collegati a una scheda. Sono già raggiungibili per indirizzo. Nessun file privato: il repository del sito non li contiene (regola 10 di `AGENTS.md`).
 - Non sostituisce la pagina pubblica Documenti, che resta com'è.
+
+## Link a un file dentro un testo (3 dicembre 2026)
+
+Il CMS ufficiale non permette di aggiungere «Copia link» ai tre puntini della libreria, né di scegliere un file dalla finestra Link dell'editor: accetta solo un indirizzo scritto a mano (verificato nel sorgente 2.1.8 e 3.0.1, `components/ui/editor/index.tsx`).
+
+Soluzione: nella finestra Link si scrive **solo il nome del file** (es. `Bando torneo 2026.pdf`). `scripts/markdown-file-links.mjs` lo trasforma in fase di build nell'indirizzo pubblico `/media/...`.
+
+- Vale per tutta la libreria (documenti, PGN, immagini, video).
+- Spazi, trattini e trattini bassi sono equivalenti; anche maiuscole e accenti. L'estensione si può omettere.
+- Nome uguale in più cartelle: si scrive anche la cartella (`Documenti tornei/Bando.pdf`).
+- Nome sconosciuto o ambiguo: il testo resta senza link e il build scrive un avviso (non blocca la pubblicazione).
+- Il link apre il file (i PDF nel visualizzatore del browser).
+- Lo stesso plugin fa leggere i link con spazi nel percorso (`[x](/media/documents/Documenti tornei/x.pdf)`), che prima comparivano come testo grezzo in 5 notizie.
+
+Le istruzioni per il cliente sono nella descrizione di ogni campo di testo e in «Aprire i file caricati». Da provare nel pannello reale: inserimento di un link con il solo nome e salvataggio.

@@ -11,6 +11,7 @@ import { checkContent, collectionFiles, config, isPublished, publicUrl, root } f
 import { structuredData } from './seo.mjs';
 import { safeUrl } from './urls.mjs';
 import underlinePlugin from './markdown-underline.mjs';
+import fileLinksPlugin, { resolveFileLink } from './markdown-file-links.mjs';
 import { collectDocumentArchive } from './document-archive.mjs';
 import { healMediaPaths, indexMedia } from './media-heal.mjs';
 import { collectUploadedFiles, formatSize } from './uploaded-files.mjs';
@@ -81,7 +82,17 @@ const dateIt = (value, timezone = 'Europe/Rome') => {
   const date = new Date(`${value}T12:00:00Z`);
   return Number.isNaN(date.getTime()) ? escapeHtml(value) : new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: timezone }).format(date);
 };
-const markdownEngine = new MarkdownIt({ html: false, linkify: true, breaks: false }).use(underlinePlugin);
+// Link nel testo scritti col solo nome del file (vedi scripts/markdown-file-links.mjs).
+let fileLinkMedia = null;
+const fileLinkProblems = new Map();
+const resolveTextFileLink = href => {
+  if (!fileLinkMedia) return href;
+  const result = resolveFileLink(href, fileLinkMedia);
+  if (result.url) return safeUrl(result.url);
+  fileLinkProblems.set((() => { try { return decodeURIComponent(href); } catch { return href; } })(), result.candidates);
+  return '';
+};
+const markdownEngine = new MarkdownIt({ html: false, linkify: true, breaks: false }).use(underlinePlugin).use(fileLinksPlugin, { resolve: resolveTextFileLink });
 markdownEngine.renderer.rules.heading_open = (tokens, index) => `<${tokens[index].tag === 'h1' ? 'h2' : tokens[index].tag}>`;
 markdownEngine.renderer.rules.heading_close = (tokens, index) => `</${tokens[index].tag === 'h1' ? 'h2' : tokens[index].tag}>`;
 const markdownConfig = {
@@ -464,6 +475,8 @@ export function buildSite() {
   const { settings, collections } = context;
   // File spostati o rinominati dal CMS: i link si aggiornano da soli e il build lo segnala.
   const mediaIndex = indexMedia(root);
+  fileLinkMedia = [...mediaIndex.byUrl.values()];
+  fileLinkProblems.clear();
   const moved = [];
   const unsure = new Map();
   for (const target of [...context.records.values(), settings]) healMediaPaths(target, mediaIndex, { onFix: (from, to, via) => moved.push([from, to, via]), onAmbiguous: (link, candidates) => unsure.set(link, candidates) });
@@ -559,6 +572,9 @@ export function buildSite() {
   ];
   fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(searchRecords).replace(/</g, '\\u003c'));
   fs.writeFileSync(path.join(dist, 'page-manifest.json'), JSON.stringify(pages, null, 2) + '\n');
+  for (const [name, candidates] of fileLinkProblems) console.warn(candidates.length
+    ? `Avviso (non blocca la pubblicazione): nel testo il link «${name}» corrisponde a più file: ${candidates.join(', ')}. Il testo resta senza link. Nel CMS scrivi anche la cartella, per esempio «${candidates[0].replace(/^\/media\/[^/]+\//, '')}».`
+    : `Avviso (non blocca la pubblicazione): nel testo il link «${name}» non corrisponde a nessun file caricato. Il testo resta senza link. Nel CMS controlla il nome del file nella libreria.`);
   console.log(`Build completata: ${pages.length} pagine in ${dist}`);
   return pages;
 }

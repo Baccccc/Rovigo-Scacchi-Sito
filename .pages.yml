@@ -121,6 +121,10 @@ content:
             label: Cosa fare
             type: text
             readonly: true
+          - name: link_in_text
+            label: Mettere nel testo un link a un file
+            type: text
+            readonly: true
           - name: delay
             label: Quando compare un file nuovo
             type: text
@@ -211,6 +215,7 @@ content:
                   - name: body
                     label: Testo
                     type: rich-text
+                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
@@ -239,6 +244,7 @@ content:
                   - name: body
                     label: Testo prima dei file
                     type: rich-text
+                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
@@ -306,6 +312,7 @@ content:
                       - name: body
                         label: Testo
                         type: rich-text
+                        description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
                         options:
                           format: markdown
                           media: images
@@ -382,6 +389,7 @@ content:
                   - name: body
                     label: Testo
                     type: rich-text
+                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
@@ -439,6 +447,7 @@ content:
                   - name: body
                     label: Testo
                     type: rich-text
+                    description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
                     options:
                       format: markdown
                       media: images
@@ -468,6 +477,7 @@ content:
                       - name: body
                         label: Testo capitolo
                         type: rich-text
+                        description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
                         required: true
                         options:
                           format: markdown
@@ -504,6 +514,7 @@ content:
                       - name: bio
                         label: Presentazione
                         type: rich-text
+                        description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
                         options:
                           format: markdown
                           media: images
@@ -853,6 +864,7 @@ content:
           - name: hours_notice
             label: Avviso sugli orari
             type: rich-text
+            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
@@ -943,6 +955,7 @@ content:
           - name: body
             label: Testo
             type: rich-text
+            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
@@ -1113,6 +1126,7 @@ content:
           - name: body
             label: Testo
             type: rich-text
+            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
@@ -1178,6 +1192,7 @@ content:
           - name: body
             label: Testo del corso
             type: rich-text
+            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
@@ -1508,6 +1523,7 @@ content:
           - name: footer
             label: Testo piè di pagina
             type: rich-text
+            description: "Per collegare un file: seleziona le parole, premi Link e scrivi solo il nome del file come appare nella libreria (es. Bando torneo.pdf)."
             options:
               format: markdown
               media: images
