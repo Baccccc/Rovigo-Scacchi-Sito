@@ -1056,6 +1056,9 @@ content:
                         - label: "IMG_20250614_183352-2048x1536.jpg · Immagini"
                           source: "[IMG 20250614 183352 2048x1536](/media/images/IMG_20250614_183352-2048x1536.jpg)"
                           format: markdown
+                        - label: "IMG_20260529_183902[1].jpg · Immagini"
+                          source: "[IMG 20260529 183902\\[1\\]](/media/images/IMG_20260529_183902%5B1%5D.jpg)"
+                          format: markdown
                         - label: "IMG-20191110-WA0003-scaled-1.jpg · Immagini"
                           source: "[IMG 20191110 WA0003 scaled 1](/media/images/IMG-20191110-WA0003-scaled-1.jpg)"
                           format: markdown
