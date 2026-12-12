@@ -1260,6 +1260,9 @@ content:
                         - label: "VOLANTINO-SCACCHI-SAN-MARTINO.jpg · Immagini"
                           source: "[VOLANTINO SCACCHI SAN MARTINO](/media/images/VOLANTINO-SCACCHI-SAN-MARTINO.jpg)"
                           format: markdown
+                        - label: "WhatsApp Image 2026-08-30 at 19.01.33 (23).jpeg · Immagini"
+                          source: "[WhatsApp Image 2026 08 30 at 19.01.33 (23)](/media/images/WhatsApp%20Image%202026-08-30%20at%2019.01.33%20%2823%29.jpeg)"
+                          format: markdown
                         - label: "Zani-per-sito.jpg · Immagini"
                           source: "[Zani per sito](/media/images/Zani-per-sito.jpg)"
                           format: markdown
