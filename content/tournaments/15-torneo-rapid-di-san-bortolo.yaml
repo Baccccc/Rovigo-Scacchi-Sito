@@ -1,0 +1,16 @@
+title: 15° Torneo rapid di San Bortolo
+status: published
+added_at: 2026-12-12
+category: elo
+start: 2026-08-29
+end: 2026-08-29
+location: ROVIGO - San Bortolo
+cover:
+  image: /media/images/WhatsApp Image 2026-08-30 at 19.01.33 (23).jpeg
+hide_previous_documents: false
+inline_pdfs:
+  - file: /media/documents/Classifica San Bortolo 2026.pdf
+    title: CLASSIFICA FINALE
+seo:
+  noindex: false
+documents: []
