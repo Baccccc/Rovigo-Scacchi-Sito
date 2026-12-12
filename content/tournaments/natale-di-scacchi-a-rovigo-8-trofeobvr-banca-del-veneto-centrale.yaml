@@ -9,6 +9,11 @@ cover:
   image: /media/images/positivo-quadrato.jpg
   alt: Logo BVR
 hide_previous_documents: false
+attachments:
+  - title: BANDO
+    file: >-
+      /media/documents/Documenti tornei/NATALE DI SCACCHI 2026/2026 - BANDO
+      NATALE DI SCACCHI A ROVIGO - con patrocinio Comune.pdf
 seo:
   noindex: false
 documents: []
