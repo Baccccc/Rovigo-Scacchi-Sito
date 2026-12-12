@@ -1,12 +1,12 @@
 # File scritto da GitHub Actions (.github/workflows/stato-pubblicazione.yml). Non modificarlo a mano.
 result: ok
 headline: "Tutto a posto: le ultime modifiche sono online."
-checked_at: "2026-12-12T08:21:43Z"
-commit: "a5a1678 · Nuovo file: public/media/documents/Classifica San Bortolo 2026.pdf · rovigoscacchi@libero.it"
+checked_at: "2026-12-12T08:24:00Z"
+commit: "c436cfd · Nuovo file: public/media/images/WhatsApp Image 2026-08-30 at 19.01.33 (23).jpeg · rovigoscacchi@libero.it"
 reasons: ""
 link_warnings: ""
 what_to_do: |-
   Non devi fare niente.
-cloudflare: "Nessuna informazione ricevuta"
-details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/48951767068"
-last_ok_at: "2026-12-12T08:21:43Z"
+cloudflare: "Pubblicato"
+details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/48951882427"
+last_ok_at: "2026-12-12T08:24:00Z"
