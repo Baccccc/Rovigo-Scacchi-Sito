@@ -1,12 +1,12 @@
 # File scritto da GitHub Actions (.github/workflows/stato-pubblicazione.yml). Non modificarlo a mano.
 result: ok
 headline: "Tutto a posto: le ultime modifiche sono online."
-checked_at: "2026-12-12T08:09:41Z"
-commit: "c187d12 · Torneo · creazione: natale-di-scacchi-a-rovigo-8-trofeobvr-banca-del-veneto-centrale.yaml · rovigoscacchi@libero.it"
+checked_at: "2026-12-12T08:11:06Z"
+commit: "b8d30ae · Nuovo file: public/media/images/positivo-quadrato.jpg · rovigoscacchi@libero.it"
 reasons: ""
 link_warnings: ""
 what_to_do: |-
   Non devi fare niente.
 cloudflare: "Pubblicato"
-details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/48950645355"
-last_ok_at: "2026-12-12T08:09:41Z"
+details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/48950780072"
+last_ok_at: "2026-12-12T08:11:06Z"
