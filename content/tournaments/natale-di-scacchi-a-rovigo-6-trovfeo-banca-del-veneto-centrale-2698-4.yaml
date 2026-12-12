@@ -1,16 +1,15 @@
-{
-  "title": "Natale di scacchi a Rovigo - 6° Trovfeo BANCA DEL VENETO CENTRALE",
-  "status": "published",
-  "added_at": "2026-09-26",
-  "category": "elo",
-  "date_label": "17 dicembre 2023",
-  "start": "2023-12-17",
-  "legacy": {
-    "wordpress_id": 2698,
-    "url": "https://rovigoscacchi.it/tornei-a-variazione-elo/"
-  },
-  "documents": [
-    "content/documents/rovigobanca-natale-2023-bando-con-patrocinio-comune-rovigo-2958.yaml",
-    "content/documents/rovigobanca-natale-2023-classifiche-2959.yaml"
-  ]
-}
+title: Natale di scacchi a Rovigo - 6° Trofeo BANCA DEL VENETO CENTRALE
+status: published
+added_at: 2026-09-26
+category: elo
+start: 2023-12-17
+date_label: 17 dicembre 2023
+documents:
+  - content/documents/rovigobanca-natale-2023-bando-con-patrocinio-comune-rovigo-2958.yaml
+  - content/documents/rovigobanca-natale-2023-classifiche-2959.yaml
+hide_previous_documents: false
+seo:
+  noindex: false
+legacy:
+  wordpress_id: 2698
+  url: https://rovigoscacchi.it/tornei-a-variazione-elo/
