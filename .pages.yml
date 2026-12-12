@@ -1182,6 +1182,9 @@ content:
                         - label: "positivo-quadrato-e1733239917288.jpg · Immagini"
                           source: "[positivo quadrato e1733239917288](/media/images/positivo-quadrato-e1733239917288.jpg)"
                           format: markdown
+                        - label: "positivo-quadrato.jpg · Immagini"
+                          source: "[positivo quadrato](/media/images/positivo-quadrato.jpg)"
+                          format: markdown
                         - label: "Rhodigium.jpg · Immagini"
                           source: "[Rhodigium](/media/images/Rhodigium.jpg)"
                           format: markdown
