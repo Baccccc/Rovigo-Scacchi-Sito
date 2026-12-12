@@ -1,12 +1,12 @@
 # File scritto da GitHub Actions (.github/workflows/stato-pubblicazione.yml). Non modificarlo a mano.
 result: ok
 headline: "Tutto a posto: le ultime modifiche sono online."
-checked_at: "2026-12-12T08:24:37Z"
-commit: "92f5fd0 · Torneo · creazione: 15-torneo-rapid-di-san-bortolo.yaml · rovigoscacchi@libero.it"
+checked_at: "2026-12-12T08:31:24Z"
+commit: "b3767d0 · Corso · creazione: corsi-per-ragazzi.yaml · rovigoscacchi@libero.it"
 reasons: ""
 link_warnings: ""
 what_to_do: |-
   Non devi fare niente.
 cloudflare: "Pubblicato"
-details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/48951928026"
-last_ok_at: "2026-12-12T08:24:37Z"
+details_url: "https://github.com/Baccccc/Rovigo-Scacchi-Sito/actions/runs/48952593878"
+last_ok_at: "2026-12-12T08:31:24Z"
