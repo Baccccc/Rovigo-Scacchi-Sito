@@ -276,6 +276,9 @@ content:
                         - label: "PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf · Tutti i documenti / Carlo Pento/2026"
                           source: "[PREMIO GIOVANILE CARLO PENTO 2026 C](/media/documents/Carlo%20Pento/2026/PREMIO-GIOVANILE-CARLO-PENTO-2026-C.pdf)"
                           format: markdown
+                        - label: "Classifica San Bortolo 2026.pdf · Tutti i documenti"
+                          source: "[Classifica San Bortolo 2026](/media/documents/Classifica%20San%20Bortolo%202026.pdf)"
+                          format: markdown
                         - label: "Verbale-CSR-21-12-2020.pdf · Tutti i documenti / Deliberazioni/2020"
                           source: "[Verbale CSR 21 12 2020](/media/documents/Deliberazioni/2020/Verbale-CSR-21-12-2020.pdf)"
                           format: markdown
