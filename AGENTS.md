@@ -24,3 +24,7 @@ Collaudo del 25/11/2026 nel servizio ufficiale: upload TXT/PDF, salvataggio e ri
 
 CMS collegato a `Baccccc/Rovigo-Scacchi-Sito`, ramo `main`. Creazione/modifica notizia, riordino blocchi, PGN incollato, upload PGN e svuotamento del campo testuale verificati nel pannello reale. Le tre prove sono archiviate. I primi upload immagini/PDF vanno verificati durante la migrazione.
 Frontend e migrazione non ancora eseguiti. Non pubblicare una nuova homepage vuota. Eseguire `npm run check:cms` e `npm test`; dopo la migrazione provare anche l'anteprima del sito. I test YAML non sono una prova del frontend.
+
+## Nomi dei branch
+
+- Dai sempre ai branch un nome che spiega la modifica, per esempio "correggi-avviso-quota". Mai nomi automatici come "claude/project-thread-xxxxxx": se la sessione parte su un branch così, crea o rinomina il branch con un nome chiaro prima del primo push.
