@@ -27,7 +27,7 @@ npm test
 npx wrangler dev --config wrangler.preview.jsonc
 ```
 
-`npm run build` valida il CMS, genera il sito in `dist/`, crea sitemap, robots e redirect e controlla link interni, metadati e dati strutturati. La build archivia la precedente `dist/` in `.dist-archive/` senza cancellarla. GitHub Actions esegue test e build a ogni push e pull request.
+`npm run build` valida il CMS, genera il sito in `dist/`, crea sitemap, robots e redirect e controlla link interni, metadati e dati strutturati. La build archivia la precedente `dist/` in `.dist-archive/` e tiene solo le ultime 3: le più vecchie vengono cancellate. GitHub Actions esegue test e build a ogni push e pull request.
 
 ## Pubblicazione
 

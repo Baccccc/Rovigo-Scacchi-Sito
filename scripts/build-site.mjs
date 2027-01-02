@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pruneArchive } from './archive-prune.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
@@ -481,6 +482,7 @@ function prepareDist() {
       const archive = path.join(root, '.dist-archive', `build-${new Date().toISOString().replace(/[:.]/g, '-')}`);
       fs.mkdirSync(path.dirname(archive), { recursive: true });
       fs.renameSync(dist, archive);
+      pruneArchive(path.dirname(archive));
     }
   }
   fs.mkdirSync(dist, { recursive: true });
